@@ -26,6 +26,7 @@ class Case:
 
 
 CATEGORIES = {
+    "F": "Engineering",
     "A": "Analytical",
     "E": "Experimental",
     "M": "Multiphysics",
@@ -434,8 +435,68 @@ CASES.update(
 )
 
 
+CASES.update(
+    {
+        "F01": Case(
+            "Photonic crystal cavity",
+            "m",
+            None,
+            0.003,
+            "Defect wavelength in a lossless, closed 1D Bragg stack. Each quarter-wave pair maps an electric node to a node. The central half-wave layer sets the 1550 nm reference. No radiation Q.",
+            (1, 2, 3),
+            "level · 4L slices per mirror layer",
+            True,
+        ),
+        "F02": Case(
+            "Thermally tuned microring",
+            "K, m",
+            None,
+            0.01,
+            "Core rise and resonance shift. Iterate optical absorption against a 3D conduction solve. Compare with exact axial resistance and a bracketed power balance on the blue-detuned branch. Single optical mode and insulated sides.",
+            (1, 2, 3),
+            "level · 16L angular sectors",
+            True,
+        ),
+        "F03": Case(
+            "Hydrodynamically focused flow cytometer",
+            "m³/s, m, s",
+            None,
+            0.02,
+            "Outlet rate, detector span and mean arrival time for 27 passive tracers. Check imposed flux and integrate in axial distance with SciPy RK45 on the same velocity field. This tests tracking and conservation. Flow accuracy requires a separate CFD reference.",
+            (1, 2, 3),
+            "level · 160L time steps",
+        ),
+        "F04": Case(
+            "Liquid-cooled electronic assembly",
+            "K, m³/s, K/W",
+            None,
+            0.01,
+            "Chip rise above inlet, flow per passage and stack resistance. Compare two CAD solids in thermal contact and fully developed channel momentum with series conduction and a rectangular duct Fourier solution. Mean coolant balance with prescribed film coefficient. No local conjugate CFD.",
+            (1, 2, 3),
+            "level · 16L × 8L duct intervals",
+            True,
+        ),
+        "F05": Case(
+            "Optical fiber with complex inclusions",
+            "dimensionless",
+            None,
+            0.05,
+            "First two effective indices minus 1.44 at 1550 nm. Compare fitted vector FEM with staggered transverse magnetic finite differences on an independently sampled Cartesian grid. Five elliptical inclusions and a closed PEC box. The limit applies to index excess, not polarization splitting.",
+            (1, 2, 3),
+            "level · 36L reference intervals",
+        ),
+    }
+)
+
+
 def evaluate(*, code, level, capture=None):
     """Return one observable and its independent target in the case units."""
+    if code.startswith("F"):
+        from .flagships import STUDIES
+
+        if level not in CASES[code].levels:
+            raise ValueError("Choose engineering level 1, 2 or 3.")
+        return STUDIES[code](level=level, capture=capture)
     if code.startswith("X") and code != "X01":
         return compare(code=code, n=level)
     if code.startswith("M") and code >= "M03":

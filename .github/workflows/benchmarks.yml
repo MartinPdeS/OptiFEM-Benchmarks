@@ -81,18 +81,30 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
           python -m pip install ".[cad,comparison,testing]" "OptiFEM==${{ steps.release.outputs.version }}"
-      - name: Evaluate all studies
+      - name: Reproduce engineering comparisons on the pinned engine
+        if: steps.release.outputs.run == 'true'
+        id: engineering
+        continue-on-error: true
+        run: |
+          python -m pip install --no-deps --target build/engine "git+https://github.com/MartinPdeS/OptiFEM.git@2408f63f4a2c2fb528ec9af5453621a28a2d733c"
+          PYTHONPATH="$PWD/build/engine" python -m optifem_benchmarks --flagships --output build/report/engineering
+      - name: Evaluate historical library
         if: steps.release.outputs.run == 'true'
         id: studies
         continue-on-error: true
         run: |
           options=()
           if test -f previous.json; then options+=(--history previous.json); fi
-          python -m optifem_benchmarks --all "${options[@]}"
+          python -m optifem_benchmarks --library "${options[@]}"
           python -m pip freeze --exclude-editable > build/report/environment.txt
       - name: Require a complete site
         if: steps.release.outputs.run == 'true'
-        run: test -s build/report/index.html && test -s build/report/source.zip
+        run: |
+          for target in build/report build/report/engineering; do
+            test -s "$target/index.html"
+            test -s "$target/source.zip"
+          done
+          test -s build/report/engineering/engineering.csv
       - uses: actions/upload-pages-artifact@v3
         if: steps.release.outputs.run == 'true'
         with:
@@ -101,5 +113,5 @@ jobs:
         if: steps.release.outputs.run == 'true'
         id: deployment
       - name: Enforce numerical gates after publishing failures
-        if: steps.studies.outcome == 'failure'
+        if: steps.studies.outcome == 'failure' || steps.engineering.outcome == 'failure'
         run: exit 1

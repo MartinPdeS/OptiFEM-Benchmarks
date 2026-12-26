@@ -8,6 +8,15 @@ OptiFEM engine. The suite uses its public API. The baseline cases adapt work in
 OptiFEM v0.29.0 validation/ and tests/ under the MIT license. These are internal
 verification studies with explicit references, not independent certification.
 
+Engineering comparisons
+-----------------------
+
+Explore the `five engineering studies <https://martinpdes.github.io/OptiFEM-Benchmarks/engineering/>`_
+or read the `protocol and reference results <ENGINEERING.rst>`_. The
+`archived CSV <results/engineering-0.32.0.csv>`_ covers a photonic crystal
+cavity, heated microring, flow cytometer, liquid-cooled assembly and
+microstructured fiber. Use OptiFEM 0.32 and the CAD extra for this set.
+
 Quick start
 -----------
 
@@ -26,6 +35,9 @@ To select studies, repeat --case. Optional dependencies stay outside the engine.
 
    python -m optifem_benchmarks --case A12 --case E02
    python -m pip install -e ".[cad,comparison]"
+   python -m optifem_benchmarks --library --output build/library
+   # With the engine from ENGINEERING.rst
+   python -m optifem_benchmarks --flagships --output build/engineering
    python -m optifem_benchmarks --all --output build/full
 
 Study inventory
@@ -40,9 +52,11 @@ Material holdouts         18     —  Tabulated optical constants
 Imported STEP             10    10  Synthetic multi-part prismatic assemblies
 Multiphysics              10    10  One-way transfers and imposed fields
 Cross-solver              10    10  Includes SciPy and mesh checks
+Engineering                5     5  Device-level verification
 ==================  ========  ====  =========================================
 
-The default 50 entries exclude C01–C10 and X01–X10. Explicitly requesting an unavailable
+The default 50 entries exclude C01–C10, X01–X10 and F01–F05.
+Use --library for the original 70 or --all for all 75. Explicitly requesting an unavailable
 dependency produces an error. Repeated samples and parameter values never add
 to the study count. The companion HTML lists units, assumptions, thresholds,
 experimental links and commands. The source of truth is optifem_benchmarks/cases.py.
@@ -99,7 +113,7 @@ report even for failures. The optional runs require compatible local packages.
 Scope and reproducibility
 -------------------------
 
-The 70 entries include **18 material datasets in one interpolation family**.
+The original 70 entries include **18 material datasets in one interpolation family**.
 These do not fill the 18 outstanding experimental device slots. The ten STEP
 fixtures are controlled geometric tests, not blind third-party import tests.
 The ten external comparisons include six independent SciPy implementations,

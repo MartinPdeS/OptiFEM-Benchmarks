@@ -40,8 +40,13 @@ def assess(*, case, rows):
 def main():
     """Execute the requested cases and return a nonzero status on failures."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=CASES, action="append")
-    parser.add_argument("--all", action="store_true", help="Include optional CAD and solver comparisons")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--flagships", action="store_true", help="Run the five engineering comparisons")
+    selection.add_argument(
+        "--library", action="store_true", help="Run the original 70 studies for historical comparisons"
+    )
+    selection.add_argument("--case", choices=CASES, action="append")
+    selection.add_argument("--all", action="store_true", help="Include optional CAD and solver comparisons")
     parser.add_argument("--output", type=Path, default=Path("build/report"))
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--history", type=Path, help="Previous published report, retained across protocol changes")
@@ -49,15 +54,16 @@ def main():
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
-    if min(args.repeats, args.timeout) < 1 or (args.case and args.all):
-        parser.error("Use positive limits and choose either --case or --all.")
+    if min(args.repeats, args.timeout) < 1:
+        parser.error("Use positive limits.")
     effort = json.loads(args.effort.read_text()) if args.effort else {}
     if not isinstance(effort, dict) or any(
         code not in CASES or type(minutes) not in (int, float) or not 0 <= minutes < float("inf")
         for code, minutes in effort.items()
     ):
         parser.error("Provide finite nonnegative setup minutes for known cases.")
-    codes = list(dict.fromkeys(args.case or [code for code in CASES if args.all or code[0] not in "CX"]))
+    groups = "F" if args.flagships else "AEMXC" if args.library else "AEMXCF" if args.all else "AEM"
+    codes = list(dict.fromkeys(args.case or [code for code in CASES if code[0] in groups]))
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).parent
     digest = hashlib.sha256()
@@ -95,6 +101,8 @@ def main():
         "repeats": args.repeats,
         "results": {},
     }
+    if args.library and (args.output / "engineering/index.html").exists():
+        report["engineering_link"] = True
     baseline = {}
     if args.history and args.baseline:
         parser.error("Choose either --history or --baseline.")

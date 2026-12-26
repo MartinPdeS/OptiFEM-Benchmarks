@@ -41,6 +41,16 @@ function plot(entry,metric,small){
   }
   return '<svg viewBox="0 0 360 '+height+'" role="img" aria-label="'+metric+' by level" text-anchor="middle" fill="#b9c9dc" font-size="12"><path d="M25 25H335 M25 '+bottom+'H335" stroke="#21344c" stroke-dasharray="4 4"/>'+marks+'</svg>';
 }
+function profile(data){
+  const left=data.x[0],right=data.x.at(-1),top=Math.max(...data.y);
+  const points=data.x.map((x,i)=>[48+290*(x-left)/(right-left),148-124*data.y[i]/top].join(",")).join(" ");
+  return `<svg viewBox="0 0 360 180" role="img" aria-label="Finest level profile" font-size="11" fill="#b9c9dc">
+  <path d="M48 24H338 M48 86H338 M48 148H338" stroke="#30455b" stroke-dasharray="4 4"/>
+  <polygon points="48,148 ${points} 338,148" fill="#65e5cb" opacity=".1"/>
+  <polyline points="${points}" stroke="#65e5cb" stroke-width="2" fill="none"/>
+  <text x="42" y="28" text-anchor="end">${top.toPrecision(3)}</text><text x="42" y="152" text-anchor="end">0</text>
+  <text x="48" y="169">${left.toPrecision(3)}</text><text x="338" y="169" text-anchor="end">${right.toPrecision(3)}</text></svg>`;
+}
 function draw(canvas,data,mode){
   const ctx=canvas.getContext("2d");
   canvas.width=canvas.height=600;
@@ -65,6 +75,10 @@ for(const card of cards){
   const mini=card.querySelector(".mini");
   mini.innerHTML=plot(entry,"Error (%)",true);
   const surface=entry.rows.at(-1).spatial;
+  if(surface?.x){
+    mini.innerHTML=profile(surface);
+    card.querySelector(".profile").innerHTML=profile(surface);
+  }
   if(surface?.cells){
     const preview=document.createElement("canvas");
     mini.prepend(preview);

@@ -1,5 +1,6 @@
 """Offline, interactive benchmark reports."""
 
+import csv
 import json
 from html import escape
 from pathlib import Path
@@ -21,15 +22,27 @@ def render(*, report):
         f'<button aria-pressed="{str(name == "All").lower()}">{name}</button>'
         for name in ["All", *sorted({item["category"] for item in results.values()}), "Issues"]
     )
+    engineering = any(code.startswith("F") for code in results)
+    description = (
+        "Analytical and numerical checks on reduced models. Open each study for the assumptions and mesh sensitivity."
+        if all(code.startswith("F") for code in results)
+        else "Charts show worst relative error by refinement level on independent scales. Material holdouts test interpolation only."
+    )
     parts = [
         '<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>OptiFEM · Benchmarks</title><style>',
         (root / "gallery.css").read_text(encoding="utf-8"),
         '</style><body><header><strong>◈ Opti<b>FEM</b></strong><div class="tools"><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/tree/main/external">Solver comparisons ↗</a><a href="report.json">Raw data ↓</a><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks">GitHub ↗</a></div></header>',
         f'<section class="hero"><span class="eyebrow">VERIFICATION LIBRARY　 /　 ENGINE {escape(report["engine"])}</span><h1>{passed} of {len(results)} selected studies passed</h1>',
         f"<p>{samples} evaluations · {escape(report['platform'])} · {escape(report['date'][:10])}</p>",
-        "<small>Charts show worst relative error by refinement level on independent scales. Material holdouts test interpolation only. Times include reference evaluation. Peak memory includes the interpreter.</small></section>",
+        f"<small>{description} Times include reference evaluation. Peak memory includes the interpreter.</small></section>",
         f'<nav>{controls}<input type="search" aria-label="Find a study" placeholder="Find a study…"></nav><div id="count"></div>',
     ]
+    if engineering:
+        parts.append(
+            '<p><a href="engineering.csv">Engineering results CSV ↓</a> · <a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/ENGINEERING.rst">Models, assumptions and reproduction ↗</a></p>'
+        )
+    if report.get("engineering_link"):
+        parts.append('<p><a href="engineering/">Five engineering comparisons →</a></p>')
     if report.get("history"):
         parts.append(
             '<details id="history"><summary>Previous runs · accuracy, runtime and memory</summary><div class="scroll"><table><tr><th>Engine</th><th>Date</th><th>Passed</th><th>Sum of final medians (s)</th><th>Max RSS (MiB)</th></tr>'
@@ -48,7 +61,7 @@ def render(*, report):
             f"<p>Baseline {escape(report['baseline_engine'])} · Cases omitted from this run: {escape(', '.join(report['omitted']) or 'none')}</p>"
         )
     parts.append("<main>")
-    featured = ["A12", "C07", "A16"]
+    featured = ["F01", "F02", "F03", "F04", "F05", "A12", "C07", "A16"]
     for code in dict.fromkeys([*(key for key in featured if key in results), *sorted(results)]):
         item = results[code]
         category = item["category"]
@@ -61,15 +74,30 @@ def render(*, report):
             f'<div class="charts"><figure><select aria-label="Plot metric" class="metric"><option>Error (%)</option><option>Time (ms)</option><option>Memory (MiB)</option></select><div class="chart"></div><figcaption>Horizontal axis · {escape(item["axis"])}</figcaption></figure>'
         )
         spatial = rows[-1].get("spatial")
-        if spatial:
+        if spatial and "x" in spatial:
+            parts.append(
+                f'<figure><div class="profile"></div><figcaption>{escape(spatial["label"])} · {escape(spatial["axis"])}</figcaption></figure>'
+            )
+        elif spatial:
             options = (
-                "<option>Field</option><option>Reference</option><option>Error</option>" if "field" in spatial else ""
+                "<option>Field</option><option>Reference</option><option>Error</option>"
+                if "exact" in spatial
+                else "<option>Field</option>"
+                if "field" in spatial
+                else ""
             )
             parts.append(
                 f'<figure><select class="view" aria-label="Spatial view">{options}<option>Mesh</option></select><canvas></canvas><figcaption></figcaption></figure>'
             )
         parts.append("</div>")
         parts.append(f"<p>{escape(item['method'])} Limit {percent(item['limit'])} on the final level.</p>")
+        if code.startswith("F") and all(row.get("samples") for row in rows):
+            change = max(
+                abs(new / old - 1) for new, old in zip(rows[-1]["samples"][0]["value"], rows[-2]["samples"][0]["value"])
+            )
+            parts.append(
+                f"<p>Largest change from level 2 to 3 across outputs · {percent(change)}. This measures sensitivity to refinement and does not bound physical error.</p>"
+            )
         if item["setup_minutes"] is not None:
             parts.append(f"<p>Hands-on setup {item['setup_minutes']} min</p>")
         if item["trend"]:
@@ -129,16 +157,72 @@ def publish(*, report, directory):
     from zipfile import ZIP_DEFLATED, ZipFile
 
     root = Path(__file__).parent
+    command = (
+        "--flagships"
+        if set(report["results"]) == {f"F{i:02}" for i in range(1, 6)}
+        else " ".join("--case " + code for code in report["results"])
+    )
     with ZipFile(directory / "source.zip", "w", compression=ZIP_DEFLATED) as bundle:
         for path in sorted(root.iterdir()):
             if path.suffix in {".py", ".css", ".js", ".step", ".json"}:
                 bundle.write(path, f"optifem_benchmarks/{path.name}")
-        for name in ("README.rst", "pyproject.toml", "LICENSE"):
+        for name in ("README.rst", "ENGINEERING.rst", "pyproject.toml", "LICENSE"):
             if (root.parent / name).is_file() and (root.parent / "pyproject.toml").is_file():
                 bundle.write(root.parent / name, name)
         bundle.writestr(
             "REPRODUCE.txt",
-            f"Engine OptiFEM=={report['engine']}\nPython {report['python']}\nFrom this directory run python -m optifem_benchmarks --case A03 or replace A03 with the study ID. See report.json for optional package versions.",
+            f"Engine OptiFEM=={report['engine']}\nPython {report['python']}\nSee ENGINEERING.rst for pinned engine setup. From this directory run python -m optifem_benchmarks {command} --repeats {report['repeats']}. See report.json for optional package versions.",
         )
+    if any(code.startswith("F") for code in report["results"]):
+        with (directory / "engineering.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(
+                [
+                    "case",
+                    "status",
+                    "level",
+                    "repeat",
+                    "observable",
+                    "unit",
+                    "prediction",
+                    "reference",
+                    "relative_error",
+                    "seconds_including_reference",
+                    "peak_bytes",
+                ]
+            )
+            for code, item in report["results"].items():
+                if not code.startswith("F"):
+                    continue
+                names = {
+                    "F01": ["wavelength"],
+                    "F02": ["rise", "shift"],
+                    "F03": ["flow", "span", "arrival"],
+                    "F04": ["rise", "flow", "resistance"],
+                    "F05": ["index_excess_1", "index_excess_2"],
+                }[code]
+                units = item["unit"].split(", ")
+                if len(units) == 1:
+                    units *= len(names)
+                for row in item["rows"]:
+                    for repeat, sample in enumerate(row.get("samples", []), 1):
+                        for name, unit, value, reference in zip(
+                            names, units, sample["value"], sample["reference"], strict=True
+                        ):
+                            writer.writerow(
+                                [
+                                    code,
+                                    item["status"],
+                                    row["level"],
+                                    repeat,
+                                    name,
+                                    unit,
+                                    value,
+                                    reference,
+                                    abs(value / reference - 1),
+                                    sample["seconds"],
+                                    row["peak_bytes"],
+                                ]
+                            )
     (directory / "index.html").write_text(render(report=report), encoding="utf-8")
     (directory / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
