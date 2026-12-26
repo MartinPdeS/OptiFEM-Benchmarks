@@ -8,9 +8,11 @@ function refresh(){
     const entry=studies[card.id];
     const hit=filter==="All"||entry.category===filter||filter==="Issues"&&entry.status!=="PASS";
     card.hidden=!hit||![card.id,entry.title,entry.method].join(" ").toLowerCase().includes(search.value.trim().toLowerCase());
+    document.getElementById("check-"+card.id).hidden=card.hidden;
     if(!card.hidden)count++;
   }
   document.querySelector("#count").textContent=count+" matching studies";
+  document.getElementById("validation").hidden=count===0;
 }
 search.oninput=refresh;
 for(const button of document.querySelectorAll("nav button"))button.onclick=()=>{
@@ -85,6 +87,10 @@ for(const card of cards){
     draw(preview,surface,surface.field?"Field":"Mesh");
 
   }
+  document.querySelector("#check-"+card.id+" a").onclick=()=>{
+    card.open=true;
+    card.querySelector("summary").focus({preventScroll:true});
+  };
   card.ontoggle=()=>{
     card.querySelector("summary .row:last-child b").textContent=card.open?"Close −":"Details ＋";
     if(!card.open)return;

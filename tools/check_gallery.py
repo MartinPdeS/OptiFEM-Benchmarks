@@ -21,6 +21,14 @@ with sync_playwright() as runtime:
         assert ("triangles" if mode == "Mesh" else "m/s") in caption, caption
         images.add(chart.evaluate("node=>node.toDataURL()"))
     assert len(images) == 3 and not errors, errors
+    page.locator("#validation summary").click()
+    page.get_by_label("Find a study").fill("A12")
+    assert page.locator("#validation tbody tr:visible").count() == 1
+    assert "✅ Pass" in page.locator("#check-A12").inner_text()
+    page.locator("#A12 summary").click()
+    page.locator("#check-A12 a").click()
+    page.locator("#A12[open]").wait_for()
+    page.get_by_label("Find a study").fill("")
     page.locator("#A12 .view").select_option("Error")
     page.locator("#A12").screenshot(path="build/duct-preview.png")
     page.set_viewport_size({"width": 390, "height": 844})

@@ -138,6 +138,8 @@ def test_failed_report(tmp_path):
         directory=tmp_path,
     )
     html = (tmp_path / "index.html").read_text()
+    assert "❌ Error" in html
+    assert "| ❌ Error | A01 | Failure | — | 0.01% |" in (tmp_path / "STATUS.md").read_text(encoding="utf-8")
     assert "0 of 1" in html and "<script>bad()" not in html
     with ZipFile(tmp_path / "source.zip") as archive:
         assert "optifem_benchmarks/gallery.js" in archive.namelist()
@@ -155,3 +157,22 @@ def test_engine_fingerprint(monkeypatch, tmp_path):
     assert cli.engine_fingerprint() == original
     (tmp_path / "native.pyd").write_bytes(b"compiled")
     assert cli.engine_fingerprint() != original
+
+
+def test_validation_list():
+    """A missed trend can fail even with a small final error."""
+    from optifem_benchmarks.report import validation_list
+
+    item = {"category": "Analytical", "title": "A | B", "limit": 0.01, "rows": [{"error": 0.005}]}
+    text = validation_list(
+        report={
+            "engine": "test",
+            "date": "2026-12-26",
+            "platform": "test",
+            "repeats": 1,
+            "results": {"A02": {**item, "status": "FAIL"}, "A01": {**item, "status": "PASS"}},
+        }
+    )
+    assert "Analytical · 1/2 passed" in text
+    assert "| ❌ Fail | A02 | A &#124; B | 0.5% | 1% |" in text
+    assert text.index("✅ Pass | A01") < text.index("❌ Fail | A02")

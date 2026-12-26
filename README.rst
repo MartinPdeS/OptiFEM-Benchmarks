@@ -1,7 +1,13 @@
 OptiFEM Benchmarks
 ==================
 
-Browse the interactive library at https://martinpdes.github.io/OptiFEM-Benchmarks/
+**Validation results** · `All 90 studies <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
+
+Open the checklist for ✅ passes and ❌ failures or execution errors.
+Each row gives the measured final error and the study limit. In the
+interactive library, select **Issues** to isolate unsuccessful studies.
+The library and the full checklist may cover different engine versions
+and study selections.
 
 Run reproducible accuracy and performance studies against a separately installed
 OptiFEM engine. The suite uses its public API. The baseline cases adapt work in
@@ -23,10 +29,6 @@ for 20 guided-mode comparisons with SuPyMode, six sphere meshes against
 PyMieSim and six Maxwell solver profiles. The report includes raw SI data,
 reproduction scripts and cases where a finer mesh increased the discrepancy.
 
-.. image:: results/optics-0.34.0/solver.png
-   :alt: At 10,836 unknowns flexible GMRES took 692 ms and 146 MiB compared with 4,085 ms and 422 MiB for direct LU.
-   :target: results/optics-0.34.0/README.md#maxwell-performance
-
 Engineering comparisons
 -----------------------
 
@@ -47,7 +49,9 @@ Use Python 3.12 or later and an environment with OptiFEM 0.29.0 or newer.
    make check
    python -m optifem_benchmarks --output build/current
 
-Open build/current/index.html or process build/current/report.json.
+Open ``build/current/STATUS.md`` for a text checklist of selected studies,
+``build/current/index.html`` for interactive details or ``build/current/report.json``
+for the underlying data.
 To select studies, repeat --case. Optional dependencies stay outside the engine.
 
 .. code-block:: console

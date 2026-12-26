@@ -30,3 +30,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8d7f0}footer{margin-top:
 @media(max-width:720px){body{padding:0 14px 36px}header{height:auto;padding:16px 0}input{width:100%}summary strong{font-size:16px}nav button{font-size:13px}.hero{padding:25px 0 10px}}
 .mini{display:flex;align-items:center;gap:6px;padding:4px 8px}.mini canvas{width:88px;height:88px}.mini svg{min-width:0}
 @media(max-width:600px){header .tools{font-size:12px;gap:10px}header strong{font-size:18px}}
+
+#validation{margin:12px 0}
+#validation summary{display:flex;font-weight:650;padding:12px 18px}
+#validation summary::after{content:"＋";color:var(--a)}
+#validation[open] summary::after{content:"−"}
+#validation .scroll{max-height:60vh}
+#validation th{position:sticky;top:0;background:#14263a}
+#validation :is(th,td):nth-child(2){text-align:left;white-space:normal}
+#validation a{color:var(--ink)}
+#validation tr:hover{background:#14263a}
+@media(max-width:600px){
+  #validation table{font-size:12px}
+  #validation :is(th,td){padding:8px 4px}
+  #validation :is(th,td):nth-child(2){overflow-wrap:anywhere}
+}

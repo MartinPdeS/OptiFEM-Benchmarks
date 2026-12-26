@@ -2,6 +2,7 @@
 
 import csv
 import json
+from collections import Counter
 from html import escape
 from pathlib import Path
 from statistics import median
@@ -10,6 +11,54 @@ from statistics import median
 def percent(value):
     """Format relative differences, including unavailable results."""
     return "—" if value is None else f"{100 * value:.4g}%"
+
+
+STATUS = {"PASS": "✅ Pass", "FAIL": "❌ Fail", "ERROR": "❌ Error"}
+
+
+def validation_list(*, report):
+    """Export the recorded decisions so trend failures survive display rounding."""
+    results = report["results"]
+    counts = Counter(item["status"] for item in results.values())
+    summary = [f"**{len(results)} studies**", f"✅ {counts['PASS']} passed"]
+    if counts["FAIL"]:
+        summary.append(f"❌ {counts['FAIL']} failed")
+    if counts["ERROR"]:
+        summary.append(f"❌ {counts['ERROR']} execution errors")
+    repetitions = "evaluation" if report["repeats"] == 1 else "evaluations"
+    lines = [
+        "# Validation results",
+        "",
+        f"**OptiFEM {report['engine']}** · {report['date'][:10]} UTC · {report['platform']}",
+        "",
+        " · ".join(summary),
+        "",
+        f"The run used {report['repeats']} {repetitions} per level. Only selected studies appear below.",
+        "",
+        "Each row covers one study across all its requested levels. The final error is the largest "
+        "relative error on the last level. A study can fail a refinement check even when its final "
+        "error meets the limit. An error means the run did not complete successfully.",
+        "",
+    ]
+    groups = {}
+    for code, item in sorted(results.items()):
+        groups.setdefault(item["category"], []).append((code, item))
+    for category, items in groups.items():
+        passed = sum(item["status"] == "PASS" for _, item in items)
+        lines.extend(
+            [
+                f"## {category} · {passed}/{len(items)} passed",
+                "",
+                "| Result | ID | Study | Final error | Limit |",
+                "|---|---|---|---:|---:|",
+            ]
+        )
+        for code, item in items:
+            title = escape(item["title"], quote=False).replace("|", "&#124;")
+            error = percent(item["rows"][-1].get("error"))
+            lines.append(f"| {STATUS[item['status']]} | {code} | {title} | {error} | {percent(item['limit'])} |")
+        lines.append("")
+    return "\n".join(lines)
 
 
 def render(*, report):
@@ -37,6 +86,18 @@ def render(*, report):
         f"<small>{description} Times include reference evaluation. Peak memory includes the interpreter.</small></section>",
         f'<nav>{controls}<input type="search" aria-label="Find a study" placeholder="Find a study…"></nav><div id="count"></div>',
     ]
+    parts.append(
+        '<details id="validation"><summary>Validation checklist</summary>'
+        '<div class="scroll"><table><thead><tr><th>Result</th><th>Study</th><th>Final error</th>'
+        "<th>Limit</th></tr></thead><tbody>"
+    )
+    for code, item in sorted(results.items()):
+        parts.append(
+            f'<tr id="check-{code}"><td>{STATUS[item["status"]]}</td>'
+            f'<td><a href="#{code}">{code} · {escape(item["title"])}</a></td>'
+            f"<td>{percent(item['rows'][-1].get('error'))}</td><td>{percent(item['limit'])}</td></tr>"
+        )
+    parts.append("</tbody></table></div></details>")
     if engineering:
         parts.append(
             '<p><a href="engineering.csv">Engineering results CSV ↓</a> · <a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/ENGINEERING.rst">Models, assumptions and reproduction ↗</a></p>'
@@ -46,7 +107,9 @@ def render(*, report):
             '<p><a href="photonics.csv">Optical precision CSV ↓</a> · Development engine with cubic vector modes</p>'
         )
     parts.append(
-        '<p><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/tree/main/results/optics-0.34.0">'
+        '<p><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/STATUS.md">'
+        "Full 90-study checklist ↗</a> · "
+        '<a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/tree/main/results/optics-0.34.0">'
         "OptiFEM 0.34.0 · SuPyMode, PyMieSim and Maxwell solver performance ↗</a></p>"
     )
     if report.get("engineering_link"):
@@ -76,7 +139,7 @@ def render(*, report):
         status = item["status"]
         rows = item["rows"]
         parts.append(
-            f'<details id="{code}"><summary><div class="row"><small>{code}　/　{category}</small><b class="{status}">{status}</b></div><strong>{escape(item["title"])}</strong><div class="mini"></div><div class="row"><span>Final error　{percent(rows[-1].get("error"))}</span><b>Details ＋</b></div></summary><div class="more">'
+            f'<details id="{code}"><summary><div class="row"><small>{code}　/　{category}</small><b class="{status}">{STATUS[status]}</b></div><strong>{escape(item["title"])}</strong><div class="mini"></div><div class="row"><span>Final error　{percent(rows[-1].get("error"))}</span><b>Details ＋</b></div></summary><div class="more">'
         )
         parts.append(
             f'<div class="charts"><figure><select aria-label="Plot metric" class="metric"><option>Error (%)</option><option>Time (ms)</option><option>Memory (MiB)</option></select><div class="chart"></div><figcaption>Horizontal axis · {escape(item["axis"])}</figcaption></figure>'
@@ -254,5 +317,6 @@ def publish(*, report, directory):
                                     row["peak_bytes"],
                                 ]
                             )
+    (directory / "STATUS.md").write_text(validation_list(report=report), encoding="utf-8")
     (directory / "index.html").write_text(render(report=report), encoding="utf-8")
     (directory / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
