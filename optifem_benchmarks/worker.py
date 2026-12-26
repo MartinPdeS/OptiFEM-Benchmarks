@@ -1,19 +1,24 @@
 """Measure one refinement in a fresh interpreter."""
 
 import json
-from pathlib import Path
-import sys
-from time import perf_counter
 import numpy as np
-from .cases import evaluate
+import sys
+from .cases import CASES, evaluate
+from pathlib import Path
+from time import perf_counter
 
 
 def measure(*, code, level, repeats):
     """Time complete evaluations in seconds and retain the worst relative error."""
     samples = []
-    for _ in range(repeats):
+    capture = {}
+    for iteration in range(repeats):
         start = perf_counter()
-        value, reference = evaluate(code=code, level=level)
+        value, reference = evaluate(
+            code=code,
+            level=level,
+            capture=capture if iteration == repeats - 1 and level == CASES[code].levels[-1] else None,
+        )
         seconds = perf_counter() - start
         values = np.atleast_1d(value)
         targets = np.atleast_1d(reference)
@@ -25,30 +30,32 @@ def measure(*, code, level, repeats):
         ):
             raise ValueError("Invalid benchmark values or targets")
         samples.append(
-            dict(
-                seconds=seconds,
-                value=values.real.tolist(),
-                imaginary=values.imag.tolist(),
-                reference=targets.tolist(),
-                error=float(np.max(abs(values / targets - 1))),
-            )
+            {
+                "seconds": seconds,
+                "value": values.real.tolist(),
+                "imaginary": values.imag.tolist(),
+                "reference": targets.real.tolist(),
+                "reference_imaginary": targets.imag.tolist(),
+                "error": float(np.max(abs(values / targets - 1))),
+            }
         )
     peak = None
     if sys.platform in ("darwin", "linux"):
         import resource
 
         peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
-    return dict(
-        level=level,
-        runtime_versions={
+    return {
+        "level": level,
+        "spatial": {key: value.tolist() if isinstance(value, np.ndarray) else value for key, value in capture.items()},
+        "runtime_versions": {
             name: getattr(sys.modules[name], "__version__", None)
-            for name in ("OptiFEM", "gmsh", "PyFiberModes")
+            for name in ("OptiFEM", "gmsh", "PyFiberModes", "PyMieSim", "MomentRT", "scipy")
             if name in sys.modules
         },
-        samples=samples,
-        peak_bytes=peak,
-        error=max(s["error"] for s in samples),
-    )
+        "samples": samples,
+        "peak_bytes": peak,
+        "error": max(s["error"] for s in samples),
+    }
 
 
 if __name__ == "__main__":

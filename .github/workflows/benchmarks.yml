@@ -3,11 +3,18 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -16,9 +23,64 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install ".[testing]"
       - run: make check
-      - run: make benchmark
+      - run: python -m optifem_benchmarks --repeats 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification
+          name: verification-${{ matrix.os }}
           path: build/report
+  library:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: benchmark-publication
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check published engine version
+        id: release
+        run: |
+          status=$(curl --retry 3 -sSL -o previous.json -w '%{http_code}' https://martinpdes.github.io/OptiFEM-Benchmarks/report.json)
+          if [ "$status" = 404 ]; then rm previous.json; elif [ "$status" != 200 ]; then exit 1; fi
+          python - <<'PY'
+          import json,os,pathlib,urllib.request
+          current=json.load(urllib.request.urlopen("https://pypi.org/pypi/OptiFEM/json",timeout=30))["info"]["version"]
+          path=pathlib.Path("previous.json")
+          if os.environ["GITHUB_EVENT_NAME"]!="schedule" or not path.exists() or json.loads(path.read_text())["engine"]!=current:
+              with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+                  print("run=true",file=out)
+          PY
+      - name: Install comparison solvers
+        if: steps.release.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
+          python -m pip install ".[cad,comparison,testing]"
+      - name: Evaluate all studies
+        if: steps.release.outputs.run == 'true'
+        id: studies
+        continue-on-error: true
+        run: |
+          options=()
+          if test -f previous.json; then options+=(--history previous.json); fi
+          python -m optifem_benchmarks --all "${options[@]}"
+          python -m pip freeze --exclude-editable > build/report/environment.txt
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.release.outputs.run == 'true'
+        with:
+          path: build/report
+      - uses: actions/deploy-pages@v4
+        if: steps.release.outputs.run == 'true'
+        id: deployment
+      - name: Enforce numerical gates after publishing failures
+        if: steps.studies.outcome == 'failure'
+        run: exit 1

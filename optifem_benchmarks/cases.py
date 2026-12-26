@@ -1,10 +1,13 @@
 """Small deterministic OptiFEM studies in SI units, adapted from the MIT engine verification suite."""
 
-from dataclasses import dataclass
-from pathlib import Path
-from math import sinh, acos, exp, hypot, pi, sqrt, tanh
+import json
 import numpy as np
 import OptiFEM as fem
+from .comparisons import compare
+from .studies import SECTIONS, coupled
+from dataclasses import dataclass
+from math import acos, exp, hypot, pi, sinh, sqrt, tanh
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -253,8 +256,196 @@ CASES = {
 }
 
 
-def evaluate(*, code, level):
+for code, (title, area) in SECTIONS.items():
+    resistance = (1.5 + (0.25 if code == "C10" else 0)) / area * 1e3
+    CASES[code] = Case(
+        "STEP · " + title,
+        "W",
+        1 / resistance,
+        0.008,
+        "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area "
+        + f"{area:.8g} mm². Insulated sides. Synthetic STEP import.",
+        (4, 6, 8),
+        "intervals/mm",
+    )
+SPECTRA = json.loads(Path(__file__).with_name("spectra.json").read_text())
+for index, record in enumerate(SPECTRA, 3):
+    CASES[f"E{index:02}"] = Case(
+        record["material"].replace("/", " · "),
+        "complex index",
+        None,
+        0.1,
+        "Visible-band tabulated optical constants. Hold out the centre row of nine consecutive samples near 600 nm. Interpolate n + ik between symmetric neighbours. A 10% screening threshold on the complex index does not establish accuracy of weak absorption.",
+        (1, 2, 4),
+        "inverse sample stride",
+        False,
+        record["source"],
+    )
+CASES.update(
+    {
+        "M03": Case(
+            "Thermal expansion",
+            "m",
+            1e-6,
+            1e-6,
+            "10 mm bar at 300–320 K. Integrate axial strain αΔT with α = 10⁻⁵/K and ν = 0.",
+            (4, 6, 8),
+        ),
+        "M04": Case(
+            "Heated ring shift",
+            "m",
+            None,
+            0.004,
+            "Compare computed wavelength shift to annular thermal resistance and local group dispersion at 100 µW. Both estimates use the same cold resonance.",
+            (24, 48, 96),
+            "sectors",
+            True,
+        ),
+        "M05": Case(
+            "Thermo-optic switch",
+            "1",
+            None,
+            0.005,
+            "Uniform heating of an insulated-sided slab. Use its mean rise in the balanced switch law sin²(π Δn L/λ), L = 100 µm.",
+            trend=True,
+        ),
+        "M06": Case(
+            "Shear-flow tracer",
+            "m",
+            0.5,
+            1e-6,
+            "Solve Couette flow and integrate dx/dt = y from (0.1, 0.4) for one second.",
+            (4, 8, 12),
+        ),
+        "M07": Case(
+            "Gravitational settling",
+            "m",
+            None,
+            1e-8,
+            "100 µm sphere at 1200 kg/m³ in still water. Integrate Stokes drag with buoyancy for 0.1 s.",
+        ),
+        "M08": Case(
+            "Acoustic radiation force density",
+            "N/m³",
+            None,
+            1e-8,
+            "Integrate −∇(χ|p|²/4ρc²) for p = 10⁵x Pa and contrast 0.5. Prescribed pressure.",
+        ),
+        "M09": Case(
+            "Dielectrophoretic force density",
+            "N/m³",
+            3e-9,
+            1e-6,
+            "Recover the mean dipole force density in the central half of the unit square at prescribed RMS voltage x².",
+        ),
+        "M10": Case(
+            "Electrostatic carrier balance",
+            "m⁻¹",
+            exp(1) - 1,
+            0.001,
+            "Solve a 25 mV potential drop then electron equilibrium. Integrate exp(x) over the unit square.",
+            trend=True,
+        ),
+    }
+)
+
+CASES.update(
+    {
+        "X02": Case(
+            "Sphere · PyMieSim",
+            "m²",
+            None,
+            0.07,
+            "Scattering and absorption cross sections of an isolated radius 200 nm sphere at 1 µm, n = 1.2 + 0.01i. Volume discretization versus Mie series.",
+            (6, 8, 9),
+            "global intervals",
+        ),
+        "X03": Case(
+            "Robin slab · MomentRT",
+            "W/m²",
+            None,
+            1e-8,
+            "Mean nodal fluence under 1 mW on a 2 × 2 × 4 mm slab. Matched P1 diffusion assumptions and grid. Shared methods limit independence.",
+            (2, 4, 8),
+        ),
+        "X04": Case(
+            "Tetrahedron volume · Gmsh",
+            "m³",
+            1.0,
+            1e-9,
+            "Compare integrated mesh volume of independent structured and unstructured unit cubes. A geometric invariant only.",
+            (3, 5, 8),
+        ),
+        "X05": Case(
+            "Convective heater · SciPy BVP",
+            "K",
+            None,
+            0.002,
+            "Mean temperature rise with k = 2, h = 4, q = 12. Compare triangular FEM with adaptive 1D collocation.",
+            trend=True,
+        ),
+        "X06": Case(
+            "Bimolecular decay · SciPy",
+            "1",
+            None,
+            0.001,
+            "Trapezoidal reaction diffusion versus DOP853 for u′ = −u²/2 with uniform initial u = 1 at 2 s.",
+            axis="time steps",
+            trend=True,
+        ),
+        "X07": Case(
+            "Vortex trajectory · SciPy",
+            "m",
+            None,
+            0.002,
+            "Compare position at 2 s to DOP853 for solid-body rotation around (0.5, 0.5).",
+            (16, 32, 64),
+            "time steps",
+            True,
+        ),
+        "X08": Case(
+            "MEMS equilibrium · SciPy",
+            "m",
+            None,
+            1e-8,
+            "Stable displacement at 4 V and 2 µm gap. Brent root versus reduced parallel-plate model.",
+            (1,),
+            "reduced model",
+        ),
+        "X09": Case(
+            "Acoustic cavity · SciPy",
+            "Hz",
+            None,
+            0.002,
+            "Third axial mode of a 1 m tube at 340 m/s. Compare tetrahedra to 2048-cell finite differences.",
+            (24, 48, 96),
+            "intervals",
+            True,
+        ),
+        "X10": Case(
+            "Rectangular duct · SciPy",
+            "m³/s",
+            None,
+            0.005,
+            "Flow through a 2 × 1 m section with unit viscosity and pressure gradient. Compare with a sparse 256 × 128 finite difference grid.",
+            trend=True,
+        ),
+    }
+)
+
+
+def evaluate(*, code, level, capture=None):
     """Return one observable and its independent target in the case units."""
+    if code.startswith("X") and code != "X01":
+        return compare(code=code, n=level)
+    if code.startswith("M") and code >= "M03":
+        return coupled(code=code, n=level)
+    if code.startswith("E") and code >= "E03":
+        rows = np.array(SPECTRA[int(code[1:]) - 3]["rows"])
+        center = np.clip(np.argmin(abs(rows[:, 0] - 0.6)), 4, len(rows) - 5)
+        bounds = rows[[center - 4 // level, center + 4 // level]]
+        material = fem.Material.tabulated(wavelengths=bounds[:, 0] * 1e-6, indices=bounds[:, 1] + 1j * bounds[:, 2])
+        return material(wavelength=rows[center, 0] * 1e-6), complex(*rows[center, 1:])
     case = CASES[code]
     reference = case.reference
     n = level
@@ -298,6 +489,10 @@ def evaluate(*, code, level):
                 if code == "A01"
                 else np.average(result.cell_values, weights=mesh.measures) - 300
             )
+            if capture is not None:
+                x = mesh.points[mesh.cells, 0].mean(axis=1)
+                exact = 300 - 5 * x if code == "A01" else 300 + (4 if code == "A03" else 1) * x * (1 - x)
+                capture.update(points=mesh.points, cells=mesh.cells, field=result.cell_values, exact=exact, unit="K")
     elif code == "A04":
         sine = np.sin(np.linspace(0, pi, n + 1))
         source = 6 * pi**2 * sine[:, None, None] * sine[None, :, None] * sine
@@ -330,7 +525,17 @@ def evaluate(*, code, level):
         solver.set_voltage(boundary="x_max", voltage=0)
         if code == "A09":
             solver.add_source(density=6)
-        value = solver.solve().dissipated_power
+        result = solver.solve()
+        value = result.dissipated_power
+        if capture is not None:
+            x = mesh.points[mesh.cells, 0].mean(axis=1)
+            capture.update(
+                points=mesh.points,
+                cells=mesh.cells,
+                field=result.potential[mesh.cells].mean(axis=1),
+                exact=1 - x if code == "A08" else x * (1 - x),
+                unit="V",
+            )
     elif code == "A10":
         x = mesh.points[:, 0]
         density, _ = fem.carrier_transport(
@@ -356,7 +561,16 @@ def evaluate(*, code, level):
             .mean()
         )
     elif code == "A12":
-        _, value = fem.duct_flow(space=mesh, viscosity=2, pressure_drop_per_length=2)
+        velocity, value = fem.duct_flow(space=mesh, viscosity=2, pressure_drop_per_length=2)
+        if capture is not None:
+            x, y = mesh.points[mesh.cells].mean(axis=1).T
+            exact = sum(
+                4 / (i * pi) ** 3 * (1 - np.cosh(i * pi * (y - 0.5)) / np.cosh(i * pi / 2)) * np.sin(i * pi * x)
+                for i in range(1, 100, 2)
+            )
+            capture.update(
+                points=mesh.points, cells=mesh.cells, field=velocity[mesh.cells].mean(axis=1), exact=exact, unit="m/s"
+            )
     elif code == "A13":
         model = fem.reaction_diffusion(mesh=mesh, diffusivity=0.02, reaction="k*u*(1-u)", rates={"k": 1.0})
         value = list(model.integrate(initial=0.2, times=np.linspace(0, 1, n + 1), theta=0.5))[-1].values.mean()
@@ -410,12 +624,12 @@ def evaluate(*, code, level):
             boundary_source=entrance.astype(float),
         )
         value = field[mesh.points[:, 2] == 1].mean()
-    elif code == "C01":
+    elif code.startswith("C"):
         with fem.CAD(unit=1e-3) as cad:
-            tags = cad.import_step(path=Path(__file__).with_name("bored.step"))
+            tags = cad.import_step(path=Path(__file__).with_name("bored.step" if code == "C01" else code + ".step"))
             parts = dict(
                 zip(
-                    ("left", "right"),
+                    ("left", "center", "right") if code == "C10" else ("left", "right"),
                     sorted(tags, key=lambda tag: cad.occ.getCenterOfMass(3, tag)[0]),
                     strict=True,
                 )
@@ -423,14 +637,19 @@ def evaluate(*, code, level):
             mesh = cad.mesh(
                 regions={name: [tag] for name, tag in parts.items()},
                 spacing=1 / n,
-                curvature=3 * n,
+                curvature=3 * n if code == "C01" else 4 * n,
             )
         facets = {"left": "x_min", "right": "x_max"}
-        sigma = np.array([{"left": 1.0, "right": 2.0}[mesh.region_names[i]] for i in mesh.cell_labels])
+        sigma = np.array([{"left": 1.0, "center": 4.0, "right": 2.0}[mesh.region_names[i]] for i in mesh.cell_labels])
         solver = fem.CurrentSolver(mesh=mesh, conductivity=sigma)
         solver.set_voltage(boundary=facets["left"], voltage=1)
         solver.set_voltage(boundary=facets["right"], voltage=0)
-        value = solver.solve().dissipated_power
+        result = solver.solve()
+        value = result.dissipated_power
+        if capture is not None:
+            triangles = mesh.boundary_facets[mesh.face_indices(name="x_min")]
+            used, cells = np.unique(triangles.ravel(), return_inverse=True)
+            capture.update(points=mesh.points[used, 1:] * 1000, cells=cells.reshape(-1, 3), unit="mm")
     elif code == "E01":
         group = 1550e-9**2 / (2 * pi * 20e-6 * 7.3e-9)
         value = [

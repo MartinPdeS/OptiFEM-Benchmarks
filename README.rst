@@ -1,6 +1,8 @@
 OptiFEM Benchmarks
 ==================
 
+Browse the interactive library at https://martinpdes.github.io/OptiFEM-Benchmarks/
+
 Run reproducible accuracy and performance studies against a separately installed
 OptiFEM engine. The suite uses its public API. The baseline cases adapt work in
 OptiFEM v0.29.0 validation/ and tests/ under the MIT license. These are internal
@@ -34,12 +36,13 @@ Category            Included  Goal  Scope
 ==================  ========  ====  =========================================
 Analytical                20    20  Heat, DC, transport, mechanics and waves
 Experimental               2    20  Microring spacing and tube resonance
-Imported STEP              1    10  Synthetic two-part bored conductor
-Multiphysics               2    10  Joule heating and prescribed piezo strain
-Cross-solver               1    10  LP01 mode against PyFiberModes
+Material holdouts         18     —  Tabulated optical constants
+Imported STEP             10    10  Synthetic multi-part prismatic assemblies
+Multiphysics              10    10  One-way transfers and imposed fields
+Cross-solver              10    10  Includes SciPy and mesh checks
 ==================  ========  ====  =========================================
 
-The default 24 studies exclude C01 and X01. Explicitly requesting an unavailable
+The default 50 entries exclude C01–C10 and X01–X10. Explicitly requesting an unavailable
 dependency produces an error. Repeated samples and parameter values never add
 to the study count. The companion HTML lists units, assumptions, thresholds,
 experimental links and commands. The source of truth is optifem_benchmarks/cases.py.
@@ -92,3 +95,42 @@ build flags separately. Performance differences do not fail CI.
 Errors, missing results, timeouts and numerical failures give a nonzero exit
 status. Per-level errors and warnings remain visible. CI uploads the default
 report even for failures. The optional runs require compatible local packages.
+
+Scope and reproducibility
+-------------------------
+
+The 70 entries include **18 material datasets in one interpolation family**.
+These do not fill the 18 outstanding experimental device slots. The ten STEP
+fixtures are controlled geometric tests, not blind third-party import tests.
+The ten external comparisons include six independent SciPy implementations,
+Gmsh cell volumes, MomentRT slab diffusion, PyFiberModes LP01 and PyMieSim
+sphere scattering. No commercial solver was run. M03–M10 include reduced
+one-way couplings and imposed pressure or voltage fields.
+
+The visible spectra in spectra.json come from the CC0 RefractiveIndex.INFO
+database (https://github.com/polyanskiy/refractiveindex.info-database,
+Polyanskiy 2024, https://doi.org/10.1038/s41597-023-02898-2).
+Each case links to its pinned source file with original paper citation and
+measurement or modelling conditions. The data include derived optical constants.
+Rebuild with python tools/spectra.py. In 400–750 nm select the row nearest
+600 nm with four neighbours on each side. Exclude it and interpolate the
+complex index between neighbours at offsets 4, 2 and 1. Errors are normalized
+by the complex modulus. Weak extinction can be poorly constrained even at low
+relative error. These are within-table checks, not new optical measurements.
+
+Use python tools/fixtures.py to regenerate C02–C10 with the CAD extra.
+The optional Gmsh backend imports each STEP on each level. No executable
+external reference data are downloaded at run time.
+
+The library offers searchable per-study plots, numerical tables, individual
+JSON and a source archive. A01, A03, A08, A09, A12 and M01 also include cell
+centroid fields, pointwise reference values and absolute differences on the
+actual mesh. For STEP imports the mesh view is the inlet cross section.
+No synthetic field maps are shown for scalar-only results.
+
+CI runs the core on Linux, macOS and Windows. The Linux publication job runs
+the full suite on main and checks PyPI every six hours for a newer stable
+engine. Very closely spaced releases may require a manual run. Previous
+published summaries are retained for 30 runs. Compare times only for matching
+protocols and systems. --history accepts an older report even when the suite
+changes, while --baseline enforces the same protocol.

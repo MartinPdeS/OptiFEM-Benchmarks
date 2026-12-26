@@ -1,13 +1,13 @@
 """Public solver checks and regression tests for failure reporting."""
 
 import json
-from pathlib import Path
+import pytest
 import subprocess
 import sys
-import pytest
 from optifem_benchmarks import worker
 from optifem_benchmarks.__main__ import assess
 from optifem_benchmarks.cases import CASES
+from pathlib import Path
 
 
 @pytest.mark.parametrize("code", ["A03", "A04", "A09", "A12", "A13", "A15", "A20", "M01"])
@@ -36,7 +36,7 @@ def test_nonfinite(monkeypatch):
 def test_policy():
     """A missing level or a stalled convergence check cannot pass."""
     case = CASES["A03"]
-    rows = [dict(level=n, error=0.001) for n in case.levels]
+    rows = [{"level": n, "error": 0.001} for n in case.levels]
     assert assess(case=case, rows=rows) == "FAIL"
     assert assess(case=case, rows=rows[:-1]) == "ERROR"
     rows[0]["failure"] = "crash"
@@ -72,3 +72,72 @@ def test_step_fixture():
     from optifem_benchmarks import cases
 
     assert Path(cases.__file__).with_name("bored.step").read_text().count("MANIFOLD_SOLID_BREP") == 2
+
+
+def test_spectral_holdouts():
+    """Recover the withheld complex datum and keep both components in JSON."""
+    import numpy as np
+    from optifem_benchmarks.cases import SPECTRA
+
+    assert len(SPECTRA) == 18
+    for index, data in enumerate(SPECTRA, 3):
+        table = np.asarray(data["rows"])
+        assert (np.diff(table[:, 0]) > 0).all()
+        center = np.clip(np.argmin(abs(table[:, 0] - 0.6)), 4, len(table) - 5)
+        code = f"E{index:02}"
+        sample = worker.measure(code=code, level=4, repeats=1)["samples"][0]
+        exact = complex(*table[center, 1:])
+        assert complex(sample["reference"][0], sample["reference_imaginary"][0]) == exact
+        assert sample["error"] < CASES[code].limit
+
+
+@pytest.mark.parametrize("code", [f"M{i:02}" for i in range(3, 11)])
+def test_coupled(code):
+    """Check all additional coupled observables against the specified limits."""
+    case = CASES[code]
+    assert assess(case=case, rows=[worker.measure(code=code, level=n, repeats=1) for n in case.levels]) == "PASS"
+
+
+def test_spatial_error():
+    """Compare the computed source-driven voltage and exact centroid field."""
+    import numpy as np
+
+    spatial = worker.measure(code="A09", level=32, repeats=1)["spatial"]
+    assert len(spatial["cells"]) == len(spatial["field"])
+    np.testing.assert_allclose(spatial["exact"], spatial["field"], rtol=0, atol=0.00025)
+
+
+def test_failed_report(tmp_path):
+    """Retain a failed measurement and escape its diagnostics in the offline HTML."""
+    from optifem_benchmarks.report import publish
+    from zipfile import ZipFile
+
+    entry = {
+        "code": "A01",
+        "title": "Failure",
+        "category": "Test",
+        "status": "ERROR",
+        "rows": [{"failure": "</script><script>bad()", "level": 8}],
+        "source": "",
+        "method": "test",
+        "axis": "grid",
+        "unit": "K",
+        "setup_minutes": None,
+        "limit": 1e-4,
+        "trend": False,
+    }
+    publish(
+        report={
+            "engine": "test",
+            "python": "test",
+            "date": "",
+            "platform": "",
+            "results": {"A01": entry},
+            "repeats": 1,
+        },
+        directory=tmp_path,
+    )
+    html = (tmp_path / "index.html").read_text()
+    assert "0 of 1" in html and "<script>bad()" not in html
+    with ZipFile(tmp_path / "source.zip") as archive:
+        assert "optifem_benchmarks/gallery.js" in archive.namelist()

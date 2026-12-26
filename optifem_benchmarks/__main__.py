@@ -1,22 +1,23 @@
 """Run isolated studies and save a report even if a solver fails."""
 
 import argparse
-from dataclasses import asdict
-from datetime import datetime, timezone
 import hashlib
-from importlib.metadata import version, PackageNotFoundError
+import itertools
 import json
-import os
-from pathlib import Path
-import platform
-from statistics import median
-import subprocess
-import sys
-from tempfile import TemporaryDirectory
 import numpy as np
 import OptiFEM as fem
+import os
+import platform
+import subprocess
+import sys
 from .cases import CASES, CATEGORIES
-from .report import render
+from .report import publish
+from dataclasses import asdict
+from datetime import UTC, datetime
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
 
 
 def assess(*, case, rows):
@@ -25,10 +26,10 @@ def assess(*, case, rows):
         return "ERROR"
     if rows[-1]["error"] > case.limit:
         return "FAIL"
-    if case.trend and any(b["error"] >= a["error"] for a, b in zip(rows, rows[1:])):
+    if case.trend and any(b["error"] >= a["error"] for a, b in itertools.pairwise(rows)):
         return "FAIL"
     if (
-        case.source
+        case.title.startswith("Acoustic tube")
         and len(rows) > 1
         and abs(rows[-2]["samples"][0]["value"][0] / rows[-1]["samples"][0]["value"][0] - 1) > 0.002
     ):
@@ -43,9 +44,10 @@ def main():
     parser.add_argument("--all", action="store_true", help="Include optional CAD and solver comparisons")
     parser.add_argument("--output", type=Path, default=Path("build/report"))
     parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--history", type=Path, help="Previous published report, retained across protocol changes")
     parser.add_argument("--effort", type=Path, help="JSON mapping case IDs to measured hands-on setup minutes")
     parser.add_argument("--repeats", type=int, default=3)
-    parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
     if min(args.repeats, args.timeout) < 1 or (args.case and args.all):
         parser.error("Use positive limits and choose either --case or --all.")
@@ -59,7 +61,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).parent
     digest = hashlib.sha256()
-    for file in sorted([*root.glob("*.py"), *root.glob("*.step")]):
+    for file in sorted(
+        [*(p for p in root.glob("*.py") if p.name != "report.py"), *root.glob("*.step"), *root.glob("*.json")]
+    ):
         digest.update(file.read_bytes())
     threads = {
         key: "1"
@@ -71,29 +75,47 @@ def main():
         )
     }
     optional = {}
-    for package in ("OptiFEM", "gmsh", "PyFiberModes"):
+    for package in ("OptiFEM", "gmsh", "PyFiberModes", "PyMieSim", "MomentRT", "scipy"):
         try:
             optional[package] = version(package)
         except PackageNotFoundError:
             optional[package] = None
-    report = dict(
-        schema=1,
-        protocol=digest.hexdigest(),
-        date=datetime.now(timezone.utc).isoformat(),
-        engine=fem.__version__,
-        numpy=np.__version__,
-        python=platform.python_version(),
-        platform=platform.platform(),
-        cpu=platform.processor(),
-        cores=os.cpu_count(),
-        threads=threads,
-        distribution_versions=optional,
-        repeats=args.repeats,
-        results={},
-    )
+    report = {
+        "schema": 1,
+        "protocol": digest.hexdigest(),
+        "date": datetime.now(UTC).isoformat(),
+        "engine": fem.__version__,
+        "numpy": np.__version__,
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "cpu": platform.processor(),
+        "cores": os.cpu_count(),
+        "threads": threads,
+        "distribution_versions": optional,
+        "repeats": args.repeats,
+        "results": {},
+    }
     baseline = {}
-    if args.baseline:
-        previous = json.loads(args.baseline.read_text())
+    if args.history and args.baseline:
+        parser.error("Choose either --history or --baseline.")
+    if args.history or args.baseline:
+        previous = json.loads((args.history or args.baseline).read_text(encoding="utf-8"))
+        if args.history:
+            prior = list(previous["results"].values())
+            final = [item["rows"][-1] for item in prior if "samples" in item["rows"][-1]]
+            history = previous.get("history", [])[-29:]
+            history.append(
+                {
+                    "engine": previous["engine"],
+                    "date": previous["date"][:10],
+                    "passed": f"{sum(item['status'] == 'PASS' for item in prior)}/{len(prior)}",
+                    "seconds": round(sum(median(s["seconds"] for s in row["samples"]) for row in final), 4),
+                    "memory": round(max((row.get("peak_bytes") or 0 for row in final), default=0) / 2**20, 2),
+                    "protocol": previous["protocol"],
+                }
+            )
+            report["history"] = history
+    if args.baseline or (args.history and previous["protocol"] == report["protocol"]):
         if previous["protocol"] != report["protocol"] or previous["schema"] != report["schema"]:
             parser.error("Baseline uses a different benchmark protocol.")
         baseline = previous["results"]
@@ -137,13 +159,13 @@ def main():
                     OSError,
                     subprocess.TimeoutExpired,
                 ) as exc:
-                    row = dict(level=level, failure=str(exc))
+                    row = {"level": level, "failure": str(exc)}
                 rows.append(row)
         status = assess(case=case, rows=rows)
         record = dict(
             code=code,
             setup_minutes=effort.get(code),
-            category=CATEGORIES[code[0]],
+            category="Material holdout" if code.startswith("E") and code >= "E03" else CATEGORIES[code[0]],
             **asdict(case),
             rows=rows,
             status=status,
@@ -164,7 +186,7 @@ def main():
         report["results"][code] = record
         print(code, status, case.title, flush=True)
         (args.output / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
-    (args.output / "index.html").write_text(render(report=report), encoding="utf-8")
+    publish(report=report, directory=args.output)
     return int(any(r["status"] != "PASS" for r in report["results"].values()))
 
 

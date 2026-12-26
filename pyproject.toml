@@ -14,11 +14,11 @@ dependencies = ["OptiFEM>=0.29.0", "numpy>=1.26"]
 
 [project.optional-dependencies]
 cad = ["gmsh>=4.13,<5"]
-comparison = ["PyFiberModes>=1.2"]
-testing = ["pytest>=8", "ruff"]
+comparison = ["PyFiberModes>=1.2", "PyMieSim", "MomentRT", "scipy"]
+testing = ["pytest>=8", "ruff==0.11.2"]
 
 [project.scripts]
 optifem-benchmarks = "optifem_benchmarks.__main__:main"
 
 [tool.setuptools.package-data]
-optifem_benchmarks = ["*.step"]
+optifem_benchmarks = ["*.step","*.json","*.css","*.js"]
