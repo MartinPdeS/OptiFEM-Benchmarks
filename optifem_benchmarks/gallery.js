@@ -80,7 +80,7 @@ for(const card of cards){
     const data=entry.rows.at(-1).spatial;
     const view=card.querySelector(".view");
     if(view){
-      view.onchange=()=>draw(card.querySelector("canvas"),data,view.value);
+      view.onchange=()=>draw(card.querySelector("figure canvas"),data,view.value);
       view.onchange();
     }
   };
