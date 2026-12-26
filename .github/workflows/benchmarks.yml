@@ -1,6 +1,7 @@
 name: Benchmark studies
 on:
   push:
+    paths-ignore: ["external/**", ".github/workflows/external.yml"]
   pull_request:
   workflow_dispatch:
   schedule:
