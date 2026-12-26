@@ -1,5 +1,8 @@
-Five engineering comparisons
-=============================
+Engineering comparisons
+=======================
+
+Historical five-case baseline
+-----------------------------
 
 The `interactive report <https://martinpdes.github.io/OptiFEM-Benchmarks/engineering/>`_
 shows errors, time, peak memory and a profile or field for each study.
@@ -146,3 +149,30 @@ box test checks both polarizations against the discrete and continuum TE
 spectra. Require FEM residuals below 1e-7 and final discrepancy within 5%
 of index excess. Grid staircasing can change the reference nonmonotonically.
 These two modes do not establish open-fiber attenuation or beat length.
+
+
+Additional development fixtures
+-------------------------------
+
+Run ``python -m optifem_benchmarks --flagships`` to include the following
+five cases alongside the historical five. Each uses levels 1, 2 and 3.
+
+* F06 applies 1 mV across 100 and 200 µm conductors joined over a
+  200 µm square. Check current against series resistance, including the
+  specific interface resistance. Uniform current is a patch test.
+* F07 closes a frictionless two-layer pad by 100 nm. Compare with the
+  series compliance using Young moduli of 2 and 4 GPa. Poisson ratios
+  vanish. This test assumes full contact throughout compression.
+* F08 diffuses a half-cosine temperature perturbation on an insulated
+  1 mm strip. Its amplitude after 0.1 s is 10 exp(−π²/10) K. Space and
+  time refine together, so the table reports combined sensitivity.
+* F09 predicts normalized pressure at the rigid end of a 1 m duct driven
+  at 50 Hz. The plane-wave solution is the reciprocal cosine of the
+  wavenumber times the length. The walls are lossless.
+* F10 drives a film heater at 1 V. The reference rise equals the volumetric
+  Joule power density times H/h + H²/(3k) for thickness H, surface
+  conductance h and conductivity k. Only the lower surface is cooled.
+
+The numerical limits and physical inputs are in ``cases.py`` and
+``devices.py``. These fixtures are synthetic and provide no experimental
+uncertainty estimate.

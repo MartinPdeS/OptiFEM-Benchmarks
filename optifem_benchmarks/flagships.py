@@ -214,7 +214,7 @@ def cooling(*, level, capture=None):
     return [rise, flow, resistance], [target, exact_flow, exact_resistance]
 
 
-def vector_reference(*, n, side, wavelength, centers, radii, indices):
+def vector_reference(*, n, side, wavelength, centers, radii, indices, samples=1):
     """Compute PEC guide indices with staggered transverse H differences on an n by n grid.
 
     Normal H vanishes at the walls. Divergence lives at cell centers and
@@ -228,7 +228,20 @@ def vector_reference(*, n, side, wavelength, centers, radii, indices):
         grid = np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2)
         values = np.full(len(grid), indices[0] ** 2)
         for center, radius, index in zip(centers, radii, indices[1:]):
-            values[np.sum(((grid - center) / radius) ** 2, axis=1) < 1] = index**2
+            if samples == 1:
+                values[np.sum(((grid - center) / radius) ** 2, axis=1) < 1] = index**2
+                continue
+            # Average epsilon over the staggered control square before forming its reciprocal.
+            band = np.all(abs(grid - center) < radius + step, axis=1)
+            where = grid[band] - center
+            offsets = ((np.arange(samples) + 0.5) / samples - 0.5) * step
+            fill = np.mean(
+                ((where[:, 0, None, None] + offsets) / radius[0]) ** 2
+                + ((where[:, 1, None, None] + offsets[:, None]) / radius[1]) ** 2
+                < 1,
+                axis=(1, 2),
+            )
+            values[band] += fill * (index**2 - indices[0] ** 2)
         return values
 
     edge = np.r_[epsilon(nodes[1:-1], middle), epsilon(middle, nodes[1:-1])]
@@ -254,14 +267,19 @@ def vector_reference(*, n, side, wavelength, centers, radii, indices):
     return np.sqrt(np.sort(values.real)[::-1])
 
 
-def fiber(*, level, capture=None):
+def fiber(*, level, capture=None, splitting=False):
     """Compare the two largest vector modal index excesses above the host."""
     side, wavelength = 12e-6, 1.55e-6
     centers = np.array([[0, 0], [3.3, 0], [-3.3, 0], [0, 2.7], [0, -2.7]]) * 1e-6
     radii = np.array([[2, 1.55], [0.62, 1.1], [0.62, 1.1], [1, 0.55], [1, 0.55]]) * 1e-6
     indices = np.array([1.44, 1.49, 1.4, 1.4, 1.4, 1.4])
     mesh = fem.inclusion_mesh(
-        size=[side, side], centers=centers, radii=radii, spacing=1.1e-6 / level, targets=np.full(5, 0.42e-6 / level)
+        size=[side, side],
+        centers=centers,
+        radii=radii,
+        spacing=1.1e-6 / level,
+        targets=np.full(5, 0.42e-6 / level),
+        **({"curved": True} if splitting else {}),
     )
     modes = fem.solve_vector_modes(
         space=mesh,
@@ -269,21 +287,41 @@ def fiber(*, level, capture=None):
         refractive_index=indices[mesh.cell_labels],
         target_index=1.49,
         count=2,
-        rtol=1e-9,
+        rtol=1e-10 if splitting else 1e-9,
+        order=2 if splitting else 1,
     )
     if np.max(modes.residuals) > 1e-7:
         raise ValueError("Unconverged vector modes.")
     values = np.sort(modes.effective_indices.real)[::-1]
     reference = vector_reference(
-        n=36 * level, side=side, wavelength=wavelength, centers=centers, radii=radii, indices=indices
+        n=(72 if splitting else 36) * level,
+        samples=12 if splitting else 1,
+        side=side,
+        wavelength=wavelength,
+        centers=centers,
+        radii=radii,
+        indices=indices,
     )
     if capture is not None:
         capture.update(
             points=mesh.points - mesh.points.min(axis=0),
-            cells=mesh.cells,
+            cells=mesh.cells[:, :3],
             field=np.sum(abs(modes.electric[:, :, np.argmax(modes.effective_indices.real)]) ** 2, axis=1),
             unit="V²/m²",
         )
+    if splitting:
+        cubic = fem.solve_vector_modes(
+            space=mesh,
+            wavelength=wavelength,
+            refractive_index=indices[mesh.cell_labels],
+            target_index=1.49,
+            count=2,
+            rtol=1e-10,
+            order=3,
+        )
+        if np.max(cubic.residuals) > 1e-7:
+            raise ValueError("Unconverged cubic modes.")
+        return [modes.birefringence, cubic.birefringence], [reference[0] - reference[1]] * 2
     return values - 1.44, reference - 1.44
 
 

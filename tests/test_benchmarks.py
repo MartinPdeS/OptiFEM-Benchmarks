@@ -141,3 +141,17 @@ def test_failed_report(tmp_path):
     assert "0 of 1" in html and "<script>bad()" not in html
     with ZipFile(tmp_path / "source.zip") as archive:
         assert "optifem_benchmarks/gallery.js" in archive.namelist()
+
+
+def test_engine_fingerprint(monkeypatch, tmp_path):
+    """Distinguish two development builds even when their version strings match."""
+    from optifem_benchmarks import __main__ as cli
+
+    source = tmp_path / "__init__.py"
+    source.write_text("version = '1'")
+    monkeypatch.setattr(cli.fem, "__file__", str(source))
+    original = cli.engine_fingerprint()
+    (tmp_path / "ignored.pyc").write_bytes(b"cache")
+    assert cli.engine_fingerprint() == original
+    (tmp_path / "native.pyd").write_bytes(b"compiled")
+    assert cli.engine_fingerprint() != original

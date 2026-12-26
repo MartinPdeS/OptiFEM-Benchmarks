@@ -92,3 +92,15 @@ def test_engineering_export(tmp_path):
         ("F02", "rise", "K"),
         ("F02", "shift", "m"),
     }
+
+
+@pytest.mark.parametrize("code", ["F06", "F07", "F08", "F09", "F10"])
+def test_devices(*, code):
+    """Check all grids, including the uniform-current patch test."""
+    if code in ("F06", "F07"):
+        pytest.importorskip("gmsh")
+        pytest.importorskip("OptiFEM.contact")
+    case = CASES[code]
+    rows = [worker.measure(code=code, level=level, repeats=1) for level in case.levels]
+    assert assess(case=case, rows=rows) == "PASS"
+    assert all(row["samples"][0]["value"][0] > 0 for row in rows)

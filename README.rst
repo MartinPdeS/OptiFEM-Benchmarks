@@ -8,6 +8,13 @@ OptiFEM engine. The suite uses its public API. The baseline cases adapt work in
 OptiFEM v0.29.0 validation/ and tests/ under the MIT license. These are internal
 verification studies with explicit references, not independent certification.
 
+See the `v1 qualification checklist <V1_READINESS.md>`_ for release evidence,
+capacity measurements and remaining work. Read the
+`development validation report <VALIDATION.md>`_ for the 90-case run,
+`ten engineering cases <results/engineering-development.csv>`_,
+`ten photonics cases <results/photonics-development.csv>`_ and the
+`release rehearsal <LAUNCH.md>`_.
+
 Engineering comparisons
 -----------------------
 
@@ -38,6 +45,7 @@ To select studies, repeat --case. Optional dependencies stay outside the engine.
    python -m optifem_benchmarks --library --output build/library
    # With the engine from ENGINEERING.rst
    python -m optifem_benchmarks --flagships --output build/engineering
+   python -m optifem_benchmarks --photonics --output build/photonics
    python -m optifem_benchmarks --all --output build/full
 
 Study inventory
@@ -52,14 +60,34 @@ Material holdouts         18     —  Tabulated optical constants
 Imported STEP             10    10  Synthetic multi-part prismatic assemblies
 Multiphysics              10    10  One-way transfers and imposed fields
 Cross-solver              10    10  Includes SciPy and mesh checks
-Engineering                5     5  Device-level verification
+Engineering               10    10  Device-level verification
+Photonics                 10    10  Optical precision studies
 ==================  ========  ====  =========================================
 
-The default 50 entries exclude C01–C10, X01–X10 and F01–F05.
-Use --library for the original 70 or --all for all 75. Explicitly requesting an unavailable
+The default 50 entries exclude C01–C10, X01–X10, F01–F10 and P01–P10.
+Use --library for the original 70 or --all for all 90. Explicitly requesting an unavailable
 dependency produces an error. Repeated samples and parameter values never add
 to the study count. The companion HTML lists units, assumptions, thresholds,
 experimental links and commands. The source of truth is optifem_benchmarks/cases.py.
+
+Optical precision
+-----------------
+
+Use the development engine with cubic vector modes for ``--photonics``
+and ``--all``. P01 retains F05's inclusion geometry and compares the absolute
+gap in the real modal indices. It changes both discretizations. The vector
+calculation uses quadratic and cubic edge fields on identical curved meshes. The staggered
+grid samples permittivity at 12 by 12 points per control area. Check all
+three levels because the sampled dielectric boundary moves relative to the
+grid. Differences measure agreement between methods and can be nonmonotone.
+
+P02 compares attenuation through two barriers with a complex outgoing slab
+pole. P03 checks numerical differentiation of the exact TE10 dispersion
+relation. P04 measures the linewidth from interpolated half-depth crossings
+of a sampled ring spectrum. The last two isolate spectral postprocessing.
+P05–P10 cover anisotropic phase retardation, bend propagation, absorption,
+effective area, etalon reflectance and propagation near cutoff. The report
+records all three grids, tolerances, repeated timings and memory.
 
 Interpretation
 --------------

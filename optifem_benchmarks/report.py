@@ -41,6 +41,10 @@ def render(*, report):
         parts.append(
             '<p><a href="engineering.csv">Engineering results CSV ↓</a> · <a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/ENGINEERING.rst">Models, assumptions and reproduction ↗</a></p>'
         )
+    if any(code.startswith("P") for code in results):
+        parts.append(
+            '<p><a href="photonics.csv">Optical precision CSV ↓</a> · Development engine with cubic vector modes</p>'
+        )
     if report.get("engineering_link"):
         parts.append('<p><a href="engineering/">Five engineering comparisons →</a></p>')
     if report.get("history"):
@@ -91,7 +95,7 @@ def render(*, report):
             )
         parts.append("</div>")
         parts.append(f"<p>{escape(item['method'])} Limit {percent(item['limit'])} on the final level.</p>")
-        if code.startswith("F") and all(row.get("samples") for row in rows):
+        if code.startswith(("F", "P")) and all(row.get("samples") for row in rows):
             change = max(
                 abs(new / old - 1) for new, old in zip(rows[-1]["samples"][0]["value"], rows[-2]["samples"][0]["value"])
             )
@@ -159,8 +163,13 @@ def publish(*, report, directory):
     root = Path(__file__).parent
     command = (
         "--flagships"
-        if set(report["results"]) == {f"F{i:02}" for i in range(1, 6)}
+        if set(report["results"]) == {f"F{i:02}" for i in range(1, 11)}
         else " ".join("--case " + code for code in report["results"])
+    )
+    setup = (
+        "Use the OptiFEM development checkout with cubic MaxwellSolver.supported_orders."
+        if any(code.startswith("P") for code in report["results"])
+        else "See ENGINEERING.rst for pinned engine setup."
     )
     with ZipFile(directory / "source.zip", "w", compression=ZIP_DEFLATED) as bundle:
         for path in sorted(root.iterdir()):
@@ -171,10 +180,12 @@ def publish(*, report, directory):
                 bundle.write(root.parent / name, name)
         bundle.writestr(
             "REPRODUCE.txt",
-            f"Engine OptiFEM=={report['engine']}\nPython {report['python']}\nSee ENGINEERING.rst for pinned engine setup. From this directory run python -m optifem_benchmarks {command} --repeats {report['repeats']}. See report.json for optional package versions.",
+            f"Engine OptiFEM=={report['engine']}\nPython {report['python']}\n{setup} From this directory run python -m optifem_benchmarks {command} --repeats {report['repeats']}. See report.json for optional package versions.",
         )
-    if any(code.startswith("F") for code in report["results"]):
-        with (directory / "engineering.csv").open("w", encoding="utf-8", newline="") as stream:
+    for prefix, filename in (("F", "engineering.csv"), ("P", "photonics.csv")):
+        if not any(code.startswith(prefix) for code in report["results"]):
+            continue
+        with (directory / filename).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(
                 [
@@ -192,9 +203,24 @@ def publish(*, report, directory):
                 ]
             )
             for code, item in report["results"].items():
-                if not code.startswith("F"):
+                if not code.startswith(prefix):
                     continue
                 names = {
+                    "F06": ["reaction_current"],
+                    "F07": ["contact_force"],
+                    "F08": ["amplitude"],
+                    "F09": ["end_pressure_ratio"],
+                    "F10": ["mean_rise"],
+                    "P05": ["retardation"],
+                    "P06": ["bend_index"],
+                    "P07": ["absorption"],
+                    "P08": ["area"],
+                    "P09": ["reflectance"],
+                    "P10": ["cutoff_index"],
+                    "P01": ["quadratic_splitting", "cubic_splitting"],
+                    "P02": ["attenuation"],
+                    "P03": ["group_velocity", "chromatic_dispersion"],
+                    "P04": ["linewidth"],
                     "F01": ["wavelength"],
                     "F02": ["rise", "shift"],
                     "F03": ["flow", "span", "arrival"],

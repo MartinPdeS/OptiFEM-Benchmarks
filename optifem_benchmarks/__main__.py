@@ -20,6 +20,17 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 
+def engine_fingerprint():
+    """Return a content digest of the installed engine Python and native modules."""
+    root = Path(fem.__file__).resolve().parent
+    digest = hashlib.sha256()
+    for path in sorted(root.rglob("*")):
+        if path.suffix in {".py", ".so", ".pyd", ".json"} and path.is_file():
+            digest.update(path.relative_to(root).as_posix().encode())
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def assess(*, case, rows):
     """Check completeness, worst final error and declared refinement requirements."""
     if any("failure" in row for row in rows) or tuple(row["level"] for row in rows) != case.levels:
@@ -41,7 +52,8 @@ def main():
     """Execute the requested cases and return a nonzero status on failures."""
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--flagships", action="store_true", help="Run the five engineering comparisons")
+    selection.add_argument("--photonics", action="store_true", help="Precision optical checks on a development engine")
+    selection.add_argument("--flagships", action="store_true", help="Run the ten engineering comparisons")
     selection.add_argument(
         "--library", action="store_true", help="Run the original 70 studies for historical comparisons"
     )
@@ -62,7 +74,17 @@ def main():
         for code, minutes in effort.items()
     ):
         parser.error("Provide finite nonnegative setup minutes for known cases.")
-    groups = "F" if args.flagships else "AEMXC" if args.library else "AEMXCF" if args.all else "AEM"
+    groups = (
+        "P"
+        if args.photonics
+        else "F"
+        if args.flagships
+        else "AEMXC"
+        if args.library
+        else "AEMXCFP"
+        if args.all
+        else "AEM"
+    )
     codes = list(dict.fromkeys(args.case or [code for code in CASES if code[0] in groups]))
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).parent
@@ -91,6 +113,7 @@ def main():
         "protocol": digest.hexdigest(),
         "date": datetime.now(UTC).isoformat(),
         "engine": fem.__version__,
+        "engine_sha256": engine_fingerprint(),
         "numpy": np.__version__,
         "python": platform.python_version(),
         "platform": platform.platform(),

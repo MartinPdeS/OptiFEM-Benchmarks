@@ -27,6 +27,7 @@ class Case:
 
 CATEGORIES = {
     "F": "Engineering",
+    "P": "Precision photonics",
     "A": "Analytical",
     "E": "Experimental",
     "M": "Multiphysics",
@@ -489,8 +490,164 @@ CASES.update(
 )
 
 
+CASES.update(
+    {
+        "F06": Case(
+            "Dissimilar busbar joint",
+            "A",
+            None,
+            1e-6,
+            "1 mV bias, 200 µm square contact. Compare measured reaction current to the sum of two bulk resistances and 1e-10 Ω m² interface resistivity. Uniform normal loading gives a patch test.",
+            (1, 2, 3),
+            "refinement",
+        ),
+        "F07": Case(
+            "Frictionless compression pad",
+            "N",
+            None,
+            2e-4,
+            "100 nm imposed closure of a 100 and 200 µm bilayer with zero Poisson ratios. Compare reaction to two axial springs in series under full contact.",
+            (1, 2, 3),
+            "refinement",
+        ),
+        "F08": Case(
+            "Transient thermal grating",
+            "K",
+            None,
+            0.002,
+            "Insulated 1 mm strip with a 10 K half-cosine perturbation. Compare its amplitude at 100 ms against the diffusion eigenfunction. Refine space and time together.",
+            (1, 2, 3),
+            "refinement",
+            True,
+        ),
+        "F09": Case(
+            "Closed acoustic calibration cell",
+            "pressure ratio",
+            None,
+            0.001,
+            "Normalized end amplitude of a lossless 1 m rigid duct at 50 Hz against the standing-wave solution at 340 m/s.",
+            (1, 2, 3),
+            "refinement",
+            True,
+        ),
+        "F10": Case(
+            "Film heater on a convective sink",
+            "K",
+            None,
+            0.001,
+            "Mean rise over a 20 × 2 µm film at 1 V. Compare Joule heat transfer against a parabolic temperature profile and a 100 kW/(m² K) surface conductance.",
+            (1, 2, 3),
+            "refinement",
+            True,
+        ),
+        "P05": Case(
+            "Biaxial guide phase retardation",
+            "rad",
+            None,
+            1e-5,
+            "Cubic vector modes in a 2 µm square conducting guide with principal indices 1.50 and 1.51. Compare the accumulated phase difference over 100 µm with TE cutoff theory.",
+            (4, 6, 8),
+            "intervals",
+        ),
+        "P06": Case(
+            "Annular bend propagation",
+            "index",
+            None,
+            1e-7,
+            "Conducting bend with inner and outer radii of 2 and 4 µm. Solve the independent cylindrical Bessel determinant for the angular propagation constant.",
+            (8, 16, 32),
+            "resolution",
+            True,
+        ),
+        "P07": Case(
+            "Absorbing waveguide",
+            "dB/m",
+            None,
+            1e-5,
+            "Homogeneous index 1 + 0.001i. Compare attenuation to the complex TE10 dispersion relation with no absorbing boundary.",
+            (3, 6, 12),
+            "short-axis intervals",
+        ),
+        "P08": Case(
+            "Effective area of a confined mode",
+            "m²",
+            None,
+            1e-4,
+            "Integrate the normalized intensity moments of TE10 and compare with two thirds of the conducting guide area.",
+            (3, 6, 12),
+            "short-axis intervals",
+        ),
+        "P09": Case(
+            "Dielectric etalon reflection",
+            "power fraction",
+            None,
+            0.02,
+            "TEM incidence on a 250 nm dielectric slab at 1 µm. Compare 3D port reflectance to two-interface interference. Use twelve axial intervals per transverse interval. The slab is centered and has index 1.5.",
+            (4, 6, 8),
+            "transverse intervals",
+            True,
+        ),
+        "P10": Case(
+            "Near-cutoff propagation",
+            "index",
+            None,
+            0.001,
+            "The vacuum TE10 operating wavelength is 99% of cutoff. Check the small propagating index against the analytic dispersion relation.",
+            (3, 6, 12),
+            "short-axis intervals",
+            True,
+        ),
+        "P01": Case(
+            "Polarization splitting · inclusion fiber",
+            "Δn",
+            None,
+            0.03,
+            "F05 geometry. Second- and third-order edge fields (in that order) on the same curved interfaces versus a staggered magnetic grid with 12 × 12 subcell permittivity samples. Both discretizations vary. Compare the real index gap, not the two absolute indices.",
+            (1, 2, 3),
+            "level · 72L Cartesian intervals",
+        ),
+        "P02": Case(
+            "Confinement loss · leaky slab",
+            "dB/m",
+            None,
+            0.003,
+            "Even TE outgoing pole in a 400 nm high-index core between two 200 nm barriers. Compare second-order vector FEM with finite absorbing layers against the analytic transfer condition. Power loss convention.",
+            (20, 32, 48),
+            "physical subdivisions",
+        ),
+        "P03": Case(
+            "Waveguide dispersion · TE10",
+            "m/s, s/m²",
+            None,
+            1e-5,
+            "Group velocity and chromatic dispersion at 1550 nm from five samples of a closed, empty 2 µm guide. Exact cutoff dispersion isolates differentiation from mesh error.",
+            (1, 2, 4),
+            "level · step 40/L nm",
+            True,
+        ),
+        "P04": Case(
+            "Resonance linewidth · all-pass ring",
+            "m",
+            None,
+            0.002,
+            "Half-depth linewidth from sampled through power with interpolated crossings versus the analytic ring formula. Linear phase dispersion, zero heating and no background fit.",
+            (16, 32, 64),
+            "intervals across 500 pm",
+        ),
+    }
+)
+
+
 def evaluate(*, code, level, capture=None):
     """Return one observable and its independent target in the case units."""
+    if code.startswith("F") and code >= "F06":
+        from .devices import evaluate_device
+
+        return evaluate_device(code=code, level=level, capture=capture)
+    if code.startswith("P"):
+        from .precision import evaluate_precision
+
+        return evaluate_precision(code=code, level=level, capture=capture)
     if code.startswith("F"):
         from .flagships import STUDIES
 
