@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OptiFEM-Benchmarks"
+version = "0.1.0"
+description = "Reproducible accuracy and performance studies for OptiFEM"
+authors = [{name = "Martin Poinsinet de Sivry-Houle"}]
+requires-python = ">=3.12"
+readme = "README.rst"
+license = "MIT"
+dependencies = ["OptiFEM>=0.29.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+cad = ["gmsh>=4.13,<5"]
+comparison = ["PyFiberModes>=1.2"]
+testing = ["pytest>=8", "ruff"]
+
+[project.scripts]
+optifem-benchmarks = "optifem_benchmarks.__main__:main"
+
+[tool.setuptools.package-data]
+optifem_benchmarks = ["*.step"]
