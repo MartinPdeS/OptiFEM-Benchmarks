@@ -76,7 +76,7 @@ Solver 3
   Procedure = "SaveData" "SaveScalars"
   Filename = "mean.dat"
   Variable 1 = Temperature
-  Operator 1 = volume integral
+  Operator 1 = int mean
 End
 Boundary Condition 1
   Target Boundaries(1) = 1
@@ -91,7 +91,9 @@ End
 """)
     subprocess.run(["ElmerSolver", "heater.sif"], check=True)
     file = next(Path(".").rglob("mean.dat"))
-    rise = float(np.loadtxt(file).ravel()[-1]) - 300
+    labels = file.with_suffix(".dat.names").read_text().lower().splitlines()
+    (column,) = [int(line.split(":")[0]) - 1 for line in labels if "temperature" in line]
+    rise = float(np.loadtxt(file, ndmin=2)[-1, column]) - 300
     value = float(evaluate(code="M01", level=n)[0])
     records.append({"intervals": n, "Elmer_K": rise, "OptiFEM_K": value, "relative_error": abs(value / rise - 1)})
     print(records[-1])

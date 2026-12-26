@@ -98,9 +98,30 @@ for filename, body in files.items():
     Path(filename).write_text(
         f"FoamFile\n{{ version 2.0; format ascii; class {kind}; object {field}; }}\n" + body + "\n"
     )
-for command in ("blockMesh", "checkMesh", "icoFoam"):
-    with open(command + ".log", "w") as stream:
-        subprocess.run([command], check=True, stdout=stream)
+# Ubuntu 24.04's OpenFOAM 1912 build fails during function-object initialization.
+# Keep the solver and all dictionaries isolated from the host Python environment.
+subprocess.run(
+    [
+        "docker",
+        "run",
+        "--rm",
+        "-v",
+        f"{Path.cwd()}:/case",
+        "-w",
+        "/case",
+        "ubuntu:22.04",
+        "bash",
+        "-ec",
+        """apt-get update -qq
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openfoam
+export WM_PROJECT_DIR=/usr/share/openfoam FOAM_ETC=/usr/share/openfoam/etc
+blockMesh > blockMesh.log
+checkMesh > checkMesh.log
+icoFoam > icoFoam.log
+""",
+    ],
+    check=True,
+)
 coefficients = next(Path("postProcessing/drag").rglob("*.dat"))
 header = next(line for line in coefficients.read_text().splitlines() if line.startswith("#") and "Time" in line)
 data = np.loadtxt(coefficients)
