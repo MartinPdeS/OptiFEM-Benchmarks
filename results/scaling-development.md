@@ -14,7 +14,21 @@ Median milliseconds over five warm solves with alternating order. A first-order 
 | 2 | 467.8 | **123.8** | 206.6 |
 | 4 | 465.2 | **120.5** | 205.5 |
 
-The one-worker median improved by a factor of 3.59 on this box. The development policy tries flexible GMRES on first-order scattering systems with 4,096–15,999 free unknowns. It retains LU fallback. The full range still needs a geometry and contrast sweep. See the [earlier timing and memory breakdown](optics-0.34.0/README.md#maxwell-performance).
+The one-worker median improved by a factor of 3.59 on this box. The development policy tries flexible GMRES on first-order scattering systems with 4,096–15,999 free unknowns. It retains LU fallback. See the [earlier timing and memory breakdown](optics-0.34.0/README.md#maxwell-performance).
+
+### Does the faster solve change the field?
+
+The [nine paired checks](scattering-contrast.csv) cover a sphere of radius 270 nm at refractive indices 1.45 and 3.5 and a 430 × 300 × 200 nm slab at index 2.4. Each index has an imaginary part of +0.01. The vacuum wavelength is 1.5 µm. Cells are assigned by centroid. Each pair uses the same discrete geometry.
+
+| Free unknowns | Flexible GMRES iterations | Worst relative field difference | Worst residual |
+| ---: | ---: | ---: | ---: |
+| 4,401 | 97–120 | 3.92e-08 | 9.43e-09 |
+| 8,261 | 132–217 | 7.21e-08 | 9.94e-09 |
+| 13,897 | 184–246 | 5.39e-08 | 9.59e-09 |
+
+All nine checks passed the 10⁻⁵ relative field limit and 10⁻⁸ residual limit without fallback. The field difference is the Euclidean norm of the complex difference divided by the LU field norm over all cell centroids. These checks isolate algebraic agreement. They do not measure error from the staircase boundary or the absorbing layer. The nine pairs do not increase the count of independent validation studies.
+
+Run `python tools/scattering_contrast.py` from the benchmark repository. The development wheel uses automatic selection. On an earlier compatible build the script requests flexible GMRES directly.
 
 ## CPU and Metal
 

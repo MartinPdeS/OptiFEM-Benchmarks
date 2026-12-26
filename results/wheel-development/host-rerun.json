@@ -1,0 +1,2882 @@
+{
+ "schema": 1,
+ "protocol": "e7289338b97418d776cfeadb6e5e987af91af4b52db2bbb205874f1fd63587d9",
+ "date": "2026-12-26T21:08:12.893433+00:00",
+ "engine": "0.34.0",
+ "engine_sha256": "fa9f558aed03f04d169a98ec5dc619e00df1284abe28087fcd5ce7aad77b5a4b",
+ "numpy": "2.2.6",
+ "python": "3.13.7",
+ "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "cpu": "arm",
+ "cores": 8,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1"
+ },
+ "distribution_versions": {
+  "OptiFEM": "0.34.0",
+  "gmsh": "4.15.2",
+  "PyFiberModes": "0.8.0",
+  "PyMieSim": "6.3.7",
+  "MomentRT": "0.18.1",
+  "scipy": "1.16.2"
+ },
+ "repeats": 3,
+ "results": {
+  "C01": {
+   "code": "C01",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 bored two-part conductor",
+   "unit": "W",
+   "reference": 0.0005828908625709389,
+   "limit": 0.008,
+   "method": "Two 1 mm cubes in series with a 0.2 mm radius offset through bore. Conductivities 1 and 2 S/m. Compare power at 1 V to V\u00b2/R using net area. Known failure in OptiFEM 0.29.0: assembly_mesh rejects bore terminal area at spacing 0.25 mm. This study selects x extrema instead.",
+   "levels": [
+    4,
+    8,
+    16
+   ],
+   "axis": "target intervals per mm",
+   "trend": true,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.15345158299896866,
+       "value": [
+        0.0005856655850438126
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004760277868545382
+      },
+      {
+       "seconds": 0.08987558299850207,
+       "value": [
+        0.0005856655850438126
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004760277868545382
+      },
+      {
+       "seconds": 0.08926941599929705,
+       "value": [
+        0.0005856655850438126
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004760277868545382
+      }
+     ],
+     "peak_bytes": 77824000,
+     "error": 0.004760277868545382
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.612274333005189,
+       "value": [
+        0.0005836000958098776
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0012167513414269582
+      },
+      {
+       "seconds": 0.31728141600615345,
+       "value": [
+        0.0005836000958098776
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0012167513414269582
+      },
+      {
+       "seconds": 0.4132305420062039,
+       "value": [
+        0.0005836000958098776
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0012167513414269582
+      }
+     ],
+     "peak_bytes": 102055936,
+     "error": 0.0012167513414269582
+    },
+    {
+     "level": 16,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 1.856465125005343,
+       "value": [
+        0.0005830701976713948
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0003076649712174806
+      },
+      {
+       "seconds": 1.74025029099721,
+       "value": [
+        0.0005830701976713948
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0003076649712174806
+      },
+      {
+       "seconds": 1.6877807090058923,
+       "value": [
+        0.0005830701976713948
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005828908625709389
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0003076649712174806
+      }
+     ],
+     "peak_bytes": 288227328,
+     "error": 0.0003076649712174806
+    }
+   ],
+   "status": "PASS"
+  },
+  "C02": {
+   "code": "C02",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Round pin",
+   "unit": "W",
+   "reference": 0.0004241150082346221,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.63617251 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.09797287499532104,
+       "value": [
+        0.0004163110787842949
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.01840050292681472
+      },
+      {
+       "seconds": 0.03904337499989197,
+       "value": [
+        0.0004163110787842949
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.01840050292681472
+      },
+      {
+       "seconds": 0.03934633299650159,
+       "value": [
+        0.0004163110787842949
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.01840050292681472
+      }
+     ],
+     "peak_bytes": 73940992,
+     "error": 0.01840050292681472
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.17062704199634027,
+       "value": [
+        0.0004205003633710957
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008522794037806758
+      },
+      {
+       "seconds": 0.08575441599532496,
+       "value": [
+        0.0004205003633710957
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008522794037806758
+      },
+      {
+       "seconds": 0.08442970900796354,
+       "value": [
+        0.0004205003633710957
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008522794037806758
+      }
+     ],
+     "peak_bytes": 77545472,
+     "error": 0.008522794037806758
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.24993950000498444,
+       "value": [
+        0.00042204611609348544
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004878139422012984
+      },
+      {
+       "seconds": 0.153565125001478,
+       "value": [
+        0.00042204611609348544
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004878139422012984
+      },
+      {
+       "seconds": 0.15199091700196732,
+       "value": [
+        0.00042204611609348544
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004241150082346221
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004878139422012984
+      }
+     ],
+     "peak_bytes": 83968000,
+     "error": 0.004878139422012984
+    }
+   ],
+   "status": "PASS"
+  },
+  "C03": {
+   "code": "C03",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Annular sleeve",
+   "unit": "W",
+   "reference": 0.0002932153143350474,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.43982297 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.1567875839973567,
+       "value": [
+        0.00028789021325818933
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.018161060546698637
+      },
+      {
+       "seconds": 0.10000787499302533,
+       "value": [
+        0.00028789021325818933
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.018161060546698637
+      },
+      {
+       "seconds": 0.10012187500251457,
+       "value": [
+        0.00028789021325818933
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.018161060546698637
+      }
+     ],
+     "peak_bytes": 77889536,
+     "error": 0.018161060546698637
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.26296399999409914,
+       "value": [
+        0.0002907181442718873
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008516506270564994
+      },
+      {
+       "seconds": 0.20742833300027996,
+       "value": [
+        0.0002907181442718873
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008516506270564994
+      },
+      {
+       "seconds": 0.20629233300860506,
+       "value": [
+        0.0002907181442718873
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.008516506270564994
+      }
+     ],
+     "peak_bytes": 90587136,
+     "error": 0.008516506270564994
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.43727487498836126,
+       "value": [
+        0.00029177404042092037
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004915411452486862
+      },
+      {
+       "seconds": 0.3770473330077948,
+       "value": [
+        0.00029177404042092037
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004915411452486862
+      },
+      {
+       "seconds": 0.3681884169927798,
+       "value": [
+        0.00029177404042092037
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0002932153143350474
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004915411452486862
+      }
+     ],
+     "peak_bytes": 105676800,
+     "error": 0.004915411452486862
+    }
+   ],
+   "status": "PASS"
+  },
+  "C04": {
+   "code": "C04",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Angle bracket",
+   "unit": "W",
+   "reference": 0.0005,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.75 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.11175833400920965,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.05275470900232904,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.05326083399995696,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 73678848,
+     "error": 0.0
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.12375262500427198,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.0683594159927452,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.06830395800352562,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 74678272,
+     "error": 0.0
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.16581787500763312,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.10969766600464936,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.10989983400213532,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 79593472,
+     "error": 0.0
+    }
+   ],
+   "status": "PASS"
+  },
+  "C05": {
+   "code": "C05",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Box section",
+   "unit": "W",
+   "reference": 0.0005,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.75 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.12369379099982325,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.06824675000098068,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.0681919589987956,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 74547200,
+     "error": 0.0
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.1400348750030389,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.08451349999813829,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.08349533399450593,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 76038144,
+     "error": 0.0
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.19539724999049213,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.13746679200266954,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.13693849999981467,
+       "value": [
+        0.0005
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 82231296,
+     "error": 0.0
+    }
+   ],
+   "status": "PASS"
+  },
+  "C06": {
+   "code": "C06",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Open channel",
+   "unit": "W",
+   "reference": 0.0004166666666666667,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.625 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.12009004200808704,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.06395995800266974,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.06315312499646097,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 73728000,
+     "error": 1.1102230246251565e-16
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.13530279199767392,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.07886237499769777,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.07872433400189038,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 75726848,
+     "error": 0.0
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.17895429200143553,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.12318483299168292,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.1225767919968348,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 79986688,
+     "error": 1.1102230246251565e-16
+    }
+   ],
+   "status": "PASS"
+  },
+  "C07": {
+   "code": "C07",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Four-port manifold",
+   "unit": "W",
+   "reference": 0.0005460295087688186,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.81904426 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.6548478749900823,
+       "value": [
+        0.0005482451909317656
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004057806633826155
+      },
+      {
+       "seconds": 0.5741208330000518,
+       "value": [
+        0.0005482451909317656
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004057806633826155
+      },
+      {
+       "seconds": 0.5941140829963842,
+       "value": [
+        0.0005482451909317656
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.004057806633826155
+      }
+     ],
+     "peak_bytes": 123256832,
+     "error": 0.004057806633826155
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 1.5557763749966398,
+       "value": [
+        0.0005470477071077213
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0018647313424480227
+      },
+      {
+       "seconds": 1.468237290988327,
+       "value": [
+        0.0005470477071077213
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0018647313424480227
+      },
+      {
+       "seconds": 1.5753214590076823,
+       "value": [
+        0.0005470477071077213
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0018647313424480227
+      }
+     ],
+     "peak_bytes": 196427776,
+     "error": 0.0018647313424480227
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 2.7691750829981174,
+       "value": [
+        0.0005466086855132247
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0010607059419041054
+      },
+      {
+       "seconds": 2.505688833000022,
+       "value": [
+        0.0005466086855132247
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0010607059419041054
+      },
+      {
+       "seconds": 2.641784583000117,
+       "value": [
+        0.0005466086855132247
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005460295087688186
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0010607059419041054
+      }
+     ],
+     "peak_bytes": 294010880,
+     "error": 0.0010607059419041054
+    }
+   ],
+   "status": "PASS"
+  },
+  "C08": {
+   "code": "C08",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Cooling fins",
+   "unit": "W",
+   "reference": 0.0004666666666666667,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.7 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.17597341699001845,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.11748270799580496,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.11707983299857005,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 77217792,
+     "error": 1.1102230246251565e-16
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.20315033401129767,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.14769462500407826,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.16089075000490993,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 80642048,
+     "error": 1.1102230246251565e-16
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.28047133299696725,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.20750175000284798,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.2755045420053648,
+       "value": [
+        0.00046666666666666666
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004666666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 93126656,
+     "error": 1.1102230246251565e-16
+    }
+   ],
+   "status": "PASS"
+  },
+  "C09": {
+   "code": "C09",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 I section",
+   "unit": "W",
+   "reference": 0.0004166666666666667,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 0.625 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.14834858301037457,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.0865381659968989,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.08254487499652896,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 74743808,
+     "error": 1.1102230246251565e-16
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.16871129200444557,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.13803629200265277,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.2780296249984531,
+       "value": [
+        0.0004166666666666667
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 77709312,
+     "error": 0.0
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.24428679099946748,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.15197908399568405,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      },
+      {
+       "seconds": 0.14402391600015108,
+       "value": [
+        0.00041666666666666664
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0004166666666666667
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.1102230246251565e-16
+      }
+     ],
+     "peak_bytes": 81281024,
+     "error": 1.1102230246251565e-16
+    }
+   ],
+   "status": "PASS"
+  },
+  "C10": {
+   "code": "C10",
+   "setup_minutes": null,
+   "category": "CAD",
+   "title": "STEP \u00b7 Three-layer stack",
+   "unit": "W",
+   "reference": 0.0005714285714285715,
+   "limit": 0.008,
+   "method": "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area 1 mm\u00b2. Insulated sides. Synthetic STEP import.",
+   "levels": [
+    4,
+    6,
+    8
+   ],
+   "axis": "intervals/mm",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 4,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.1137367500050459,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.05289624999568332,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.05236424999020528,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 73629696,
+     "error": 0.0
+    },
+    {
+     "level": 6,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.15535891699255444,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.09684212499996647,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.09760241700860206,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 78249984,
+     "error": 0.0
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.2326108330016723,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.1742994170053862,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.17299595799704548,
+       "value": [
+        0.0005714285714285715
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.0005714285714285715
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 86900736,
+     "error": 0.0
+    }
+   ],
+   "status": "PASS"
+  },
+  "X04": {
+   "code": "X04",
+   "setup_minutes": null,
+   "category": "Cross-solver",
+   "title": "Tetrahedron volume \u00b7 Gmsh",
+   "unit": "m\u00b3",
+   "reference": 1.0,
+   "limit": 1e-09,
+   "method": "Compare integrated mesh volume of independent structured and unstructured unit cubes. A geometric invariant only.",
+   "levels": [
+    3,
+    5,
+    8
+   ],
+   "axis": "grid resolution",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 3,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.06619170799967833,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      },
+      {
+       "seconds": 0.012791375003871508,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      },
+      {
+       "seconds": 0.012805917009245604,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      }
+     ],
+     "peak_bytes": 63012864,
+     "error": 2.220446049250313e-16
+    },
+    {
+     "level": 5,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.07096391699451488,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      },
+      {
+       "seconds": 0.017237790991202928,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      },
+      {
+       "seconds": 0.017172583000501618,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.9999999999999999
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.220446049250313e-16
+      }
+     ],
+     "peak_bytes": 63422464,
+     "error": 2.220446049250313e-16
+    },
+    {
+     "level": 8,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.09604775000480004,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        1.0
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.04199849998985883,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        1.0
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      },
+      {
+       "seconds": 0.041994915998657234,
+       "value": [
+        1.0
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        1.0
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 0.0
+      }
+     ],
+     "peak_bytes": 65568768,
+     "error": 0.0
+    }
+   ],
+   "status": "PASS"
+  },
+  "F04": {
+   "code": "F04",
+   "setup_minutes": null,
+   "category": "Engineering",
+   "title": "Liquid-cooled electronic assembly",
+   "unit": "K, m\u00b3/s, K/W",
+   "reference": null,
+   "limit": 0.01,
+   "method": "Chip rise above inlet, flow per passage and stack resistance. Compare two CAD solids in thermal contact and fully developed channel momentum with series conduction and a rectangular duct Fourier solution. Mean coolant balance with prescribed film coefficient. No local conjugate CFD.",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "axis": "level \u00b7 16L \u00d7 8L duct intervals",
+   "trend": true,
+   "source": "",
+   "rows": [
+    {
+     "level": 1,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.6444494589959504,
+       "value": [
+        10.342823185589635,
+        3.472313861543013e-08,
+        1.650641025641024
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.028220844199642214
+      },
+      {
+       "seconds": 0.040545083000324667,
+       "value": [
+        10.342823185589635,
+        3.472313861543013e-08,
+        1.650641025641024
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.028220844199642214
+      },
+      {
+       "seconds": 0.039835750008933246,
+       "value": [
+        10.342823185589635,
+        3.472313861543013e-08,
+        1.650641025641024
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.028220844199642214
+      }
+     ],
+     "peak_bytes": 111804416,
+     "error": 0.028220844199642214
+    },
+    {
+     "level": 2,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.6578702080005314,
+       "value": [
+        10.32820528427441,
+        3.5475822742822294e-08,
+        1.6506410256410287
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.007155849067651099
+      },
+      {
+       "seconds": 0.08981849999690894,
+       "value": [
+        10.32820528427441,
+        3.5475822742822294e-08,
+        1.6506410256410287
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.007155849067651099
+      },
+      {
+       "seconds": 0.08894162499927916,
+       "value": [
+        10.32820528427441,
+        3.5475822742822294e-08,
+        1.6506410256410287
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.007155849067651099
+      }
+     ],
+     "peak_bytes": 115769344,
+     "error": 0.007155849067651099
+    },
+    {
+     "level": 3,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.7976198749965988,
+       "value": [
+        10.32552247938468,
+        3.5617520026324455e-08,
+        1.6506410256410238
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.0031902378921756513
+      },
+      {
+       "seconds": 0.22629824999603443,
+       "value": [
+        10.32552247938468,
+        3.5617520026324455e-08,
+        1.6506410256410238
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.0031902378921756513
+      },
+      {
+       "seconds": 0.22577762498985976,
+       "value": [
+        10.32552247938468,
+        3.5617520026324455e-08,
+        1.6506410256410238
+       ],
+       "imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "reference": [
+        10.323379672119671,
+        3.573151205001113e-08,
+        1.6506410256410258
+       ],
+       "reference_imaginary": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "error": 0.0031902378921756513
+      }
+     ],
+     "peak_bytes": 128319488,
+     "error": 0.0031902378921756513
+    }
+   ],
+   "status": "PASS"
+  },
+  "F06": {
+   "code": "F06",
+   "setup_minutes": null,
+   "category": "Engineering",
+   "title": "Dissimilar busbar joint",
+   "unit": "A",
+   "reference": null,
+   "limit": 1e-06,
+   "method": "1 mV bias, 200 \u00b5m square contact. Compare measured reaction current to the sum of two bulk resistances and 1e-10 \u03a9 m\u00b2 interface resistivity. Uniform normal loading gives a patch test.",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "axis": "refinement",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 1,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.35848412501218263,
+       "value": [
+        0.3723062815222608
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 6.261657858885883e-14
+      },
+      {
+       "seconds": 0.026625874990713783,
+       "value": [
+        0.3723062815222608
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 6.261657858885883e-14
+      },
+      {
+       "seconds": 0.026261999999405816,
+       "value": [
+        0.3723062815222608
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 6.261657858885883e-14
+      }
+     ],
+     "peak_bytes": 91930624,
+     "error": 6.261657858885883e-14
+    },
+    {
+     "level": 2,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.3584109169896692,
+       "value": [
+        0.3723062815222411
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 9.769962616701378e-15
+      },
+      {
+       "seconds": 0.03884300000208896,
+       "value": [
+        0.3723062815222411
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 9.769962616701378e-15
+      },
+      {
+       "seconds": 0.038134249989525415,
+       "value": [
+        0.3723062815222411
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 9.769962616701378e-15
+      }
+     ],
+     "peak_bytes": 92930048,
+     "error": 9.769962616701378e-15
+    },
+    {
+     "level": 3,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.39783141600491945,
+       "value": [
+        0.37230628152224865
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.9976021664879227e-14
+      },
+      {
+       "seconds": 0.06368004198884591,
+       "value": [
+        0.37230628152224865
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.9976021664879227e-14
+      },
+      {
+       "seconds": 0.06346254100208171,
+       "value": [
+        0.37230628152224865
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.3723062815222375
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 2.9976021664879227e-14
+      }
+     ],
+     "peak_bytes": 94797824,
+     "error": 2.9976021664879227e-14
+    }
+   ],
+   "status": "PASS"
+  },
+  "F07": {
+   "code": "F07",
+   "setup_minutes": null,
+   "category": "Engineering",
+   "title": "Frictionless compression pad",
+   "unit": "N",
+   "reference": null,
+   "limit": 0.0002,
+   "method": "100 nm imposed closure of a 100 and 200 \u00b5m bilayer with zero Poisson ratios. Compare reaction to two axial springs in series under full contact.",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "axis": "refinement",
+   "trend": false,
+   "source": "",
+   "rows": [
+    {
+     "level": 1,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.3565414999902714,
+       "value": [
+        0.039999271266350084
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.8218341247711045e-05
+      },
+      {
+       "seconds": 0.0333090420026565,
+       "value": [
+        0.039999271266350084
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.8218341247711045e-05
+      },
+      {
+       "seconds": 0.032575666991760954,
+       "value": [
+        0.039999271266350084
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.8218341247711045e-05
+      }
+     ],
+     "peak_bytes": 94765056,
+     "error": 1.8218341247711045e-05
+    },
+    {
+     "level": 2,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.38843366599758156,
+       "value": [
+        0.039999453565887806
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.3660852804742163e-05
+      },
+      {
+       "seconds": 0.05586541698721703,
+       "value": [
+        0.039999453565887806
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.3660852804742163e-05
+      },
+      {
+       "seconds": 0.05516033399908338,
+       "value": [
+        0.039999453565887806
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.3660852804742163e-05
+      }
+     ],
+     "peak_bytes": 99155968,
+     "error": 1.3660852804742163e-05
+    },
+    {
+     "level": 3,
+     "runtime_versions": {
+      "OptiFEM": "0.34.0",
+      "gmsh": "4.15.2",
+      "scipy": "1.16.2"
+     },
+     "samples": [
+      {
+       "seconds": 0.4680922920088051,
+       "value": [
+        0.03999957605882939
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.0598529265104517e-05
+      },
+      {
+       "seconds": 0.10537237500830088,
+       "value": [
+        0.03999957605882939
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.0598529265104517e-05
+      },
+      {
+       "seconds": 0.10429037500580307,
+       "value": [
+        0.03999957605882939
+       ],
+       "imaginary": [
+        0.0
+       ],
+       "reference": [
+        0.039999999999999994
+       ],
+       "reference_imaginary": [
+        0.0
+       ],
+       "error": 1.0598529265104517e-05
+      }
+     ],
+     "peak_bytes": 111706112,
+     "error": 1.0598529265104517e-05
+    }
+   ],
+   "status": "PASS"
+  }
+ }
+}

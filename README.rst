@@ -3,6 +3,7 @@ OptiFEM Benchmarks
 
 **Validation results** · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
 
+The `paired development wheel <results/wheel-development/README.md>`_ run covered 276 grid levels and 828 evaluations.
 Open the checklist for ✅ passes and ❌ failures or execution errors.
 Each row gives the measured final error and the study limit. In the
 interactive library, select **Issues** to isolate unsuccessful studies.

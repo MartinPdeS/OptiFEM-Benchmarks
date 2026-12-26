@@ -4,7 +4,7 @@
 
 **92 studies** · ✅ 92 passed
 
-The run used 1 evaluation per level. Only selected studies appear below.
+The run used 3 evaluations per level. Only selected studies appear below.
 
 Each row covers one study across all its requested levels. The final error is the largest relative error on the last level. A study can fail a refinement check even when its final error meets the limit. An error means the run did not complete successfully.
 

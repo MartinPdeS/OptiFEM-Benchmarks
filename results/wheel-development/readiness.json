@@ -1,0 +1,44 @@
+{
+  "projects": {
+    "Scientific-CAD": {
+      "version": "0.5.0",
+      "installed": "0.5.0",
+      "revision": "bab89fd792074478b7ff99a0ab6aa0471e0a1edd",
+      "dirty": false
+    },
+    "Scientific-Mesh": {
+      "version": "0.6.0",
+      "installed": "0.6.0",
+      "revision": "9f47aff7d8408997754edba59e40c73de3b7c28a",
+      "dirty": false
+    },
+    "Scientific-Renderer": {
+      "version": "0.4.0",
+      "installed": "0.4.0",
+      "revision": "db3ce255698aef2d60f2282ca225650872783538",
+      "dirty": false
+    },
+    "Scientific-Studio": {
+      "version": "0.3.0",
+      "installed": "0.3.0",
+      "revision": "c291dc9af5c01aaac746a8f15932fc578153ba13",
+      "dirty": false
+    },
+    "OptiFEM": {
+      "version": "0.34.0",
+      "installed": "0.34.0",
+      "revision": "c9a781b81ae40ea9f928f12b388b749ecccd3a5e",
+      "dirty": true
+    },
+    "OptiFEM-Studio": {
+      "version": "0.28.0",
+      "installed": "0.28.0",
+      "revision": "c0e699944b5443bdd95d22b46c12b8d0c5c732bb",
+      "dirty": true
+    }
+  },
+  "protocol": "e7289338b97418d776cfeadb6e5e987af91af4b52db2bbb205874f1fd63587d9",
+  "required": 92,
+  "candidate": false,
+  "problems": []
+}
