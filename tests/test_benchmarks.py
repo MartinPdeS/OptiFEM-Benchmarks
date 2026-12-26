@@ -64,7 +64,7 @@ def test_cli(tmp_path):
     record = json.loads(path.read_text())["results"]["A03"]
     assert record["previous_status"] == record["status"] == "PASS"
     assert record["runtime_change"] > -1
-    assert "Hands-on setup 4.5 min" in (tmp_path / "index.html").read_text()
+    assert "Hands-on setup 4.5 min" in (tmp_path / "index.html").read_text(encoding="utf-8")
 
 
 def test_step_fixture():
@@ -137,7 +137,7 @@ def test_failed_report(tmp_path):
         },
         directory=tmp_path,
     )
-    html = (tmp_path / "index.html").read_text()
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert "❌ Error" in html
     assert "| ❌ Error | A01 | Failure | — | 0.01% |" in (tmp_path / "STATUS.md").read_text(encoding="utf-8")
     assert "0 of 1" in html and "<script>bad()" not in html
