@@ -104,7 +104,7 @@ These do not fill the 18 outstanding experimental device slots. The ten STEP
 fixtures are controlled geometric tests, not blind third-party import tests.
 The ten external comparisons include six independent SciPy implementations,
 Gmsh cell volumes, MomentRT slab diffusion, PyFiberModes LP01 and PyMieSim
-sphere scattering. No commercial solver was run. M03–M10 include reduced
+sphere scattering. Separate Linux comparisons are documented in external/README.md. No commercial solver was run. M03–M10 include reduced
 one-way couplings and imposed pressure or voltage fields.
 
 The visible spectra in spectra.json come from the CC0 RefractiveIndex.INFO
@@ -130,7 +130,7 @@ No synthetic field maps are shown for scalar-only results.
 
 CI runs the core on Linux, macOS and Windows. The Linux publication job runs
 the full suite on main and checks PyPI every six hours for a newer stable
-engine. Very closely spaced releases may require a manual run. Previous
+engine. When releases overlap, the oldest pending stable version runs first. Previous
 published summaries are retained for 30 runs. Compare times only for matching
 protocols and systems. --history accepts an older report even when the suite
 changes, while --baseline enforces the same protocol.

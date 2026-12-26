@@ -27,7 +27,7 @@ function plot(entry,metric,small){
   });
   const clean=values.filter(v=>v!==null);
   if(!clean.length)return "<small>No measurements available</small>";
-  const top=Math.max(...clean)||1, height=small?96:180, bottom=height-(small?12:35);
+  const top=Math.max(...clean,metric==="Error (%)"?1e-8:0)||1, height=small?96:180, bottom=height-(small?12:35);
   const x=i=>values.length===1?180:45+i*270/(values.length-1);
   const y=v=>bottom-(bottom-25)*v/top;
   let marks="";
@@ -58,12 +58,21 @@ function draw(canvas,data,mode){
     ctx.strokeStyle=mode==="Mesh"?"#77cbdf":ctx.fillStyle;
     ctx.fill();ctx.stroke();
   });
-  canvas.nextElementSibling.textContent=mode==="Mesh"?data.cells.length+" triangles · coordinates in "+(data.field?"m":"mm"):"Violet "+lo.toPrecision(5)+" → amber "+hi.toPrecision(5)+" "+data.unit+" · cell centroids";
+  if(canvas.closest("figure"))canvas.nextElementSibling.textContent=mode==="Mesh"?data.cells.length+" triangles · coordinates in "+(data.field?"m":"mm"):"Violet "+lo.toPrecision(5)+" → amber "+hi.toPrecision(5)+" "+data.unit+" · cell centroids";
 }
 for(const card of cards){
   const entry=studies[card.id];
-  card.querySelector(".mini").innerHTML=plot(entry,"Error (%)",true);
+  const mini=card.querySelector(".mini");
+  mini.innerHTML=plot(entry,"Error (%)",true);
+  const surface=entry.rows.at(-1).spatial;
+  if(surface?.cells){
+    const preview=document.createElement("canvas");
+    mini.prepend(preview);
+    draw(preview,surface,surface.field?"Field":"Mesh");
+
+  }
   card.ontoggle=()=>{
+    card.querySelector("summary .row:last-child b").textContent=card.open?"Close −":"Details ＋";
     if(!card.open)return;
     const chooser=card.querySelector(".metric");
     chooser.onchange=()=>card.querySelector(".chart").innerHTML=plot(entry,chooser.value,false);

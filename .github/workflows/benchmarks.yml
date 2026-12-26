@@ -53,19 +53,28 @@ jobs:
           status=$(curl --retry 3 -sSL -o previous.json -w '%{http_code}' https://martinpdes.github.io/OptiFEM-Benchmarks/report.json)
           if [ "$status" = 404 ]; then rm previous.json; elif [ "$status" != 200 ]; then exit 1; fi
           python - <<'PY'
-          import json,os,pathlib,urllib.request
-          current=json.load(urllib.request.urlopen("https://pypi.org/pypi/OptiFEM/json",timeout=30))["info"]["version"]
+          import json,os,pathlib,re,urllib.request
+          data=json.load(urllib.request.urlopen("https://pypi.org/pypi/OptiFEM/json",timeout=30))
           path=pathlib.Path("previous.json")
-          if os.environ["GITHUB_EVENT_NAME"]!="schedule" or not path.exists() or json.loads(path.read_text())["engine"]!=current:
+          last=json.loads(path.read_text())["engine"] if path.exists() else "0.29.0"
+          def parts(version):
+              return tuple(map(int,version.split(".")))
+          pending=sorted((v for v,files in data["releases"].items() if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",v)
+                          and parts(v)>parts(last) and any(not item["yanked"] for item in files)),key=parts)
+          if pending or os.environ["GITHUB_EVENT_NAME"]!="schedule" or not path.exists():
+              selected=pending[0] if pending else data["info"]["version"]
+              if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",selected):
+                  raise ValueError("Expected stable release")
               with open(os.environ["GITHUB_OUTPUT"],"a") as out:
                   print("run=true",file=out)
+                  print("version="+selected,file=out)
           PY
       - name: Install comparison solvers
         if: steps.release.outputs.run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
-          python -m pip install ".[cad,comparison,testing]"
+          python -m pip install ".[cad,comparison,testing]" "OptiFEM==${{ steps.release.outputs.version }}"
       - name: Evaluate all studies
         if: steps.release.outputs.run == 'true'
         id: studies
@@ -75,6 +84,9 @@ jobs:
           if test -f previous.json; then options+=(--history previous.json); fi
           python -m optifem_benchmarks --all "${options[@]}"
           python -m pip freeze --exclude-editable > build/report/environment.txt
+      - name: Require a complete site
+        if: steps.release.outputs.run == 'true'
+        run: test -s build/report/index.html && test -s build/report/source.zip
       - uses: actions/upload-pages-artifact@v3
         if: steps.release.outputs.run == 'true'
         with:
