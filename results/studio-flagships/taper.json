@@ -1,0 +1,113 @@
+{
+  "study": "taper",
+  "input": {
+    "study": "taper"
+  },
+  "spec": {
+    "title": "Optical fiber taper",
+    "control": "Exit radius \u00b7 \u00b5m",
+    "low": 3,
+    "high": 4.1,
+    "step": 0.1,
+    "default": 3.4,
+    "unit": "rad",
+    "observable": "Excess phase",
+    "axis": "Core intervals",
+    "target": 1
+  },
+  "target": 1,
+  "control": 3.4,
+  "levels": [
+    {
+      "resolution": 3,
+      "value": 24.98067253649725,
+      "work": 2856,
+      "change": null,
+      "seconds": 0.03329533300711773
+    },
+    {
+      "resolution": 5,
+      "value": 24.988731360531368,
+      "work": 7720,
+      "change": 0.032249832605939534,
+      "seconds": 0.09415995799645316
+    },
+    {
+      "resolution": 7,
+      "value": 24.9898015374281,
+      "work": 14952,
+      "change": 0.004282454565033005,
+      "seconds": 0.20331087500380818
+    }
+  ],
+  "checks": [
+    {
+      "label": "Infinite-cladding LP01",
+      "error": 5.584986029205652e-08,
+      "limit": 1e-05,
+      "unit": "index",
+      "passed": true,
+      "advice": "Enlarge the cladding and increase core resolution."
+    },
+    {
+      "label": "Guided sections",
+      "error": 0.0,
+      "limit": 0,
+      "unit": "",
+      "passed": true,
+      "advice": "Increase the radius or reduce wavelength."
+    },
+    {
+      "label": "Last two grid changes",
+      "error": 0.032249832605939534,
+      "limit": 1,
+      "unit": "%",
+      "passed": true,
+      "advice": "Increase resolution or reconsider the design before relying on the result."
+    }
+  ],
+  "passed": true,
+  "metrics": {
+    "Entrance index": 1.447466885119064,
+    "Exit index": 1.4466631629758908,
+    "Largest index difference": 5.584986029205652e-08
+  },
+  "profile": {
+    "label": "Effective index",
+    "x": "Position \u00b7 mm",
+    "points": [
+      [
+        0.0,
+        1.447466885119064
+      ],
+      [
+        0.3333333333333333,
+        1.4473475137375877
+      ],
+      [
+        0.6666666666666666,
+        1.4472225534572822
+      ],
+      [
+        1.0,
+        1.4470918100627985
+      ],
+      [
+        1.3333333333333333,
+        1.4469550816171195
+      ],
+      [
+        1.6666666666666665,
+        1.4468122316310215
+      ],
+      [
+        2.0,
+        1.4466631629758908
+      ]
+    ]
+  },
+  "note": "Scalar weak guidance at 1550 nm. Seven local modes give accumulated phase above the cladding phase. The reference solves the Bessel dispersion equation. This radial study assumes adiabatic propagation and does not estimate radiation loss.",
+  "seconds": 0.35099637501116376,
+  "engine": "0.34.0",
+  "studio": "0.28.0"
+}

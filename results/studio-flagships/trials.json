@@ -1,0 +1,569 @@
+[
+  {
+    "study": "phase",
+    "repeat": 1,
+    "seconds": 0.21107950000441633,
+    "value": 0.032456407857490405,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Uniform heating \u00b7 exact mean",
+        "error": 0.043402777772771906,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine along the current path."
+      },
+      {
+        "label": "Heat balance",
+        "error": 2.8199664825478976e-12,
+        "limit": 0.001,
+        "unit": "%",
+        "passed": true,
+        "advice": "Inspect sink faces and current transfer."
+      },
+      {
+        "label": "Linear residual",
+        "error": 6.263974619820664e-18,
+        "limit": 1e-08,
+        "unit": "",
+        "passed": true,
+        "advice": "Tighten the linear solver tolerance."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.5152632529112298,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "phase",
+    "repeat": 2,
+    "seconds": 0.18911412499437574,
+    "value": 0.032456407857490405,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Uniform heating \u00b7 exact mean",
+        "error": 0.043402777772771906,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine along the current path."
+      },
+      {
+        "label": "Heat balance",
+        "error": 2.8199664825478976e-12,
+        "limit": 0.001,
+        "unit": "%",
+        "passed": true,
+        "advice": "Inspect sink faces and current transfer."
+      },
+      {
+        "label": "Linear residual",
+        "error": 6.263974619820664e-18,
+        "limit": 1e-08,
+        "unit": "",
+        "passed": true,
+        "advice": "Tighten the linear solver tolerance."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.5152632529112298,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "phase",
+    "repeat": 3,
+    "seconds": 0.14027720800368115,
+    "value": 0.032456407857490405,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Uniform heating \u00b7 exact mean",
+        "error": 0.043402777772771906,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine along the current path."
+      },
+      {
+        "label": "Heat balance",
+        "error": 2.8199664825478976e-12,
+        "limit": 0.001,
+        "unit": "%",
+        "passed": true,
+        "advice": "Inspect sink faces and current transfer."
+      },
+      {
+        "label": "Linear residual",
+        "error": 6.263974619820664e-18,
+        "limit": 1e-08,
+        "unit": "",
+        "passed": true,
+        "advice": "Tighten the linear solver tolerance."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.5152632529112298,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "router",
+    "repeat": 1,
+    "seconds": 0.8847322919900762,
+    "value": 84.89814917851083,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Seed gradient audit",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect directional derivatives before optimization."
+      },
+      {
+        "label": "Independent port calculation",
+        "error": 1.2783844708361727,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Refine both port discretizations at fixed material layout."
+      },
+      {
+        "label": "Lossless port balance",
+        "error": 3.4416913763379853e-13,
+        "limit": 0.01,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Check lead modes and boundary conditions."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 4.862893034299205,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "router",
+    "repeat": 2,
+    "seconds": 0.8644104169943603,
+    "value": 84.89814917851083,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Seed gradient audit",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect directional derivatives before optimization."
+      },
+      {
+        "label": "Independent port calculation",
+        "error": 1.2783844708361727,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Refine both port discretizations at fixed material layout."
+      },
+      {
+        "label": "Lossless port balance",
+        "error": 3.4416913763379853e-13,
+        "limit": 0.01,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Check lead modes and boundary conditions."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 4.862893034299205,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "router",
+    "repeat": 3,
+    "seconds": 0.9331473340134835,
+    "value": 84.89814917851083,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Seed gradient audit",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect directional derivatives before optimization."
+      },
+      {
+        "label": "Independent port calculation",
+        "error": 1.2783844708361727,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Refine both port discretizations at fixed material layout."
+      },
+      {
+        "label": "Lossless port balance",
+        "error": 3.4416913763379853e-13,
+        "limit": 0.01,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Check lead modes and boundary conditions."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 4.862893034299205,
+        "limit": 5,
+        "unit": "pp",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "taper",
+    "repeat": 1,
+    "seconds": 0.35099637501116376,
+    "value": 24.9898015374281,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-cladding LP01",
+        "error": 5.584986029205652e-08,
+        "limit": 1e-05,
+        "unit": "index",
+        "passed": true,
+        "advice": "Enlarge the cladding and increase core resolution."
+      },
+      {
+        "label": "Guided sections",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Increase the radius or reduce wavelength."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.032249832605939534,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "taper",
+    "repeat": 2,
+    "seconds": 0.3534844579990022,
+    "value": 24.9898015374281,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-cladding LP01",
+        "error": 5.584986029205652e-08,
+        "limit": 1e-05,
+        "unit": "index",
+        "passed": true,
+        "advice": "Enlarge the cladding and increase core resolution."
+      },
+      {
+        "label": "Guided sections",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Increase the radius or reduce wavelength."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.032249832605939534,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "taper",
+    "repeat": 3,
+    "seconds": 0.3544989579968387,
+    "value": 24.9898015374281,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-cladding LP01",
+        "error": 5.584986029205652e-08,
+        "limit": 1e-05,
+        "unit": "index",
+        "passed": true,
+        "advice": "Enlarge the cladding and increase core resolution."
+      },
+      {
+        "label": "Guided sections",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Increase the radius or reduce wavelength."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.032249832605939534,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "particle",
+    "repeat": 1,
+    "seconds": 0.0012508749932749197,
+    "value": 4.022645874039169,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-water conduction",
+        "error": 0.08223387792714032,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase radial resolution and retain the far-field tail."
+      },
+      {
+        "label": "Passive heat source",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Check the sign of the imaginary permittivity."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.9661078994492067,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "particle",
+    "repeat": 2,
+    "seconds": 0.0011616250121733174,
+    "value": 4.022645874039169,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-water conduction",
+        "error": 0.08223387792714032,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase radial resolution and retain the far-field tail."
+      },
+      {
+        "label": "Passive heat source",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Check the sign of the imaginary permittivity."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.9661078994492067,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "particle",
+    "repeat": 3,
+    "seconds": 0.001123082998674363,
+    "value": 4.022645874039169,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Infinite-water conduction",
+        "error": 0.08223387792714032,
+        "limit": 0.2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase radial resolution and retain the far-field tail."
+      },
+      {
+        "label": "Passive heat source",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Check the sign of the imaginary permittivity."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 0.9661078994492067,
+        "limit": 2,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "flow",
+    "repeat": 1,
+    "seconds": 2.6736639579903567,
+    "value": 1.1456461994967106,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Rayleigh limit \u00b7 10 nm control",
+        "error": 0.14919991014703538,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Check optical units and small-particle assumptions."
+      },
+      {
+        "label": "Flow balance",
+        "error": 3.417266469796232e-11,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine the junction and outlet."
+      },
+      {
+        "label": "Missed crossings",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect particle paths and increase the tracking window."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 2.6129508889042175,
+        "limit": 5,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "flow",
+    "repeat": 2,
+    "seconds": 2.663424833008321,
+    "value": 1.1456461994967106,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Rayleigh limit \u00b7 10 nm control",
+        "error": 0.14919991014703538,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Check optical units and small-particle assumptions."
+      },
+      {
+        "label": "Flow balance",
+        "error": 3.417266469796232e-11,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine the junction and outlet."
+      },
+      {
+        "label": "Missed crossings",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect particle paths and increase the tracking window."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 2.6129508889042175,
+        "limit": 5,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  },
+  {
+    "study": "flow",
+    "repeat": 3,
+    "seconds": 2.5837119999923743,
+    "value": 1.1456461994967106,
+    "passed": true,
+    "checks": [
+      {
+        "label": "Rayleigh limit \u00b7 10 nm control",
+        "error": 0.14919991014703538,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Check optical units and small-particle assumptions."
+      },
+      {
+        "label": "Flow balance",
+        "error": 3.417266469796232e-11,
+        "limit": 1,
+        "unit": "%",
+        "passed": true,
+        "advice": "Refine the junction and outlet."
+      },
+      {
+        "label": "Missed crossings",
+        "error": 0.0,
+        "limit": 0,
+        "unit": "",
+        "passed": true,
+        "advice": "Inspect particle paths and increase the tracking window."
+      },
+      {
+        "label": "Last two grid changes",
+        "error": 2.6129508889042175,
+        "limit": 5,
+        "unit": "%",
+        "passed": true,
+        "advice": "Increase resolution or reconsider the design before relying on the result."
+      }
+    ]
+  }
+]
