@@ -1,0 +1,36 @@
+name: Independent solver checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "external/**"
+      - ".github/workflows/external.yml"
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - name: Solve independent models
+        run: |
+          mkdir reference
+          docker run --rm -v "$PWD/external:/models:ro" -v "$PWD/reference:/results" -w /results -e DEBIAN_FRONTEND=noninteractive -e OPENBLAS_NUM_THREADS=1 debian:bookworm-slim bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3-dolfinx python3-meep python3-matplotlib python3-h5py python3-scipy calculix-ccx gcc g++ python3-dev
+            dpkg-query -W > versions.txt
+            python3 /models/debian.py'
+      - run: cd reference && python ../external/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solver-comparisons
+          path: |
+            reference/*.json
+            reference/*.txt
+            reference/*.dat

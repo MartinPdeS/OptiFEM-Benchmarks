@@ -10,15 +10,18 @@ authors = [{name = "Martin Poinsinet de Sivry-Houle"}]
 requires-python = ">=3.12"
 readme = "README.rst"
 license = "MIT"
-dependencies = ["OptiFEM>=0.29.0", "numpy>=1.26"]
+dependencies = ["OptiFEM>=0.29.0", "numpy>=1.26","scipy>=1.11"]
 
 [project.optional-dependencies]
 cad = ["gmsh>=4.13,<5"]
-comparison = ["PyFiberModes>=1.2", "PyMieSim", "MomentRT", "scipy"]
+comparison = ["PyFiberModes>=1.2", "PyMieSim", "MomentRT"]
 testing = ["pytest>=8", "ruff==0.11.2"]
 
 [project.scripts]
 optifem-benchmarks = "optifem_benchmarks.__main__:main"
+
+[tool.setuptools]
+packages = ["optifem_benchmarks"]
 
 [tool.setuptools.package-data]
 optifem_benchmarks = ["*.step","*.json","*.css","*.js"]
