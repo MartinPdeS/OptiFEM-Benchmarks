@@ -15,6 +15,18 @@ capacity measurements and remaining work. Read the
 `ten photonics cases <results/photonics-development.csv>`_ and the
 `release rehearsal <LAUNCH.md>`_.
 
+Optical benchmarks · OptiFEM 0.34.0
+----------------------------------
+
+Read the `illustrated optical report <results/optics-0.34.0/README.md>`_
+for 20 guided-mode comparisons with SuPyMode, six sphere meshes against
+PyMieSim and six Maxwell solver profiles. The report includes raw SI data,
+reproduction scripts and cases where a finer mesh increased the discrepancy.
+
+.. image:: results/optics-0.34.0/solver.png
+   :alt: At 10,836 unknowns flexible GMRES took 692 ms and 146 MiB compared with 4,085 ms and 422 MiB for direct LU.
+   :target: results/optics-0.34.0/README.md#maxwell-performance
+
 Engineering comparisons
 -----------------------
 

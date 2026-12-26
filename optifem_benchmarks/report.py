@@ -45,6 +45,10 @@ def render(*, report):
         parts.append(
             '<p><a href="photonics.csv">Optical precision CSV ↓</a> · Development engine with cubic vector modes</p>'
         )
+    parts.append(
+        '<p><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/tree/main/results/optics-0.34.0">'
+        "OptiFEM 0.34.0 · SuPyMode, PyMieSim and Maxwell solver performance ↗</a></p>"
+    )
     if report.get("engineering_link"):
         parts.append('<p><a href="engineering/">Five engineering comparisons →</a></p>')
     if report.get("history"):
