@@ -26,6 +26,7 @@ class Case:
 
 
 CATEGORIES = {
+    "B": "Experimental",
     "F": "Engineering",
     "P": "Precision photonics",
     "A": "Analytical",
@@ -638,8 +639,36 @@ CASES.update(
 )
 
 
+CASES["B01"] = Case(
+    "Partitioned cavity · five measured resonances",
+    "Hz",
+    (570.0, 1470.0, 1534.0, 1555.0, 1840.0),
+    0.05,
+    "Petyt measurements reproduced by Chen & Chen, Table 3. Rigid 236 × 113 mm cavity with a half-height central partition. K = 118300 Pa, density 1 kg/m³. Compare sorted nonzero modes. The 5% screening limit applies to every frequency.",
+    (12, 24, 48, 96, 192),
+    "intervals across height",
+    False,
+    "https://msvlab.ntou.edu.tw/paper/eabe/eabe-01.pdf",
+)
+CASES["X11"] = Case(
+    "Partitioned cavity · dual boundary elements",
+    "Hz",
+    (584.0, 1439.0, 1518.0, 1537.0, 1818.0),
+    0.04,
+    "Same geometry as B01. Compare against the published UT + LM dual boundary element frequencies in Table 3, independent of the experimental pass criterion.",
+    (12, 24, 48, 96, 192),
+    "intervals across height",
+    False,
+    "https://msvlab.ntou.edu.tw/paper/eabe/eabe-01.pdf",
+)
+
+
 def evaluate(*, code, level, capture=None):
     """Return one observable and its independent target in the case units."""
+    if code in ("B01", "X11"):
+        from .partition import partition_modes
+
+        return partition_modes(n=level, capture=capture), CASES[code].reference
     if code.startswith("F") and code >= "F06":
         from .devices import evaluate_device
 

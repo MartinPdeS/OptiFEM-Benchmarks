@@ -69,8 +69,10 @@ This audit cannot detect an incorrect physical assumption shared by both methods
 - [x] Check high conductivity contrast through 10⁶, eight seeded asymmetric
   inclusion pairs, curved area conservation, cubic convergence and an avoided crossing.
 - [ ] Reproduce the full suite from release wheels with three repeats on a second machine.
-- [ ] Obtain at least eight more independent measured device datasets to reach ten.
-  Current experimental cases E01 and E02 are ring spacing and tube resonance.
+- [ ] Obtain 17 more independent measured device datasets to reach 20.
+  The [92-study follow-up](STATUS.md) adds B01 (measured cavity) to E01
+  and E02 (ring spacing and tube resonance). X11 checks a different solver
+  on the same geometry. The suite needs 58 further studies to reach 150.
   E03–E20 are interpolation holdouts. Multiple samples on one device count once.
 - [ ] Require traceable geometry, units, boundary conditions, input uncertainty,
   instrument resolution, calibration split, measured outputs and redistribution

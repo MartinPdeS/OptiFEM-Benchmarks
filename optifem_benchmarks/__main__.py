@@ -81,11 +81,15 @@ def main():
         if args.flagships
         else "AEMXC"
         if args.library
-        else "AEMXCFP"
+        else "AEMXCFPB"
         if args.all
         else "AEM"
     )
-    codes = list(dict.fromkeys(args.case or [code for code in CASES if code[0] in groups]))
+    codes = list(
+        dict.fromkeys(
+            args.case or [code for code in CASES if code[0] in groups and not (args.library and code == "X11")]
+        )
+    )
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).parent
     digest = hashlib.sha256()

@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "protocol": "e7289338b97418d776cfeadb6e5e987af91af4b52db2bbb205874f1fd63587d9",
+  "date": "2026-12-26T20:39:20.758365+00:00",
+  "engine": "0.34.0",
+  "engine_sha256": "05744417a4a178c7866ffc8a66be94ccbcc0704bdc587dd288186baa63805e75",
+  "numpy": "2.2.6",
+  "python": "3.13.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu": "arm",
+  "cores": 8,
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "distribution_versions": {
+    "OptiFEM": "0.33.0.dev0",
+    "gmsh": "4.15.2",
+    "PyFiberModes": "0.8.0",
+    "PyMieSim": "6.3.7",
+    "MomentRT": "0.18.1",
+    "scipy": "1.16.2"
+  },
+  "repeats": 1,
+  "results": {
+    "B01": {
+      "code": "B01",
+      "setup_minutes": null,
+      "category": "Experimental",
+      "title": "Partitioned cavity \u00b7 five measured resonances",
+      "unit": "Hz",
+      "reference": [
+        570.0,
+        1470.0,
+        1534.0,
+        1555.0,
+        1840.0
+      ],
+      "limit": 0.05,
+      "method": "Petyt measurements reproduced by Chen & Chen, Table 3. Rigid 236 \u00d7 113 mm cavity with a half-height central partition. K = 118300 Pa, density 1 kg/m\u00b3. Compare sorted nonzero modes. The 5% screening limit applies to every frequency.",
+      "levels": [
+        12,
+        24,
+        48,
+        96,
+        192
+      ],
+      "axis": "intervals across height",
+      "trend": false,
+      "source": "https://msvlab.ntou.edu.tw/paper/eabe/eabe-01.pdf",
+      "rows": [
+        {
+          "level": 12,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.2602254169905791,
+              "value": [
+                611.7133501509437,
+                1461.5359560279342,
+                1526.2016336286847,
+                1562.6425960016263,
+                1862.4780175426706
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                570.0,
+                1470.0,
+                1534.0,
+                1555.0,
+                1840.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.07318131605428713
+            }
+          ],
+          "peak_bytes": 62980096,
+          "error": 0.07318131605428713
+        },
+        {
+          "level": 24,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.25171599999885075,
+              "value": [
+                604.5329485930561,
+                1458.4435295183403,
+                1522.976086030852,
+                1553.5157255019014,
+                1847.147768967155
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                570.0,
+                1470.0,
+                1534.0,
+                1555.0,
+                1840.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.06058412033869476
+            }
+          ],
+          "peak_bytes": 64962560,
+          "error": 0.06058412033869476
+        },
+        {
+          "level": 48,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.2887458329932997,
+              "value": [
+                600.9890557394384,
+                1457.6653388679485,
+                1522.1637794931114,
+                1549.8722920147388,
+                1841.5838352091569
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                570.0,
+                1470.0,
+                1534.0,
+                1555.0,
+                1840.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.05436676445515509
+            }
+          ],
+          "peak_bytes": 74596352,
+          "error": 0.05436676445515509
+        },
+        {
+          "level": 96,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.4154435420059599,
+              "value": [
+                599.228614407262,
+                1457.470402865927,
+                1521.9602418850673,
+                1548.2813221548602,
+                1839.3251618295583
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                570.0,
+                1470.0,
+                1534.0,
+                1555.0,
+                1840.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.05127827088993331
+            }
+          ],
+          "peak_bytes": 117358592,
+          "error": 0.05127827088993331
+        },
+        {
+          "level": 192,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 1.1612948340043658,
+              "value": [
+                598.3512467381972,
+                1457.4216403281162,
+                1521.9093234040622,
+                1547.5434949996338,
+                1838.3260375828156
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                570.0,
+                1470.0,
+                1534.0,
+                1555.0,
+                1840.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.0497390293652582
+            }
+          ],
+          "peak_bytes": 322650112,
+          "error": 0.0497390293652582
+        }
+      ],
+      "status": "PASS"
+    },
+    "X11": {
+      "code": "X11",
+      "setup_minutes": null,
+      "category": "Cross-solver",
+      "title": "Partitioned cavity \u00b7 dual boundary elements",
+      "unit": "Hz",
+      "reference": [
+        584.0,
+        1439.0,
+        1518.0,
+        1537.0,
+        1818.0
+      ],
+      "limit": 0.04,
+      "method": "Same geometry as B01. Compare against the published UT + LM dual boundary element frequencies in Table 3, independent of the experimental pass criterion.",
+      "levels": [
+        12,
+        24,
+        48,
+        96,
+        192
+      ],
+      "axis": "intervals across height",
+      "trend": false,
+      "source": "https://msvlab.ntou.edu.tw/paper/eabe/eabe-01.pdf",
+      "rows": [
+        {
+          "level": 12,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.24087691699969582,
+              "value": [
+                611.7133501509437,
+                1461.5359560279342,
+                1526.2016336286847,
+                1562.6425960016263,
+                1862.4780175426706
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                584.0,
+                1439.0,
+                1518.0,
+                1537.0,
+                1818.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.04745436669682146
+            }
+          ],
+          "peak_bytes": 62930944,
+          "error": 0.04745436669682146
+        },
+        {
+          "level": 24,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.3276851670088945,
+              "value": [
+                604.5329485930561,
+                1458.4435295183403,
+                1522.976086030852,
+                1553.5157255019014,
+                1847.147768967155
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                584.0,
+                1439.0,
+                1518.0,
+                1537.0,
+                1818.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.03515915854975349
+            }
+          ],
+          "peak_bytes": 65126400,
+          "error": 0.03515915854975349
+        },
+        {
+          "level": 48,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.29050629198900424,
+              "value": [
+                600.9890557394384,
+                1457.6653388679485,
+                1522.1637794931114,
+                1549.8722920147388,
+                1841.5838352091569
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                584.0,
+                1439.0,
+                1518.0,
+                1537.0,
+                1818.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.029090848868901453
+            }
+          ],
+          "peak_bytes": 74629120,
+          "error": 0.029090848868901453
+        },
+        {
+          "level": 96,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 0.40239991700218525,
+              "value": [
+                599.228614407262,
+                1457.470402865927,
+                1521.9602418850673,
+                1548.2813221548602,
+                1839.3251618295583
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                584.0,
+                1439.0,
+                1518.0,
+                1537.0,
+                1818.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.026076394532982716
+            }
+          ],
+          "peak_bytes": 117358592,
+          "error": 0.026076394532982716
+        },
+        {
+          "level": 192,
+          "runtime_versions": {
+            "OptiFEM": "0.34.0",
+            "scipy": "1.16.2"
+          },
+          "samples": [
+            {
+              "seconds": 1.1638684580102563,
+              "value": [
+                598.3512467381972,
+                1457.4216403281162,
+                1521.9093234040622,
+                1547.5434949996338,
+                1838.3260375828156
+              ],
+              "imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference": [
+                584.0,
+                1439.0,
+                1518.0,
+                1537.0,
+                1818.0
+              ],
+              "reference_imaginary": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": 0.024574052633899335
+            }
+          ],
+          "peak_bytes": 322699264,
+          "error": 0.024574052633899335
+        }
+      ],
+      "status": "PASS"
+    }
+  }
+}

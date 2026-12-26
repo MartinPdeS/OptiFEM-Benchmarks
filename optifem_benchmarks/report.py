@@ -108,7 +108,7 @@ def render(*, report):
         )
     parts.append(
         '<p><a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/STATUS.md">'
-        "Full 90-study checklist ↗</a> · "
+        "Full validation checklist ↗</a> · "
         '<a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/tree/main/results/optics-0.34.0">'
         "OptiFEM 0.34.0 · SuPyMode, PyMieSim and Maxwell solver performance ↗</a></p>"
     )

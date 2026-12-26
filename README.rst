@@ -1,7 +1,7 @@
 OptiFEM Benchmarks
 ==================
 
-**Validation results** · `All 90 studies <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
+**Validation results** · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
 
 Open the checklist for ✅ passes and ❌ failures or execution errors.
 Each row gives the measured final error and the study limit. In the
@@ -14,6 +14,7 @@ OptiFEM engine. The suite uses its public API. The baseline cases adapt work in
 OptiFEM v0.29.0 validation/ and tests/ under the MIT license. These are internal
 verification studies with explicit references, not independent certification.
 
+Read the `CPU, Metal and MPI measurements <results/scaling-development.md>`_ for warm timing distributions.
 See the `v1 qualification checklist <V1_READINESS.md>`_ for release evidence,
 capacity measurements and remaining work. Read the
 `development validation report <VALIDATION.md>`_ for the 90-case run,
@@ -71,20 +72,69 @@ Study inventory
 Category            Included  Goal  Scope
 ==================  ========  ====  =========================================
 Analytical                20    20  Heat, DC, transport, mechanics and waves
-Experimental               2    20  Microring spacing and tube resonance
+Experimental               3    20  Ring, tube and partitioned cavity
 Material holdouts         18     —  Tabulated optical constants
 Imported STEP             10    10  Synthetic multi-part prismatic assemblies
 Multiphysics              10    10  One-way transfers and imposed fields
-Cross-solver              10    10  Includes SciPy and mesh checks
+Cross-solver              11    11  Includes SciPy and mesh checks
 Engineering               10    10  Device-level verification
 Photonics                 10    10  Optical precision studies
 ==================  ========  ====  =========================================
 
-The default 50 entries exclude C01–C10, X01–X10, F01–F10 and P01–P10.
-Use --library for the original 70 or --all for all 90. Explicitly requesting an unavailable
+The default 50 entries exclude CAD, cross-solver, engineering, precision photonics and B01.
+Use --library for the original 70 or --all for all 92 checks. Explicitly requesting an unavailable
 dependency produces an error. Repeated samples and parameter values never add
 to the study count. The companion HTML lists units, assumptions, thresholds,
 experimental links and commands. The source of truth is optifem_benchmarks/cases.py.
+
+Partitioned cavity
+------------------
+
+B01 and X11 share one experimental geometry. They check the first five
+nonzero eigenfrequencies against two independent references from
+`Chen and Chen, Table 3 <https://msvlab.ntou.edu.tw/paper/eabe/eabe-01.pdf>`_.
+B01 uses the Petyt measurements (5% limit). X11 uses the UT + LM boundary
+element calculation (4% limit). Count this as one device experiment.
+The model splits the pressure nodes on a rigid baffle except at its tip.
+The initial 48-interval result missed B01 at 5.44%. Extending the same
+mesh sequence to 96 and 192 intervals gave 5.13% and 4.97%. This is a
+marginal result, sensitive to the partition tip. No physical input was
+fitted. Run both cases with ``--case B01 --case X11``.
+
+.. list-table:: Measured cavity comparison · B01
+   :header-rows: 1
+
+   * - Height intervals
+     - First mode (Hz)
+     - Maximum relative error
+     - 5% target
+   * - 12
+     - 611.71
+     - 7.318%
+     - ❌
+   * - 24
+     - 604.53
+     - 6.058%
+     - ❌
+   * - 48
+     - 600.99
+     - 5.437%
+     - ❌
+   * - 96
+     - 599.23
+     - 5.128%
+     - ❌
+   * - 192
+     - 598.35
+     - 4.974%
+     - ✅
+
+The lowest mode controls B01. X11 reaches 2.457% at 192 intervals.
+Download the `five frequencies at each level <results/partition.json>`_
+with the solver environment and one timing sample per level. The JSON
+extract omits spatial fields. This development run reports 0.34.0 in
+the engine and 0.33.0.dev0 in the installed distribution metadata.
+Treat these results as local evidence pending clean wheel replication.
 
 Optical precision
 -----------------
@@ -158,9 +208,9 @@ Scope and reproducibility
 -------------------------
 
 The original 70 entries include **18 material datasets in one interpolation family**.
-These do not fill the 18 outstanding experimental device slots. The ten STEP
+These do not fill the 17 outstanding experimental device slots. The ten STEP
 fixtures are controlled geometric tests, not blind third-party import tests.
-The ten external comparisons include six independent SciPy implementations,
+The original ten external comparisons include six independent SciPy implementations,
 Gmsh cell volumes, MomentRT slab diffusion, PyFiberModes LP01 and PyMieSim
 sphere scattering. Separate Linux comparisons are documented in external/README.md. No commercial solver was run. M03–M10 include reduced
 one-way couplings and imposed pressure or voltage fields.

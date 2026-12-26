@@ -2,7 +2,7 @@
 
 **OptiFEM 0.34.0** · 2026-12-26 UTC · macOS-27.2.1-arm64-arm-64bit-Mach-O
 
-**90 studies** · ✅ 90 passed
+**92 studies** · ✅ 92 passed
 
 The run used 1 evaluation per level. Only selected studies appear below.
 
@@ -33,6 +33,14 @@ Each row covers one study across all its requested levels. The final error is th
 | ✅ Pass | A19 | Vacuum Bloch dispersion | 0.07051% | 0.6% |
 | ✅ Pass | A20 | Optical diffusion · exit fluence | 0.03737% | 0.2% |
 
+## Experimental · 3/3 passed
+
+| Result | ID | Study | Final error | Limit |
+|---|---|---|---:|---:|
+| ✅ Pass | B01 | Partitioned cavity · five measured resonances | 4.974% | 5% |
+| ✅ Pass | E01 | Microring spacing | 0.6897% | 2% |
+| ✅ Pass | E02 | Acoustic tube · measured peak | 0.9077% | 1.5% |
+
 ## CAD · 10/10 passed
 
 | Result | ID | Study | Final error | Limit |
@@ -47,13 +55,6 @@ Each row covers one study across all its requested levels. The final error is th
 | ✅ Pass | C08 | STEP · Cooling fins | 1.11e-14% | 0.8% |
 | ✅ Pass | C09 | STEP · I section | 1.11e-14% | 0.8% |
 | ✅ Pass | C10 | STEP · Three-layer stack | 0% | 0.8% |
-
-## Experimental · 2/2 passed
-
-| Result | ID | Study | Final error | Limit |
-|---|---|---|---:|---:|
-| ✅ Pass | E01 | Microring spacing | 0.6897% | 2% |
-| ✅ Pass | E02 | Acoustic tube · measured peak | 0.9077% | 1.5% |
 
 ## Material holdout · 18/18 passed
 
@@ -123,7 +124,7 @@ Each row covers one study across all its requested levels. The final error is th
 | ✅ Pass | P09 | Dielectric etalon reflection | 1.805% | 2% |
 | ✅ Pass | P10 | Near-cutoff propagation | 4.458e-05% | 0.1% |
 
-## Cross-solver · 10/10 passed
+## Cross-solver · 11/11 passed
 
 | Result | ID | Study | Final error | Limit |
 |---|---|---|---:|---:|
@@ -137,3 +138,4 @@ Each row covers one study across all its requested levels. The final error is th
 | ✅ Pass | X08 | MEMS equilibrium · SciPy | 1.11e-14% | 1e-06% |
 | ✅ Pass | X09 | Acoustic cavity · SciPy | 0.03942% | 0.2% |
 | ✅ Pass | X10 | Rectangular duct · SciPy | 0.1684% | 0.5% |
+| ✅ Pass | X11 | Partitioned cavity · dual boundary elements | 2.457% | 4% |
