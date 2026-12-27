@@ -1,0 +1,69 @@
+[
+  {
+    "name": "MODERN_MVCooker_1.brep",
+    "sha256": "a03a55413147abe00ed0fdea2ad7407c0a2b9a9cf2d31d37a2e466fc52cfd973",
+    "original_stage": "passed",
+    "seconds": 0.8659478960000015,
+    "stage": "passed",
+    "solids": 1,
+    "faces": 15,
+    "spacing_m": 0.0051538820603178985,
+    "cells": 6552,
+    "minimum_ratio": 0.1413042586847658,
+    "free": 92,
+    "power_W": 0.01999192268307779,
+    "reference_W": 0.019992359877559807,
+    "power_error": 2.186807784043676e-05,
+    "imbalance": 9.544625223139965e-16,
+    "error_V": 9.992007221626409e-16,
+    "volume_error": 2.186807783555178e-05,
+    "area_error": 0.002100741764151537,
+    "deviation_m": 1.0177379844586736e-05,
+    "stacks": {},
+    "protocol": "IC01-diagnostic",
+    "interval_s": 1.0,
+    "timeout_s": 20
+  },
+  {
+    "name": "Pump_TopCover.brep",
+    "sha256": "700c2ac9394b84b397fe5befad9250b935875a081babbaba474d590ceba6f4a0",
+    "original_stage": "fit_rejected",
+    "seconds": 10.934204551,
+    "stage": "fit_rejected",
+    "solids": 1,
+    "faces": 8,
+    "spacing_m": 0.03945264351831675,
+    "error": "Face area error for part-0 is 0.027973, above 0.02. Sampled deviation (m) for part-0 is 0.19999, above 0.0098632. Increase curvature resolution or reduce local spacing.",
+    "cells": 14910,
+    "volume_error": 0.008533155726181296,
+    "area_error": 0.02797277295265499,
+    "deviation_m": 0.19999143775331876,
+    "stacks": {
+      "gmsh.py:1862 getClosestPoint <- cad_verification.py:118 _surface <- cad_verification.py:193 checked_cad_mesh <- industrial_cad.py:118 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main <- profile_industrial_cad.py:131 <module> <- <frozen runpy>:88 _run_code": 8,
+      "gmsh.py:2185 generate <- geometry.py:603 generate <- cad_verification.py:175 checked_cad_mesh <- industrial_cad.py:118 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main <- profile_industrial_cad.py:131 <module> <- <frozen runpy>:88 _run_code": 2
+    },
+    "protocol": "IC01-diagnostic",
+    "interval_s": 1.0,
+    "timeout_s": 20
+  },
+  {
+    "name": "Top.brep",
+    "sha256": "947641c949cd8c30aeaed5cdd16bcd1fb4487895ad2d906c947baecbb6381b8f",
+    "original_stage": "import_rejected",
+    "seconds": 20.010498512999995,
+    "stage": "timeout",
+    "solids": 1,
+    "faces": 324,
+    "spacing_m": 0.01475961605565373,
+    "stopped_at": "mesh",
+    "stacks": {
+      "gmsh.py:2185 generate <- geometry.py:603 generate <- cad_verification.py:175 checked_cad_mesh <- industrial_cad.py:118 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main <- profile_industrial_cad.py:131 <module> <- <frozen runpy>:88 _run_code": 16,
+      "gmsh.py:9210 getCenterOfMass <- cad_import.py:62 geometry <- cad_import.py:70 _snapshot <- cad_import.py:158 checked_import <- contextlib.py:137 __enter__ <- industrial_cad.py:109 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main": 1,
+      "gmsh.py:9210 getCenterOfMass <- cad_import.py:62 geometry <- cad_import.py:75 _snapshot <- cad_import.py:158 checked_import <- contextlib.py:137 __enter__ <- industrial_cad.py:109 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main": 1,
+      "gmsh.py:9179 getMass <- cad_verification.py:162 checked_cad_mesh <- industrial_cad.py:118 inspect <- profile_industrial_cad.py:99 worker <- profile_industrial_cad.py:114 main <- profile_industrial_cad.py:131 <module> <- <frozen runpy>:88 _run_code <- <frozen runpy>:198 _run_module_as_main": 1
+    },
+    "protocol": "IC01-diagnostic",
+    "interval_s": 1.0,
+    "timeout_s": 20
+  }
+]

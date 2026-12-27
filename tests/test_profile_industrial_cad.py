@@ -2,11 +2,9 @@
 
 import hashlib
 import json
+import pytest
 import subprocess
 from pathlib import Path
-
-import pytest
-
 from tools.profile_industrial_cad import replay, samples
 
 TRACE = """Timeout (0:00:01)!

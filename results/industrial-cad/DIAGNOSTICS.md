@@ -66,5 +66,17 @@ samples are inconclusive. Serial execution and sampling overhead make
 these diagnostic timings unsuitable for primary performance claims.
 Rerun the uninstrumented IC01 protocol for comparisons.
 
-The diagnostic code and tests were added during an executor outage.
-Runtime validation is pending.
+## Focused replay on the integration branch
+
+The [three recorded runs](diagnostic-replay.json) used engine b5e98e6,
+one-second sampling and a 20-second limit per file. Use the command above
+with `--timeout 20` to reproduce them. All 12 focused tests in
+test_profile_industrial_cad.py and test_industrial_cad.py passed.
+
+* MODERN_MVCooker_1 passed before the first sample.
+* Pump_TopCover failed the geometric fit. Eight of ten samples were in
+  Gmsh getClosestPoint during surface verification and two in generate.
+* Top reached the timeout. Sixteen of nineteen samples were in generate.
+
+These samples locate time spent in the workers. They do not establish the
+cause of the deviation or change the primary qualification count.
