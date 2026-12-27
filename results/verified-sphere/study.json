@@ -1,0 +1,394 @@
+[
+  {
+    "n": 4,
+    "before": {
+      "nodes": 4320,
+      "elements": 21645,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 8.881784197001252e-16,
+      "quality": [
+        0.1958371234557661,
+        0.3568591433563256,
+        0.48979130669261844,
+        0.7862849835074249
+      ],
+      "volume_m3": 0.05727635565172491,
+      "relative_volume_error": 0.010870754745937794,
+      "centroid_error_m": 0.0024351487923722215,
+      "gradient_K_per_m": 0.4370672769504553,
+      "relative_gradient_error": 0.01982364621772903,
+      "residual": 7.334051212578978e-11
+    },
+    "after": {
+      "nodes": 49920,
+      "elements": 257335,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 8.881784197001252e-16,
+      "quality": [
+        0.20183087979699962,
+        0.3385632547332512,
+        0.449787052303695,
+        0.7619525049447364
+      ],
+      "volume_m3": 0.05786964834061634,
+      "relative_volume_error": 0.0006249361546450949,
+      "centroid_error_m": 0.00014357189508742985,
+      "gradient_K_per_m": 0.43544902705257654,
+      "relative_gradient_error": 0.016047729789345322,
+      "residual": 8.914382079768874e-11
+    },
+    "history": [
+      {
+        "cells": 21645,
+        "minimum_quality": 0.19583712345576626,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.06,
+            "facets": 1780,
+            "volume": 0.05727635565172489,
+            "relative_volume_error": 0.010870754745938127,
+            "max_deviation": 0.0024696682227771925
+          }
+        ]
+      },
+      {
+        "cells": 163413,
+        "minimum_quality": 0.21438569818308967,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.018,
+            "facets": 19148,
+            "volume": 0.057846018040593035,
+            "relative_volume_error": 0.0010330176493774657,
+            "max_deviation": 0.0002614456020513423
+          }
+        ]
+      },
+      {
+        "cells": 257335,
+        "minimum_quality": 0.20183087979699962,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.013499999999999998,
+            "facets": 30896,
+            "volume": 0.05786964834061631,
+            "relative_volume_error": 0.00062493615464565,
+            "max_deviation": 0.00014536856065537227
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "volume": true,
+      "deviation": true,
+      "topology": true,
+      "residual": true,
+      "field": true
+    }
+  },
+  {
+    "n": 6,
+    "before": {
+      "nodes": 3467,
+      "elements": 16967,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 0.0,
+      "quality": [
+        0.20248935181878,
+        0.3597283771026936,
+        0.5056897173025839,
+        0.7999999999999993
+      ],
+      "volume_m3": 0.05683572991070701,
+      "relative_volume_error": 0.01848010421821722,
+      "centroid_error_m": 0.004270423551919061,
+      "gradient_K_per_m": 0.4371422077522708,
+      "relative_gradient_error": 0.01999848475529853,
+      "residual": 9.193199684839009e-11
+    },
+    "after": {
+      "nodes": 43083,
+      "elements": 240562,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 0.0,
+      "quality": [
+        0.1855098478372799,
+        0.3436148317895097,
+        0.44576079843716004,
+        0.7559526299369241
+      ],
+      "volume_m3": 0.05786619914828618,
+      "relative_volume_error": 0.0006845016938181736,
+      "centroid_error_m": 0.00015361192068608087,
+      "gradient_K_per_m": 0.4339922747284174,
+      "relative_gradient_error": 0.012648641032974028,
+      "residual": 9.453914998062349e-11
+    },
+    "history": [
+      {
+        "cells": 16967,
+        "minimum_quality": 0.20248935181877997,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.06,
+            "facets": 1072,
+            "volume": 0.05683572991070703,
+            "relative_volume_error": 0.018480104218216886,
+            "max_deviation": 0.004329483191522456
+          }
+        ]
+      },
+      {
+        "cells": 149779,
+        "minimum_quality": 0.20111500942515106,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.018,
+            "facets": 17474,
+            "volume": 0.05784234209387959,
+            "relative_volume_error": 0.001096499104454196,
+            "max_deviation": 0.0002592695271716927
+          }
+        ]
+      },
+      {
+        "cells": 240562,
+        "minimum_quality": 0.18550984783727995,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.013499999999999998,
+            "facets": 29796,
+            "volume": 0.057866199148286196,
+            "relative_volume_error": 0.0006845016938179516,
+            "max_deviation": 0.00017319504646707174
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "volume": true,
+      "deviation": true,
+      "topology": true,
+      "residual": true,
+      "field": true
+    }
+  },
+  {
+    "n": 8,
+    "before": {
+      "nodes": 5753,
+      "elements": 28579,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 8.881784197001252e-16,
+      "quality": [
+        0.19583712345576607,
+        0.37426450621604007,
+        0.528160054942118,
+        0.7836646521130401
+      ],
+      "volume_m3": 0.05727635565172491,
+      "relative_volume_error": 0.010870754745937794,
+      "centroid_error_m": 0.0024351487923722215,
+      "gradient_K_per_m": 0.4350077645358415,
+      "relative_gradient_error": 0.015018117250297003,
+      "residual": 8.143621893002117e-11
+    },
+    "after": {
+      "nodes": 51324,
+      "elements": 264151,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 8.881784197001252e-16,
+      "quality": [
+        0.20183087979699962,
+        0.3405163226819855,
+        0.4526194986639536,
+        0.7619525049447364
+      ],
+      "volume_m3": 0.05786964834061635,
+      "relative_volume_error": 0.0006249361546449839,
+      "centroid_error_m": 0.00014357189508742985,
+      "gradient_K_per_m": 0.4334293224805416,
+      "relative_gradient_error": 0.01133508578793041,
+      "residual": 9.758961790043524e-11
+    },
+    "history": [
+      {
+        "cells": 28579,
+        "minimum_quality": 0.1958371234557662,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.06,
+            "facets": 1780,
+            "volume": 0.05727635565172488,
+            "relative_volume_error": 0.010870754745938238,
+            "max_deviation": 0.0024696682227771925
+          }
+        ]
+      },
+      {
+        "cells": 170229,
+        "minimum_quality": 0.21438569818308967,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.018,
+            "facets": 19148,
+            "volume": 0.05784601804059304,
+            "relative_volume_error": 0.0010330176493773546,
+            "max_deviation": 0.0002614456020513423
+          }
+        ]
+      },
+      {
+        "cells": 264151,
+        "minimum_quality": 0.20183087979699962,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.013499999999999998,
+            "facets": 30896,
+            "volume": 0.05786964834061631,
+            "relative_volume_error": 0.00062493615464565,
+            "max_deviation": 0.00014536856065537227
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "volume": true,
+      "deviation": true,
+      "topology": true,
+      "residual": true,
+      "field": true
+    }
+  },
+  {
+    "n": 12,
+    "before": {
+      "nodes": 7114,
+      "elements": 32989,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 1.1102230246251565e-16,
+      "quality": [
+        0.20248935181877917,
+        0.4086247874995346,
+        0.6485497181422398,
+        0.7999999999999999
+      ],
+      "volume_m3": 0.05683566412439509,
+      "relative_volume_error": 0.018481240309442315,
+      "centroid_error_m": 0.004270423551919061,
+      "gradient_K_per_m": 0.43535686802559376,
+      "relative_gradient_error": 0.015832692059718934,
+      "residual": 7.744214603314761e-11
+    },
+    "after": {
+      "nodes": 46728,
+      "elements": 256572,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 0.0,
+      "quality": [
+        0.1855098478372824,
+        0.3440760882498817,
+        0.45206812062240087,
+        0.7559526299369242
+      ],
+      "volume_m3": 0.05786619914828618,
+      "relative_volume_error": 0.0006845016938181736,
+      "centroid_error_m": 0.00015361192068608087,
+      "gradient_K_per_m": 0.4321953707677947,
+      "relative_gradient_error": 0.0084558651248543,
+      "residual": 9.136471395954128e-11
+    },
+    "history": [
+      {
+        "cells": 32989,
+        "minimum_quality": 0.202489351818779,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.06,
+            "facets": 1072,
+            "volume": 0.0568356641243951,
+            "relative_volume_error": 0.018481240309442204,
+            "max_deviation": 0.004329483191522456
+          }
+        ]
+      },
+      {
+        "cells": 165797,
+        "minimum_quality": 0.20111500942515106,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.018,
+            "facets": 17474,
+            "volume": 0.057842342093879576,
+            "relative_volume_error": 0.0010964991044544181,
+            "max_deviation": 0.0002592695271716927
+          }
+        ]
+      },
+      {
+        "cells": 256572,
+        "minimum_quality": 0.18550984783728244,
+        "regions": [
+          {
+            "name": "insert",
+            "target_spacing": 0.013499999999999998,
+            "facets": 29796,
+            "volume": 0.05786619914828619,
+            "relative_volume_error": 0.0006845016938180626,
+            "max_deviation": 0.0001731950464670451
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "volume": true,
+      "deviation": true,
+      "topology": true,
+      "residual": true,
+      "field": true
+    }
+  }
+]

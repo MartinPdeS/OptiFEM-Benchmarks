@@ -5,6 +5,8 @@ OptiFEM Benchmarks
 
 **Meshing** · `Square, cube and fitted sphere study <results/meshing-v1/README.md>`_ · `Paired results <results/meshing-v1/STATUS.md>`_
 
+**Curved geometry** · `Conducting sphere study <results/verified-sphere/README.md>`_
+
 **Mesh exchange** · `Compare a COMSOL MPHTXT export with OptiFEM <COMSOL_MESH.md>`_
 
 **Studio** · `Five device studies and a million-cell performance test <results/studio-flagships/README.md>`_
