@@ -7,7 +7,7 @@ OptiFEM Benchmarks
 
 **Curved geometry** · `Conducting sphere study <results/verified-sphere/README.md>`_
 
-**CAD reliability** · `STEP and BREP import studies <results/cad-import/README.md>`_ · `28 FreeCAD component files <results/external-step/README.md>`_
+**CAD reliability** · `STEP and BREP import studies <results/cad-import/README.md>`_ · `28 FreeCAD component files <results/external-step/README.md>`_ · `Local sliver repair <results/quality-repair/README.md>`_
 
 **Engineering studies** · `Adaptive refinement cost <results/refinement-cost/README.md>`_ · `100 nm CAD gap <results/cad-gap/README.md>`_
 
