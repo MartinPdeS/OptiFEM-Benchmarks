@@ -1,0 +1,1 @@
+{"name": "Pump_TopCover.brep", "curvature": [24, 30, 38], "cells": 31398, "minimum_ratio": 0.05714354289059738, "stage": "passed", "free": 385, "power_W": 0.02425149026719864, "reference_W": 0.02436912056261404, "power_error": 0.004827022588409058, "imbalance": 2.9164289074991866e-14, "error_V": 1.4432899320127035e-15, "seconds": 42.56021078899994}

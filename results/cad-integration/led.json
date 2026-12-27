@@ -1,0 +1,53 @@
+{
+  "path": "LED_THT.3dshapes/LED_D5.0mm_FlatTop.step",
+  "sha256": "566a8d38a9e32d2fc4c401a8bdb5058631045cf6a20ddc369bceb796ea1e80d5",
+  "rows": [
+    {
+      "collapse_tolerance_m": null,
+      "collapsed": [],
+      "cad_before_m3": 1.9668534899918255e-07,
+      "cad_after_m3": 1.9668534899918255e-07,
+      "shortest_edge_m": 7.739937246675766e-11,
+      "faces": 16,
+      "cells": 2039,
+      "spacing_m": 0.0013522679257146743,
+      "minimum_ratio": 9.72465422506292e-06,
+      "below_0_01": 2,
+      "volume_error": 0.0078687880763324,
+      "area_error": 0.011384070534630975,
+      "deviation_m": 3.638125993581376e-05,
+      "stage": "passed",
+      "free": 87,
+      "power_W": 0.006569739034431052,
+      "reference_W": 0.006621844928850517,
+      "power_error": 0.007868788076332955,
+      "imbalance": 2.6196981273584987e-16,
+      "error_V": 7.771561172376096e-16
+    },
+    {
+      "collapse_tolerance_m": 1e-09,
+      "collapsed": [
+        4,
+        8
+      ],
+      "cad_before_m3": 1.9668534899918255e-07,
+      "cad_after_m3": 1.966853489687731e-07,
+      "shortest_edge_m": 0.0004,
+      "faces": 16,
+      "cells": 2053,
+      "spacing_m": 0.0013522679257146743,
+      "minimum_ratio": 0.2695753867469296,
+      "below_0_01": 0,
+      "volume_error": 0.007870401680984518,
+      "area_error": 0.011384070534630975,
+      "deviation_m": 2.4548926306679154e-05,
+      "stage": "passed",
+      "free": 92,
+      "power_W": 0.00656972834837553,
+      "reference_W": 0.0066218449278267165,
+      "power_error": 0.007870401680984518,
+      "imbalance": 3.6020849256748524e-16,
+      "error_V": 5.551115123125783e-16
+    }
+  ]
+}
