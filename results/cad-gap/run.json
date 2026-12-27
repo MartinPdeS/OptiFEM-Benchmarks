@@ -1,0 +1,157 @@
+{
+  "protocol": "CG01",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "dabddafae4bab90d95a3ba76a7482d3679b0b54c",
+    "benchmarks_commit": "8108725353bc0cfc1dc2a2a475c76ddd6905d170",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "gmsh": "4.15.2",
+  "rows": [
+    {
+      "intervals": 0,
+      "detected_nm": [],
+      "generation_s": 0.8202237459991011,
+      "audit_s": 0.18499302300006093,
+      "peak_bytes": 65146880,
+      "nodes": 896,
+      "cells": 3610,
+      "nonpositive": 0,
+      "cube_error": 3.1086244689504383e-15,
+      "quality": [
+        0.22521344743829547,
+        0.4687835531540655,
+        0.5941295219957098,
+        0.815241800623578
+      ],
+      "left": {
+        "facets": 112,
+        "vertex_error_nm": 2.2737367544323206e-13,
+        "volume_error": 0.09850329586196382
+      },
+      "right": {
+        "facets": 118,
+        "vertex_error_nm": 3.979039320256561e-13,
+        "volume_error": 0.09301403770857875
+      },
+      "gap_nm": 110.00963641727006,
+      "uncovered_nm": 2.9700686354772188e-12,
+      "max_chord_nm": 110.00963641726709,
+      "host_intersections": 1
+    },
+    {
+      "intervals": 1,
+      "detected_nm": [
+        99.99999999999987
+      ],
+      "generation_s": 4.230758768999294,
+      "audit_s": 0.3547671900014393,
+      "peak_bytes": 79003648,
+      "nodes": 2197,
+      "cells": 11428,
+      "nonpositive": 0,
+      "cube_error": 6.661338147750939e-16,
+      "quality": [
+        0.39052887861461705,
+        0.46953256795806736,
+        0.6108733091929933,
+        0.8363354440186428
+      ],
+      "left": {
+        "facets": 390,
+        "vertex_error_nm": 3.410605131648481e-13,
+        "volume_error": 0.028663595208482717
+      },
+      "right": {
+        "facets": 386,
+        "vertex_error_nm": 3.979039320256561e-13,
+        "volume_error": 0.0289123523348086
+      },
+      "gap_nm": 107.60880727757774,
+      "uncovered_nm": 1.5987211554602254e-12,
+      "max_chord_nm": 99.06513567249726,
+      "host_intersections": 2
+    },
+    {
+      "intervals": 2,
+      "detected_nm": [
+        99.99999999999987
+      ],
+      "generation_s": 3.2812192349992984,
+      "audit_s": 0.3944518260013865,
+      "peak_bytes": 108994560,
+      "nodes": 6493,
+      "cells": 37785,
+      "nonpositive": 0,
+      "cube_error": 8.881784197001252e-16,
+      "quality": [
+        0.379115106469763,
+        0.4702763706947272,
+        0.597017642824409,
+        0.8310472335995983
+      ],
+      "left": {
+        "facets": 1510,
+        "vertex_error_nm": 3.979039320256561e-13,
+        "volume_error": 0.007408106184290442
+      },
+      "right": {
+        "facets": 1514,
+        "vertex_error_nm": 4.547473508864641e-13,
+        "volume_error": 0.0073728277492818295
+      },
+      "gap_nm": 101.09372210032006,
+      "uncovered_nm": 2.7853275241795927e-12,
+      "max_chord_nm": 49.493983798205385,
+      "host_intersections": 4
+    },
+    {
+      "intervals": 3,
+      "detected_nm": [
+        99.99999999999987
+      ],
+      "generation_s": 9.605696426000577,
+      "audit_s": 0.5801341240003239,
+      "peak_bytes": 159211520,
+      "nodes": 13332,
+      "cells": 79961,
+      "nonpositive": 0,
+      "cube_error": 5.10702591327572e-15,
+      "quality": [
+        0.35486392773163256,
+        0.46867141951971375,
+        0.5929464377990729,
+        0.8297403970905952
+      ],
+      "left": {
+        "facets": 3384,
+        "vertex_error_nm": 3.979039320256561e-13,
+        "volume_error": 0.0032918989434602697
+      },
+      "right": {
+        "facets": 3370,
+        "vertex_error_nm": 4.547473508864641e-13,
+        "volume_error": 0.003303448367268258
+      },
+      "gap_nm": 100.89037214735258,
+      "uncovered_nm": 7.176481631177012e-13,
+      "max_chord_nm": 44.29271284471204,
+      "host_intersections": 8
+    }
+  ],
+  "checks": {
+    "positive": true,
+    "cube": true,
+    "interfaces": true,
+    "detected": true,
+    "coverage": true,
+    "volumes": true,
+    "gap": true,
+    "chord": true
+  }
+}
