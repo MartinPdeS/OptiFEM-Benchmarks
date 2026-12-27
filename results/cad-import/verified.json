@@ -1,0 +1,294 @@
+[
+  {
+    "case": "CI01",
+    "format": "step",
+    "expected_chi": 0,
+    "parts": 1,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289055e-08,
+          "mesh_volume": 1.108186748112427e-08,
+          "relative_error": 0.0029140475702487123,
+          "tetrahedra": 1034,
+          "surface_triangles": 660,
+          "worst_face_area_error": 0.00837165328094125,
+          "sampled_deviation": 2.580706538700776e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289055e-08,
+          "mesh_volume": 1.1057658201124233e-08,
+          "relative_error": 0.0007230967187830117,
+          "tetrahedra": 1744,
+          "surface_triangles": 1002,
+          "worst_face_area_error": 0.0020905809396611907,
+          "sampled_deviation": 6.081840830951612e-06
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289055e-08,
+          "mesh_volume": 1.1051694224364142e-08,
+          "relative_error": 0.00018335410931169527,
+          "tetrahedra": 3640,
+          "surface_triangles": 2186,
+          "worst_face_area_error": 0.0005334266405769839,
+          "sampled_deviation": 1.510104493041797e-06
+        }
+      }
+    ],
+    "curvature": 48,
+    "cells": 3640,
+    "minimum_ratio": 0.2515345376286329,
+    "power_W": 0.011051694206703046,
+    "reference_W": 0.011049668222289087,
+    "imbalance_A": 1.734723475976807e-18,
+    "components": 1,
+    "chi": 0,
+    "boundary_faces": 2186,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 11.051694224364146,
+    "mesh_area_mm2": 39.558668217777054
+  },
+  {
+    "case": "CI01",
+    "format": "brep",
+    "expected_chi": 0,
+    "parts": 1,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289086e-08,
+          "mesh_volume": 1.1081854063999215e-08,
+          "relative_error": 0.002912833314325569,
+          "tetrahedra": 1033,
+          "surface_triangles": 656,
+          "worst_face_area_error": 0.008370898857089526,
+          "sampled_deviation": 2.5724939705093077e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289086e-08,
+          "mesh_volume": 1.1057713262668925e-08,
+          "relative_error": 0.0007280798136193312,
+          "tetrahedra": 1784,
+          "surface_triangles": 1010,
+          "worst_face_area_error": 0.002089903147403871,
+          "sampled_deviation": 6.031841141964799e-06
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 1.1049668222289086e-08,
+          "mesh_volume": 1.1051698220184304e-08,
+          "relative_error": 0.00018371573285103082,
+          "tetrahedra": 3636,
+          "surface_triangles": 2180,
+          "worst_face_area_error": 0.0005342755026357393,
+          "sampled_deviation": 1.5154490939742408e-06
+        }
+      }
+    ],
+    "curvature": 48,
+    "cells": 3636,
+    "minimum_ratio": 0.23776742914091786,
+    "power_W": 0.01105169820797582,
+    "reference_W": 0.011049668222289087,
+    "imbalance_A": 3.469446951953614e-18,
+    "components": 1,
+    "chi": 0,
+    "boundary_faces": 2180,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 11.051698220184283,
+    "mesh_area_mm2": 39.55866528432014
+  },
+  {
+    "case": "CI02",
+    "format": "step",
+    "expected_chi": 0,
+    "parts": 1,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820742e-10,
+          "mesh_volume": 5.954139135935234e-10,
+          "relative_error": 0.002494025956865653,
+          "tetrahedra": 406,
+          "surface_triangles": 346,
+          "worst_face_area_error": 0.004234179128505877,
+          "sampled_deviation": 3.294604945995791e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820742e-10,
+          "mesh_volume": 5.90419577710205e-10,
+          "relative_error": 0.010861112728353328,
+          "tetrahedra": 755,
+          "surface_triangles": 586,
+          "worst_face_area_error": 0.011384070534628199,
+          "sampled_deviation": 1.1646587724430084e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820742e-10,
+          "mesh_volume": 5.954116910496121e-10,
+          "relative_error": 0.0024977494184417193,
+          "tetrahedra": 3070,
+          "surface_triangles": 2226,
+          "worst_face_area_error": 0.002853342650360413,
+          "sampled_deviation": 2.9161055058614413e-06
+        }
+      }
+    ],
+    "curvature": 48,
+    "cells": 3070,
+    "minimum_ratio": 0.4281121182070054,
+    "power_W": 0.0005954107590496896,
+    "reference_W": 0.0005969026041820606,
+    "imbalance_A": 1.5720931501039814e-18,
+    "components": 1,
+    "chi": 0,
+    "boundary_faces": 2226,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 0.5954116910496134,
+    "mesh_area_mm2": 13.122089421621839
+  },
+  {
+    "case": "CI02",
+    "format": "brep",
+    "expected_chi": 0,
+    "parts": 1,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820604e-10,
+          "mesh_volume": 5.964961204687171e-10,
+          "relative_error": 0.000680988339631039,
+          "tetrahedra": 418,
+          "surface_triangles": 356,
+          "worst_face_area_error": 0.0040030033318378955,
+          "sampled_deviation": 2.5699542659508918e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820604e-10,
+          "mesh_volume": 5.917645749709819e-10,
+          "relative_error": 0.008607818386249466,
+          "tetrahedra": 736,
+          "surface_triangles": 574,
+          "worst_face_area_error": 0.011384070534632751,
+          "sampled_deviation": 1.148143139029221e-05
+        }
+      },
+      {
+        "part-0": {
+          "cad_volume": 5.969026041820604e-10,
+          "mesh_volume": 5.953965149000491e-10,
+          "relative_error": 0.0025231742523139644,
+          "tetrahedra": 3083,
+          "surface_triangles": 2228,
+          "worst_face_area_error": 0.002853342650365076,
+          "sampled_deviation": 2.9135497616358034e-06
+        }
+      }
+    ],
+    "curvature": 48,
+    "cells": 3083,
+    "minimum_ratio": 0.45102110342009705,
+    "power_W": 0.0005953956209451755,
+    "reference_W": 0.0005969026041820606,
+    "imbalance_A": 9.351243737687476e-19,
+    "components": 1,
+    "chi": 0,
+    "boundary_faces": 2228,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 0.5953965149000502,
+    "mesh_area_mm2": 13.122096217929945
+  },
+  {
+    "case": "CI03",
+    "format": "step",
+    "expected_chi": 4,
+    "parts": 2,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 9.999999999999999e-10,
+          "mesh_volume": 1e-09,
+          "relative_error": 2.220446049250313e-16,
+          "tetrahedra": 235,
+          "surface_triangles": 194,
+          "worst_face_area_error": 2.220446049250313e-16,
+          "sampled_deviation": 0.0
+        },
+        "part-1": {
+          "cad_volume": 1.4999999999999998e-09,
+          "mesh_volume": 1.4999999999999992e-09,
+          "relative_error": 4.440892098500626e-16,
+          "tetrahedra": 291,
+          "surface_triangles": 232,
+          "worst_face_area_error": 2.220446049250313e-16,
+          "sampled_deviation": 0.0
+        }
+      }
+    ],
+    "curvature": 12,
+    "cells": 526,
+    "minimum_ratio": 0.3354001305040672,
+    "power_W": 0.002499999999999999,
+    "reference_W": 0.0025,
+    "imbalance_A": 1.463672932855431e-18,
+    "components": 2,
+    "chi": 4,
+    "boundary_faces": 426,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 2.5,
+    "mesh_area_mm2": 14.000000000000002
+  },
+  {
+    "case": "CI03",
+    "format": "brep",
+    "expected_chi": 4,
+    "parts": 2,
+    "history": [
+      {
+        "part-0": {
+          "cad_volume": 9.999999999999999e-10,
+          "mesh_volume": 9.999999999999994e-10,
+          "relative_error": 4.440892098500626e-16,
+          "tetrahedra": 221,
+          "surface_triangles": 192,
+          "worst_face_area_error": 0.0,
+          "sampled_deviation": 0.0
+        },
+        "part-1": {
+          "cad_volume": 1.4999999999999998e-09,
+          "mesh_volume": 1.4999999999999985e-09,
+          "relative_error": 7.771561172376096e-16,
+          "tetrahedra": 292,
+          "surface_triangles": 232,
+          "worst_face_area_error": 1.1102230246251565e-16,
+          "sampled_deviation": 0.0
+        }
+      }
+    ],
+    "curvature": 12,
+    "cells": 513,
+    "minimum_ratio": 0.4201265944756562,
+    "power_W": 0.0025,
+    "reference_W": 0.0025,
+    "imbalance_A": 6.505213034913027e-19,
+    "components": 2,
+    "chi": 4,
+    "boundary_faces": 424,
+    "nonpositive": 0,
+    "mesh_volume_mm3": 2.5000000000000004,
+    "mesh_area_mm2": 14.0
+  }
+]

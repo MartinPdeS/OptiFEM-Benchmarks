@@ -103,3 +103,61 @@ establish compatibility with files from other CAD vendors, healing of
 damaged geometry, or transfer of product names and material bindings.
 Topology checks do not exclude every remote self-intersection. Timing
 samples are single observations and do not establish throughput.
+
+## CI04 · Checked import and automatic fitting
+
+Repeat all six exchanges with the checked engine. Start with a 0.45 mm
+bulk size and 12 curvature segments. Allow four passes and 100,000
+tetrahedra. Require each part volume and each face area within 1% of
+the corresponding CAD measure, maximum sampled surface deviation 5 µm,
+and the same connected components and shell invariants as CI01–03.
+Require the DC power within 1% of the analytical value and net reaction
+below 1e-9 A. Declare no bonded contacts. The two pads must stay separate.
+
+| Case | Format | Passes | Final tetrahedra | Maximum sampled deviation, first → last (µm) | DC power error |
+|---|---|---:|---:|---:|---:|
+| Bored plate | STEP | 3 | 3,640 | 25.807 → 1.510 | 0.0183% |
+| Bored plate | BREP | 3 | 3,636 | 25.725 → 1.515 | 0.0184% |
+| Sleeve | STEP | 3 | 3,070 | 32.946 → 2.916 | 0.2499% |
+| Sleeve | BREP | 3 | 3,083 | 25.700 → 2.914 | 0.2525% |
+| Disconnected pads | STEP | 1 | 526 | <0.001 | <0.001% |
+| Disconnected pads | BREP | 1 | 513 | <0.001 | <0.001% |
+
+All six [records](verified.json) passed. The STEP sleeve first met the
+volume requirement at 0.2494% error but missed the deviation requirement.
+At 24 curvature segments its volume error increased to 1.0861%. At 48
+it returned to 0.2498%. Midpoint and centroid sampling tests the local
+fit to each supporting surface. It gives no global bound on offset or
+wall thickness. Finer curvature resolution does not guarantee a smaller
+error in every physical observable.
+
+Reproduce with engine revision b7feeec and the same CAD environment.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.cad_verified --folder build/verified
+python -m pytest -q tests/test_cad_verified.py
+```
+
+The runner writes generated examples and results into the selected folder.
+The test checks the committed archive. Use a fresh output folder.
+
+## CI05 · Assembly contact stress matrix
+
+Vary the orientation of two blocks by 0°, 17°, 45°, 83° and 137°
+about the z axis. Use 0.1, 1 and 10 mm blocks, each translated away
+from the origin. Run each combination through STEP exchange with eight
+contact configurations. Full and half face bonds and separated blocks
+must pass. Require the exact bonded area and volume to 1e-7 relative.
+Unexpected, missing, edge-only and corner-only bonds and a 10% overlap
+must fail with the expected diagnostic. Record every outcome, including
+unexpected errors. This matrix tests rigid transforms and topology.
+
+All 120 [decisions](contacts.json) matched the protocol. The 45 valid
+cases preserved the required face areas and total volumes. The remaining
+75 cases were rejected for their intended reasons. Each group consists
+of 15 transforms of the same block arrangement. This is a regression
+matrix for contact decisions, not a population sample of vendor files.
+
+To reproduce, run `python -m tools.cad_contacts` from the benchmark root
+with engine b7feeec. This writes build/contacts.json. Run
+`python -m pytest -q tests/test_cad_verified.py` to check the archive.

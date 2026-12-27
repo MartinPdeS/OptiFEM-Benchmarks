@@ -1,0 +1,887 @@
+[
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "full",
+    "area": 1.000000000000001,
+    "volume": 1.9999999999999976,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "half",
+    "area": 0.5000000000000048,
+    "volume": 1.9999999999999991,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999999896,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 0.1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-13 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "full",
+    "area": 1.0,
+    "volume": 1.9999999999999987,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "half",
+    "area": 0.5,
+    "volume": 1.9999999999999987,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 2.0000000000000004,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-10 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "full",
+    "area": 0.9999999999999999,
+    "volume": 2.0,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "half",
+    "area": 0.49999999999999994,
+    "volume": 2.0,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 2.0,
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "size": 10,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-07 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "full",
+    "area": 1.0000000000058589,
+    "volume": 2.000000000006527,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "half",
+    "area": 0.5000000000077113,
+    "volume": 1.9999999999972737,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999865021,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 0.1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-13 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "full",
+    "area": 1.0000000000000429,
+    "volume": 2.0000000000000204,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "half",
+    "area": 0.5000000000006457,
+    "volume": 2.0000000000004055,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 2.000000000000173,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-10 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "full",
+    "area": 1.0000000000000508,
+    "volume": 2.000000000000041,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "half",
+    "area": 0.4999999999999921,
+    "volume": 1.9999999999999611,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999998468,
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 17,
+    "size": 10,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-07 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "full",
+    "area": 0.9999999999978094,
+    "volume": 1.9999999999981648,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "half",
+    "area": 0.4999999999953663,
+    "volume": 2.000000000006009,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999983795,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 0.1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-13 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "full",
+    "area": 0.9999999999999333,
+    "volume": 2.0000000000004334,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "half",
+    "area": 0.4999999999996128,
+    "volume": 2.0000000000000995,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 2.0000000000004428,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-10 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "full",
+    "area": 1.0000000000000213,
+    "volume": 1.9999999999999474,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "half",
+    "area": 0.5000000000000371,
+    "volume": 1.99999999999998,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999998335,
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 45,
+    "size": 10,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-07 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "full",
+    "area": 1.0000000000091995,
+    "volume": 2.000000000005728,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "half",
+    "area": 0.5000000000002465,
+    "volume": 2.0000000000034786,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 2.000000000005817,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 0.1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-13 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "full",
+    "area": 0.9999999999996627,
+    "volume": 1.9999999999996405,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "half",
+    "area": 0.49999999999927475,
+    "volume": 1.9999999999991707,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999998748,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-10 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "full",
+    "area": 0.9999999999999845,
+    "volume": 1.9999999999999245,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "half",
+    "area": 0.500000000000042,
+    "volume": 1.9999999999999398,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999999356,
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 83,
+    "size": 10,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-07 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "full",
+    "area": 0.9999999999988928,
+    "volume": 1.9999999999956217,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "half",
+    "area": 0.49999999999945205,
+    "volume": 2.00000000000211,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999955458,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 0.1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-13 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "full",
+    "area": 1.0000000000002178,
+    "volume": 1.999999999999665,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "half",
+    "area": 0.5000000000008155,
+    "volume": 1.9999999999996538,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.999999999999682,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 1,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-10 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "full",
+    "area": 1.0000000000000426,
+    "volume": 1.999999999999783,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "half",
+    "area": 0.5000000000000453,
+    "volume": 1.9999999999990925,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "clear",
+    "area": 0.0,
+    "volume": 1.9999999999997513,
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "unintended",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [('A', 'B')], missing []. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "missing",
+    "error": "Bonded faces differ from the requested assembly. Unexpected [], missing [('A', 'B')]. Check clearance and CAD units.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "edge",
+    "error": "Point or edge contact at node 6 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "corner",
+    "error": "Point or edge contact at node 7 between A and B. Separate the parts or provide a finite bonded face.",
+    "passed": true
+  },
+  {
+    "angle": 137,
+    "size": 10,
+    "case": "overlap",
+    "error": "Rejected STEP geometry: Solids 1 and 2 overlap by 1e-07 m\u00b3. Resolve the material assignment before meshing.",
+    "passed": true
+  }
+]
