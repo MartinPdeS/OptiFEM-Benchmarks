@@ -21,9 +21,12 @@ problems. The limits are independent of timing and do not certify devices.
 
 All seven observables improved at both refinement steps and met the
 declared error limits. All solved meshes had positive signed measures.
-**Raw orientation warning** — PM06 required a vertex permutation on half
-of its tetrahedra before the solve. The archive reports that failure
-separately from numerical convergence.
+**Microring correction verified.** Engine 076fe07 needed a vertex
+permutation on half of PM06's tetrahedra before solving. The [full rerun](corrected.json)
+after engine fix e955e65 had zero negative cells in the raw meshes at all
+18 levels. The original measurements below remain available for comparison.
+The microring correction count fell from 240, 1,536 and 10,752 to zero
+at the corresponding levels, with the three resonance shifts unchanged.
 
 | Observable | Reference (SI) | Finest result | Coarse error | Middle error | Fine error | Last rate |
 |---|---:|---:|---:|---:|---:|---:|
@@ -90,7 +93,7 @@ OptiFEM solvers directly.
 * **PM06** heats the default OptiFEM microring core uniformly with
   100 µW. Use 16 sectors, one radial and three oxide intervals initially
   and double all three. Two vertical core intervals stay fixed. For the
-  archived engine, 240, 1,536 and 10,752 input cells respectively needed
+  original 076fe07 engine, 240, 1,536 and 10,752 input cells respectively needed
   a swap of their first two vertices to normalize linear winding.
   No coordinates or material locations changed. Compare the FEM mean
   temperature with P(t_oxide/1.4 + t_core/390)/(2πR width) from a

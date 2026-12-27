@@ -58,3 +58,19 @@ def test_nonmonotonic_and_inaccurate_are_distinct():
     rows[-1]["value"] = [2 * rows[-1]["reference"][0]]
     rows[-1]["relative_error"] = [1]
     assert not check("PM01", rows)["accuracy"]
+
+
+def test_corrected_winding_archive():
+    folder = Path(__file__).resolve().parents[1] / "results" / "photonics-mesh"
+    corrected = json.loads((folder / "corrected.json").read_text(encoding="utf-8"))["studies"]
+    baseline = archive()
+    assert not baseline["PM06"]["raw_positive_orientation"]
+    assert [r["reordered"] for r in baseline["PM06"]["rows"]] == [240, 1536, 10752]
+    for case in CASES:
+        data = corrected[case]
+        assert data["raw_positive_orientation"]
+        assert data["checks"] == check(case, data["rows"])
+        assert all(data["checks"].values())
+        for old, row in zip(baseline[case]["rows"], data["rows"], strict=True):
+            assert row["reordered"] == 0 and row["cells"] == old["cells"]
+            assert row["value"] == pytest.approx(old["value"], rel=1e-10, abs=0)

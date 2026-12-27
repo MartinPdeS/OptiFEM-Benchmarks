@@ -1,0 +1,519 @@
+{
+  "protocol": "PM01-PM06",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "e955e65e0c79e907b5a66f94e43993ff3ff8e062",
+    "benchmarks_commit": "ea73bd4468b8fe9eb8b7f8770bbdeecb71e57e9b",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "studies": {
+    "PM01": {
+      "rows": [
+        {
+          "case": "PM01",
+          "factor": 1,
+          "nodes": 369,
+          "cells": 704,
+          "seconds": 0.004629738999938127,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8788132137458685,
+            0.8899821252309341,
+            0.9088189980839148
+          ],
+          "value": [
+            1.4474041465920444
+          ],
+          "reference": [
+            1.4474669397562585
+          ],
+          "relative_error": [
+            4.338141513937632e-05
+          ]
+        },
+        {
+          "case": "PM01",
+          "factor": 2,
+          "nodes": 1377,
+          "cells": 2688,
+          "seconds": 0.009678303998953197,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8607789983060874,
+            0.8788132137458703,
+            0.9122642922331908
+          ],
+          "value": [
+            1.4474501239540984
+          ],
+          "reference": [
+            1.4474669397562585
+          ],
+          "relative_error": [
+            1.1617399816366003e-05
+          ]
+        },
+        {
+          "case": "PM01",
+          "factor": 4,
+          "nodes": 5441,
+          "cells": 10752,
+          "seconds": 0.05609944699972402,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.851231719694023,
+            0.8788132137458707,
+            0.9252415830390921
+          ],
+          "value": [
+            1.4474627251834054
+          ],
+          "reference": [
+            1.4474669397562585
+          ],
+          "relative_error": [
+            2.911688507301058e-06
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.0001
+      ]
+    },
+    "PM02": {
+      "rows": [
+        {
+          "case": "PM02",
+          "factor": 1,
+          "nodes": 206,
+          "cells": 204,
+          "seconds": 0.010912809999354067,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8660254037844385,
+            0.8660254037844385,
+            0.8660254037844386
+          ],
+          "value": [
+            8.07319395722279e-06
+          ],
+          "reference": [
+            8.10377311793907e-06
+          ],
+          "relative_error": [
+            0.003773447290693288
+          ]
+        },
+        {
+          "case": "PM02",
+          "factor": 2,
+          "nodes": 410,
+          "cells": 408,
+          "seconds": 0.020341921001090668,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8660254037844385,
+            0.8660254037844385,
+            0.8660254037844386
+          ],
+          "value": [
+            8.096111149209618e-06
+          ],
+          "reference": [
+            8.10377311793907e-06
+          ],
+          "relative_error": [
+            0.0009454816439136149
+          ]
+        },
+        {
+          "case": "PM02",
+          "factor": 4,
+          "nodes": 818,
+          "cells": 816,
+          "seconds": 0.012351840998235275,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8660254037844385,
+            0.8660254037844385,
+            0.8660254037844386
+          ],
+          "value": [
+            8.101856547481828e-06
+          ],
+          "reference": [
+            8.10377311793907e-06
+          ],
+          "relative_error": [
+            0.0002365034693528889
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.01
+      ]
+    },
+    "PM03": {
+      "rows": [
+        {
+          "case": "PM03",
+          "factor": 1,
+          "nodes": 320,
+          "cells": 512,
+          "seconds": 0.005815217000417761,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.820704617242883,
+            0.8207046172428838,
+            0.859424056237596
+          ],
+          "value": [
+            1.9505312597522417e-06
+          ],
+          "reference": [
+            2.0041306556894797e-06
+          ],
+          "relative_error": [
+            0.026744461886791582
+          ]
+        },
+        {
+          "case": "PM03",
+          "factor": 2,
+          "nodes": 1152,
+          "cells": 2048,
+          "seconds": 0.008123723999233334,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.831176043700884,
+            0.8311760437008867,
+            0.8586506004866727
+          ],
+          "value": [
+            1.990542145722751e-06
+          ],
+          "reference": [
+            2.0041306556894797e-06
+          ],
+          "relative_error": [
+            0.006780251541062321
+          ]
+        },
+        {
+          "case": "PM03",
+          "factor": 4,
+          "nodes": 4352,
+          "cells": 8192,
+          "seconds": 0.032533653000427876,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8363042221469796,
+            0.8420130955990135,
+            0.8600731548145111
+          ],
+          "value": [
+            2.0007224257394073e-06
+          ],
+          "reference": [
+            2.0041306556894797e-06
+          ],
+          "relative_error": [
+            0.0017006026729827761
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.005
+      ]
+    },
+    "PM04": {
+      "rows": [
+        {
+          "case": "PM04",
+          "factor": 1,
+          "nodes": 52,
+          "cells": 72,
+          "seconds": 0.0027061800010415027,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8449028329604278,
+            0.8449028329604278,
+            0.8449028329604278
+          ],
+          "value": [
+            108704486834895.75
+          ],
+          "reference": [
+            108477392077952.48
+          ],
+          "relative_error": [
+            0.002093475447677351
+          ]
+        },
+        {
+          "case": "PM04",
+          "factor": 2,
+          "nodes": 175,
+          "cells": 288,
+          "seconds": 0.0089373760001763,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8449028329604272,
+            0.8449028329604276,
+            0.8449028329604279
+          ],
+          "value": [
+            108534105539887.73
+          ],
+          "reference": [
+            108477392077952.48
+          ],
+          "relative_error": [
+            0.0005228136559043417
+          ]
+        },
+        {
+          "case": "PM04",
+          "factor": 4,
+          "nodes": 637,
+          "cells": 1152,
+          "seconds": 0.6911121769990132,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.8449028329604265,
+            0.8449028329604272,
+            0.844902832960428
+          ],
+          "value": [
+            108491566682290.98
+          ],
+          "reference": [
+            108477392077952.48
+          ],
+          "relative_error": [
+            0.00013066874181788535
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.002
+      ]
+    },
+    "PM05": {
+      "rows": [
+        {
+          "case": "PM05",
+          "factor": 1,
+          "nodes": 162,
+          "cells": 160,
+          "seconds": 0.016252543000518926,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.6928203230275487,
+            0.6928203230275487,
+            0.6928203230275508
+          ],
+          "value": [
+            1.0569556853472248,
+            0.002934460950461535
+          ],
+          "reference": [
+            1.0539344163829418,
+            0.002919463516034468
+          ],
+          "relative_error": [
+            0.0028666574668392286,
+            0.005137051497543066
+          ]
+        },
+        {
+          "case": "PM05",
+          "factor": 2,
+          "nodes": 322,
+          "cells": 320,
+          "seconds": 0.11150667599940789,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.6928203230275397,
+            0.6928203230275451,
+            0.6928203230275508
+          ],
+          "value": [
+            1.0546926753758863,
+            0.002923344972285522
+          ],
+          "reference": [
+            1.0539344163829418,
+            0.002919463516034468
+          ],
+          "relative_error": [
+            0.0007194555763221366,
+            0.0013295101068180326
+          ]
+        },
+        {
+          "case": "PM05",
+          "factor": 4,
+          "nodes": 642,
+          "cells": 640,
+          "seconds": 2.0795983569987584,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.6928203230275397,
+            0.6928203230275397,
+            0.6928203230275508
+          ],
+          "value": [
+            1.054124161428582,
+            0.002920442118175237
+          ],
+          "reference": [
+            1.0539344163829418,
+            0.002919463516034468
+          ],
+          "relative_error": [
+            0.00018003496488061543,
+            0.0003351993047333579
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.002,
+        0.05
+      ]
+    },
+    "PM06": {
+      "rows": [
+        {
+          "case": "PM06",
+          "factor": 1,
+          "nodes": 192,
+          "cells": 480,
+          "seconds": 0.013492695999957505,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.09771754670014896,
+            0.09771754670014929,
+            0.3042383652556905
+          ],
+          "value": [
+            7.309045562583197e-10
+          ],
+          "reference": [
+            7.122668844595997e-10
+          ],
+          "relative_error": [
+            0.02616669707010244
+          ]
+        },
+        {
+          "case": "PM06",
+          "factor": 2,
+          "nodes": 864,
+          "cells": 3072,
+          "seconds": 0.024705346000700956,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.15142213524733597,
+            0.1600809921337132,
+            0.34151994721396267
+          ],
+          "value": [
+            7.168510497226153e-10
+          ],
+          "reference": [
+            7.122668844595997e-10
+          ],
+          "relative_error": [
+            0.006436021894368427
+          ]
+        },
+        {
+          "case": "PM06",
+          "factor": 4,
+          "nodes": 4800,
+          "cells": 21504,
+          "seconds": 0.2436740049997752,
+          "reordered": 0,
+          "nonpositive": 0,
+          "quality_min_p5_p50": [
+            0.232267009773626,
+            0.29399636757736686,
+            0.3719534662286772
+          ],
+          "value": [
+            7.133961135328502e-10
+          ],
+          "reference": [
+            7.122668844595997e-10
+          ],
+          "relative_error": [
+            0.0015854016210612443
+          ]
+        }
+      ],
+      "checks": {
+        "orientation": true,
+        "decreasing": true,
+        "accuracy": true
+      },
+      "raw_positive_orientation": true,
+      "limits": [
+        0.01
+      ]
+    }
+  },
+  "scipy": "1.18.1"
+}
