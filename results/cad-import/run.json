@@ -1,0 +1,851 @@
+{
+  "protocol": "CI01-CI03",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "d15002a42ca62ab84a18fd7bb525a8df2edf0598",
+    "benchmarks_commit": "e5482b0fe57f78974799f50e8a5e87663b5f77c5",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "gmsh": "4.15.2",
+  "original": {
+    "CI01": {
+      "solids": 1,
+      "centroids_mm": [
+        [
+          1.9999999999999998,
+          1.5,
+          0.5
+        ]
+      ],
+      "faces": 7,
+      "volume_mm3": 11.049668222289087,
+      "area_mm2": 39.55508836352695
+    },
+    "CI02": {
+      "solids": 1,
+      "centroids_mm": [
+        [
+          -1.022985423862535e-15,
+          -2.266912482532089e-16,
+          0.5
+        ]
+      ],
+      "faces": 4,
+      "volume_mm3": 0.5969026041820604,
+      "area_mm2": 13.131857292005332
+    },
+    "CI03": {
+      "solids": 2,
+      "centroids_mm": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.8999999999999997,
+          0.5,
+          0.5
+        ]
+      ],
+      "faces": 12,
+      "volume_mm3": 2.4999999999999996,
+      "area_mm2": 14.0
+    }
+  },
+  "rows": [
+    {
+      "case": "CI01",
+      "format": "step",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.007648214001164888,
+      "mesh_s": 0.06454906399994798,
+      "solve_s": 0.003562380001312704,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            1.9999999999999984,
+            1.4999999999999998,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289053,
+        "area_mm2": 39.555088363527176
+      },
+      "cad_volume_error": 3.1086244689504383e-15,
+      "cad_area_error": 5.773159728050814e-15,
+      "mesh_volume_error": 0.002143198723359996,
+      "mesh_area_error": 0.0010830920906401698,
+      "nodes": 396,
+      "cells": 1188,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 716,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.073349857116648,
+      "mesh_area_mm2": 39.59793016687806,
+      "power_W": 0.011073342249330537,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0021425102152565767,
+      "rms_V": 0.00015718863240808047,
+      "imbalance_A": 2.6020852139652106e-18
+    },
+    {
+      "case": "CI01",
+      "format": "step",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.01100843299900589,
+      "mesh_s": 0.12717134000013175,
+      "solve_s": 0.007488062999982503,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            1.9999999999999984,
+            1.4999999999999998,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289053,
+        "area_mm2": 39.555088363527176
+      },
+      "cad_volume_error": 3.1086244689504383e-15,
+      "cad_area_error": 5.773159728050814e-15,
+      "mesh_volume_error": 0.0007230967187836779,
+      "mesh_area_error": 0.0003643718034793686,
+      "nodes": 937,
+      "cells": 3222,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 1506,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.057658201124273,
+      "mesh_area_mm2": 39.569501122410756,
+      "power_W": 0.011057657799846889,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0007230604029979659,
+      "rms_V": 3.199594260634369e-05,
+      "imbalance_A": 8.673617379884035e-19
+    },
+    {
+      "case": "CI01",
+      "format": "step",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.009755241999300779,
+      "mesh_s": 0.30014326899981825,
+      "solve_s": 0.024843256000167457,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            1.9999999999999984,
+            1.4999999999999998,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289053,
+        "area_mm2": 39.555088363527176
+      },
+      "cad_volume_error": 3.1086244689504383e-15,
+      "cad_area_error": 5.773159728050814e-15,
+      "mesh_volume_error": 0.0003254869536666316,
+      "mesh_area_error": 0.00016089353160353426,
+      "nodes": 2328,
+      "cells": 9088,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 3230,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.053264745137787,
+      "mesh_area_mm2": 39.56145252138665,
+      "power_W": 0.01105326471115934,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0003254838786017622,
+      "rms_V": 6.910392536976442e-06,
+      "imbalance_A": 8.673617379884035e-19
+    },
+    {
+      "case": "CI01",
+      "format": "brep",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.002445059000820038,
+      "mesh_s": 0.04290680099984456,
+      "solve_s": 0.0025693420011521084,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0,
+            1.5,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289085,
+        "area_mm2": 39.55508836352694
+      },
+      "cad_volume_error": 1.1102230246251565e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.002172027700243051,
+      "mesh_area_error": 0.0010744398459168192,
+      "nodes": 393,
+      "cells": 1156,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 714,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.073668407746394,
+      "mesh_area_mm2": 39.59758792657348,
+      "power_W": 0.01107366165409066,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0021714164913273493,
+      "rms_V": 0.0001456526512857272,
+      "imbalance_A": 1.734723475976807e-18
+    },
+    {
+      "case": "CI01",
+      "format": "brep",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.001782289999027853,
+      "mesh_s": 0.0903357919996779,
+      "solve_s": 0.005961140999716008,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0,
+            1.5,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289085,
+        "area_mm2": 39.55508836352694
+      },
+      "cad_volume_error": 1.1102230246251565e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.0007280798136224398,
+      "mesh_area_error": 0.00036443101916461274,
+      "nodes": 941,
+      "cells": 3231,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 1514,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.05771326266896,
+      "mesh_area_mm2": 39.56950346469242,
+      "power_W": 0.01105771283735361,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0007280413223897941,
+      "rms_V": 3.325826484004777e-05,
+      "imbalance_A": 2.6020852139652106e-18
+    },
+    {
+      "case": "CI01",
+      "format": "brep",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.0021484349999809638,
+      "mesh_s": 0.27664904500124976,
+      "solve_s": 0.026973903999532922,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0,
+            1.5,
+            0.5
+          ]
+        ],
+        "faces": 7,
+        "volume_mm3": 11.049668222289085,
+        "area_mm2": 39.55508836352694
+      },
+      "cad_volume_error": 1.1102230246251565e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.00032417581377952587,
+      "mesh_area_error": 0.00016113229072689528,
+      "nodes": 2320,
+      "cells": 9009,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 3240,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 11.053250257477043,
+      "mesh_area_mm2": 39.56146196552487,
+      "power_W": 0.011053250214601783,
+      "reference_W": 0.011049668222289087,
+      "power_error": 0.0003241719335491666,
+      "rms_V": 8.299108247230203e-06,
+      "imbalance_A": 2.6020852139652106e-18
+    },
+    {
+      "case": "CI02",
+      "format": "step",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.005595562000962673,
+      "mesh_s": 0.02380678800000169,
+      "solve_s": 0.0011037980002583936,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0971201189181485e-14,
+            -3.011588185212879e-16,
+            0.4999999999999996
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820742,
+        "area_mm2": 13.131857292006119
+      },
+      "cad_volume_error": 2.2870594307278225e-14,
+      "cad_area_error": 5.972999872483342e-14,
+      "mesh_volume_error": 0.009455437668594469,
+      "mesh_area_error": 0.0032759637884429704,
+      "nodes": 182,
+      "cells": 430,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 364,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.5912586288139954,
+      "mesh_area_mm2": 13.088837803041725,
+      "outer_mm3": 3.0977698324689324,
+      "inner_mm3": 2.5065112036549366,
+      "power_W": 0.0005911705544849653,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.00960298992990638,
+      "rms_V": 0.0018103463304227905,
+      "imbalance_A": 7.860465750519907e-19
+    },
+    {
+      "case": "CI02",
+      "format": "step",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.006359941999107832,
+      "mesh_s": 0.04035641799964651,
+      "solve_s": 0.0026473960006114794,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0971201189181485e-14,
+            -3.011588185212879e-16,
+            0.4999999999999996
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820742,
+        "area_mm2": 13.131857292006119
+      },
+      "cad_volume_error": 2.2870594307278225e-14,
+      "cad_area_error": 5.972999872483342e-14,
+      "mesh_volume_error": 0.010861112728329236,
+      "mesh_area_error": 0.0028856536843820946,
+      "nodes": 293,
+      "cells": 755,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 586,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.5904195777102059,
+      "mesh_area_mm2": 13.09396329962788,
+      "outer_mm3": 3.114689842412596,
+      "inner_mm3": 2.52427026470239,
+      "power_W": 0.0005904072086457276,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.010881834809941315,
+      "rms_V": 0.0005431888216672234,
+      "imbalance_A": 2.303929616531697e-18
+    },
+    {
+      "case": "CI02",
+      "format": "step",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.00663964399973338,
+      "mesh_s": 0.10136917599993467,
+      "solve_s": 0.00505551199967158,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            2.0971201189181485e-14,
+            -3.011588185212879e-16,
+            0.4999999999999996
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820742,
+        "area_mm2": 13.131857292006119
+      },
+      "cad_volume_error": 2.2870594307278225e-14,
+      "cad_area_error": 5.972999872483342e-14,
+      "mesh_volume_error": 0.004895517761153267,
+      "mesh_area_error": 0.0012945445936468625,
+      "nodes": 690,
+      "cells": 1875,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 1380,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.5939804568816086,
+      "mesh_area_mm2": 13.114857517143427,
+      "outer_mm3": 3.129205511820191,
+      "inner_mm3": 2.535225054938582,
+      "power_W": 0.0005939761696801131,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.004902700174943209,
+      "rms_V": 0.00042090017656610634,
+      "imbalance_A": 1.215492279309921e-18
+    },
+    {
+      "case": "CI02",
+      "format": "brep",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.0022624539997195825,
+      "mesh_s": 0.021448522000355297,
+      "solve_s": 0.0012105409987270832,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            -1.4879787983455056e-15,
+            -2.0329530663641703e-16,
+            0.5
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820604,
+        "area_mm2": 13.131857292005337
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.005957925577222523,
+      "mesh_area_error": 0.003242189697412301,
+      "nodes": 181,
+      "cells": 431,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 362,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.5933463028894935,
+      "mesh_area_mm2": 13.089281319585307,
+      "outer_mm3": 3.1009426172154075,
+      "inner_mm3": 2.507596314325914,
+      "power_W": 0.0005933071481442407,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.006023522116722413,
+      "rms_V": 0.0010077030095887612,
+      "imbalance_A": 6.844026213814747e-19
+    },
+    {
+      "case": "CI02",
+      "format": "brep",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.005509029999302584,
+      "mesh_s": 0.03897570399931283,
+      "solve_s": 0.002434464999168995,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            -1.4879787983455056e-15,
+            -2.0329530663641703e-16,
+            0.5
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820604,
+        "area_mm2": 13.131857292005337
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.008607818386249466,
+      "mesh_area_error": 0.002952209149291507,
+      "nodes": 287,
+      "cells": 736,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 574,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.591764574970982,
+      "mesh_area_mm2": 13.093089302760687,
+      "outer_mm3": 3.114517726199635,
+      "inner_mm3": 2.522753151228653,
+      "power_W": 0.0005917557531715956,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.008622597680768562,
+      "rms_V": 0.0004179333968441359,
+      "imbalance_A": 1.4365678785432934e-18
+    },
+    {
+      "case": "CI02",
+      "format": "brep",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.0019424729998718249,
+      "mesh_s": 0.07657288300106302,
+      "solve_s": 0.005171487999177771,
+      "cad": {
+        "solids": 1,
+        "centroids_mm": [
+          [
+            -1.4879787983455056e-15,
+            -2.0329530663641703e-16,
+            0.5
+          ]
+        ],
+        "faces": 4,
+        "volume_mm3": 0.5969026041820604,
+        "area_mm2": 13.131857292005337
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 2.220446049250313e-16,
+      "mesh_volume_error": 0.0048735531017960465,
+      "mesh_area_error": 0.0012924620034079348,
+      "nodes": 690,
+      "cells": 1877,
+      "components": 1,
+      "chi": 0,
+      "boundary_faces": 1380,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 0.5939935676439789,
+      "mesh_area_mm2": 13.114884865421244,
+      "outer_mm3": 3.129240833095304,
+      "inner_mm3": 2.535247265451325,
+      "power_W": 0.0005939904680661087,
+      "reference_W": 0.0005969026041820606,
+      "power_error": 0.004878745871686019,
+      "rms_V": 0.00021644697084472202,
+      "imbalance_A": 5.099138342470888e-19
+    },
+    {
+      "case": "CI03",
+      "format": "step",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.013627034999444732,
+      "mesh_s": 0.05850270299924887,
+      "solve_s": 0.001195771999846329,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 0.0,
+      "mesh_area_error": 2.220446049250313e-16,
+      "nodes": 222,
+      "cells": 526,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 426,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5,
+      "mesh_area_mm2": 14.000000000000002,
+      "power_W": 0.002499999999999999,
+      "reference_W": 0.0025,
+      "power_error": 3.3306690738754696e-16,
+      "rms_V": 1.0989131573020027e-16,
+      "imbalance_A": 1.463672932855431e-18
+    },
+    {
+      "case": "CI03",
+      "format": "step",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.01279484900078387,
+      "mesh_s": 0.06206054799986305,
+      "solve_s": 0.0021092970000609057,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 0.0,
+      "mesh_area_error": 0.0,
+      "nodes": 283,
+      "cells": 756,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 512,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5,
+      "mesh_area_mm2": 14.0,
+      "power_W": 0.0024999999999999996,
+      "reference_W": 0.0025,
+      "power_error": 2.220446049250313e-16,
+      "rms_V": 1.5751123360306523e-16,
+      "imbalance_A": 6.098637220230962e-20
+    },
+    {
+      "case": "CI03",
+      "format": "step",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.01222500800031412,
+      "mesh_s": 0.09121161400071287,
+      "solve_s": 0.005669636999300565,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 0.0,
+      "mesh_area_error": 2.220446049250313e-16,
+      "nodes": 562,
+      "cells": 1799,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 936,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5,
+      "mesh_area_mm2": 14.000000000000002,
+      "power_W": 0.0025000000000000005,
+      "reference_W": 0.0025,
+      "power_error": 2.220446049250313e-16,
+      "rms_V": 2.0859604276379408e-16,
+      "imbalance_A": 2.6190258729102966e-18
+    },
+    {
+      "case": "CI03",
+      "format": "brep",
+      "spacing_mm": 0.45,
+      "curvature": 14,
+      "import_s": 0.0030936669991206145,
+      "mesh_s": 0.029384524999841233,
+      "solve_s": 0.0011697959998855367,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 2.220446049250313e-16,
+      "mesh_area_error": 0.0,
+      "nodes": 220,
+      "cells": 513,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 424,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5000000000000004,
+      "mesh_area_mm2": 14.0,
+      "power_W": 0.0025,
+      "reference_W": 0.0025,
+      "power_error": 0.0,
+      "rms_V": 1.4215575138851777e-16,
+      "imbalance_A": 6.505213034913027e-19
+    },
+    {
+      "case": "CI03",
+      "format": "brep",
+      "spacing_mm": 0.3,
+      "curvature": 24,
+      "import_s": 0.0039007800005492754,
+      "mesh_s": 0.030414883000048576,
+      "solve_s": 0.002019274001213489,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 0.0,
+      "mesh_area_error": 0.0,
+      "nodes": 283,
+      "cells": 756,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 512,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5,
+      "mesh_area_mm2": 14.0,
+      "power_W": 0.0024999999999999996,
+      "reference_W": 0.0025,
+      "power_error": 2.220446049250313e-16,
+      "rms_V": 1.8478854393075166e-16,
+      "imbalance_A": 5.014435047745458e-19
+    },
+    {
+      "case": "CI03",
+      "format": "brep",
+      "spacing_mm": 0.2,
+      "curvature": 36,
+      "import_s": 0.0021343799999158364,
+      "mesh_s": 0.061629919000552036,
+      "solve_s": 0.004190015999483876,
+      "cad": {
+        "solids": 2,
+        "centroids_mm": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.8999999999999997,
+            0.5,
+            0.5
+          ]
+        ],
+        "faces": 12,
+        "volume_mm3": 2.4999999999999996,
+        "area_mm2": 14.0
+      },
+      "cad_volume_error": 2.220446049250313e-16,
+      "cad_area_error": 0.0,
+      "mesh_volume_error": 2.220446049250313e-16,
+      "mesh_area_error": 0.0,
+      "nodes": 564,
+      "cells": 1795,
+      "components": 2,
+      "chi": 4,
+      "boundary_faces": 936,
+      "nonpositive": 0,
+      "mesh_volume_mm3": 2.5000000000000004,
+      "mesh_area_mm2": 14.0,
+      "power_W": 0.0025000000000000005,
+      "reference_W": 0.0025,
+      "power_error": 2.220446049250313e-16,
+      "rms_V": 1.9712352850346264e-16,
+      "imbalance_A": 1.6093625997831706e-19
+    }
+  ],
+  "checks": {
+    "CI01-step": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    },
+    "CI01-brep": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    },
+    "CI02-step": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    },
+    "CI02-brep": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    },
+    "CI03-step": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    },
+    "CI03-brep": {
+      "cad": true,
+      "topology": true,
+      "balance": true,
+      "geometry": true,
+      "conduction": true
+    }
+  }
+}
