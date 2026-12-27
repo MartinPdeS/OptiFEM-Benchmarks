@@ -8,6 +8,25 @@ from pathlib import Path
 from statistics import median
 
 
+def observations(rows):
+    """Report worst counts over all grids and errors at the declared resolution."""
+    fine = rows[-1]
+    units = "m²" if fine["case"] == "M01" else "m³"
+    data = {
+        "orientation": (str(max(r["invalid"] for r in rows)), "0 nonpositive cells"),
+        "incidence": (str(max(r["duplicates"] + r["nonmanifold"] + r["interior_free"] for r in rows)), "0 defects"),
+        "measure": (f"{max(r['measure_error'] for r in rows):.3g}", f"≤ 1e-10 {units}"),
+        "transfer": (f"{max(r['material_drift'] for r in rows):.3g}", f"≤ 1e-10 {units}"),
+        "repeatability": (str(sum(not r["repeatable"] for r in rows)), "0 inconsistent levels"),
+        "solution": (f"{rows[0]['relative_rms']:.3%} → {fine['relative_rms']:.3%}", "decreases to ≤ 3%"),
+    }
+    if fine["case"] == "M03":
+        data["sphere_volume"] = (f"{fine['relative_volume_error']:.3%}", "≤ 5%")
+        error = fine["centroid_error_m"]
+        data["sampled_radius"] = ("missing" if error is None else f"{error:.5g}", "≤ 0.012 m")
+    return data
+
+
 def summary(before, after):
     """Report exactly matched levels, retaining orientation and accuracy failures."""
     if before["protocol"] != 1 or after["protocol"] != 1:
@@ -24,13 +43,25 @@ def summary(before, after):
     for title, report in zip(("Baseline", "Candidate"), reports, strict=True):
         env = report["environment"]
         lines.append(f"* {title} uses OptiFEM {env['engine_version']} at `{env['engine_commit']}`.")
-    lines += ["", "## Validation", "", "| Case | Gate | Before | After |", "|---|---|---|---|"]
+    lines += [
+        "",
+        "## Validation",
+        "",
+        "Counts and absolute measure errors show the worst grid. Solution errors compare the coarsest and finest grids. Sphere errors use the finest background grid.",
+        "",
+        "| Case | Gate | Target | Before | After |",
+        "|---|---|---|---:|---:|",
+    ]
     marks = ["❌", "✅"]
     passed = regressions = total = 0
     for case in LEVELS:
+        baseline, candidate = [observations([r for r in report["rows"] if r["case"] == case]) for report in reports]
         for gate, first in before["checks"][case].items():
             last = after["checks"][case][gate]
-            lines.append(f"| {case} | {gate.replace('_', ' ')} | {marks[first]} | {marks[last]} |")
+            current, target = candidate[gate]
+            lines.append(
+                f"| {case} | {gate.replace('_', ' ')} | {target} | {marks[first]} {baseline[gate][0]} | {marks[last]} {current} |"
+            )
             total += 1
             passed += last
             regressions += first and not last

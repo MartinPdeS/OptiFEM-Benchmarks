@@ -7,28 +7,30 @@
 
 ## Validation
 
-| Case | Gate | Before | After |
-|---|---|---|---|
-| M01 | orientation | ✅ | ✅ |
-| M01 | incidence | ✅ | ✅ |
-| M01 | measure | ✅ | ✅ |
-| M01 | transfer | ✅ | ✅ |
-| M01 | repeatability | ✅ | ✅ |
-| M01 | solution | ✅ | ✅ |
-| M02 | orientation | ❌ | ✅ |
-| M02 | incidence | ✅ | ✅ |
-| M02 | measure | ✅ | ✅ |
-| M02 | transfer | ✅ | ✅ |
-| M02 | repeatability | ✅ | ✅ |
-| M02 | solution | ✅ | ✅ |
-| M03 | orientation | ❌ | ✅ |
-| M03 | incidence | ✅ | ✅ |
-| M03 | measure | ✅ | ✅ |
-| M03 | transfer | ✅ | ✅ |
-| M03 | repeatability | ✅ | ✅ |
-| M03 | solution | ✅ | ✅ |
-| M03 | sphere volume | ✅ | ✅ |
-| M03 | sampled radius | ✅ | ✅ |
+Counts and absolute measure errors show the worst grid. Solution errors compare the coarsest and finest grids. Sphere errors use the finest background grid.
+
+| Case | Gate | Target | Before | After |
+|---|---|---|---:|---:|
+| M01 | orientation | 0 nonpositive cells | ✅ 0 | ✅ 0 |
+| M01 | incidence | 0 defects | ✅ 0 | ✅ 0 |
+| M01 | measure | ≤ 1e-10 m² | ✅ 4.44e-16 | ✅ 4.44e-16 |
+| M01 | transfer | ≤ 1e-10 m² | ✅ 2.22e-16 | ✅ 2.22e-16 |
+| M01 | repeatability | 0 inconsistent levels | ✅ 0 | ✅ 0 |
+| M01 | solution | decreases to ≤ 3% | ✅ 1.334% → 0.020% | ✅ 1.334% → 0.020% |
+| M02 | orientation | 0 nonpositive cells | ❌ 5184 | ✅ 0 |
+| M02 | incidence | 0 defects | ✅ 0 | ✅ 0 |
+| M02 | measure | ≤ 1e-10 m³ | ✅ 6.66e-16 | ✅ 6.66e-16 |
+| M02 | transfer | ≤ 1e-10 m³ | ✅ 1.42e-13 | ✅ 1.42e-13 |
+| M02 | repeatability | 0 inconsistent levels | ✅ 0 | ✅ 0 |
+| M02 | solution | decreases to ≤ 3% | ✅ 5.740% → 0.646% | ✅ 5.740% → 0.646% |
+| M03 | orientation | 0 nonpositive cells | ❌ 16499 | ✅ 0 |
+| M03 | incidence | 0 defects | ✅ 0 | ✅ 0 |
+| M03 | measure | ≤ 1e-10 m³ | ✅ 8.88e-16 | ✅ 8.88e-16 |
+| M03 | transfer | ≤ 1e-10 m³ | ✅ 3.85e-14 | ✅ 4.29e-14 |
+| M03 | repeatability | 0 inconsistent levels | ✅ 0 | ✅ 0 |
+| M03 | solution | decreases to ≤ 3% | ✅ 2.032% → 0.549% | ✅ 2.032% → 0.549% |
+| M03 | sphere volume | ≤ 5% | ✅ 1.848% | ✅ 1.848% |
+| M03 | sampled radius | ≤ 0.012 m | ✅ 0.0042704 | ✅ 0.0042704 |
 
 Of 20 gates, 20 passed and 0 failed on the candidate. 0 changed from pass to fail. No inconclusive gates.
 
