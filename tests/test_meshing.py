@@ -135,3 +135,30 @@ def test_strict_validation_and_sphere_archives():
         assert all(int(r[k]) == 0 for k in ("invalid", "duplicates", "nonmanifold", "interior_free"))
         assert float(r["measure_error"]) <= 1e-10
     assert float(rows[-1]["relative_volume_error"]) < 1e-3
+
+
+def test_staged_timing_archive():
+    directory = Path(__file__).resolve().parents[1] / "results" / "meshing-v1"
+    with (directory / "native-stages.csv").open(newline="", encoding="utf-8") as source:
+        samples = list(csv.DictReader(source))
+    assert len(samples) == 40
+    reports = {
+        key: json.loads((directory / f"{key}.json").read_text(encoding="utf-8"))
+        for key in ("baseline", "candidate", "verified")
+    }
+    for key in ("baseline", "verified"):
+        report = reports[key]
+        for row in report["rows"]:
+            if row["case"] != "M03":
+                continue
+            draws = [
+                r
+                for r in samples
+                if r["revision"] == report["environment"]["engine_commit"] and int(r["n"]) == row["n"]
+            ]
+            assert [int(r["draw"]) for r in draws] == list(range(1, 6))
+            for draw in draws:
+                assert int(draw["elements"]) == row["elements"]
+                assert all(int(v) > 0 for k, v in draw.items() if k.endswith("_ns"))
+    for first, second in zip(reports["candidate"]["rows"], reports["verified"]["rows"], strict=True):
+        assert all(first[k] == second[k] for k in first if k not in ("seconds", "peak_bytes"))

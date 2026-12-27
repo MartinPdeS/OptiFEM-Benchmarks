@@ -192,3 +192,39 @@ mkdir -p build
 python -m tools.mesh_timing --validation /path/to/4c8e069 /path/to/1bfbb8f > build/validation.csv
 python -m tools.sphere_convergence > build/sphere-convergence.csv
 ```
+
+## Native stage profile and final rerun
+
+The [verification rerun](verified.json) at 2e7081f reproduced all 12
+scientific rows from f950ee4, excluding elapsed times and process memory.
+The original paired study records one end-to-end mesh timer. To separate
+fitting costs, a [supplemental profile](native-stages.csv) inserts
+steady-clock readings into a temporary copy of the C++ sample mesher.
+It compiles the meshing translation units with GCC 14.2.0, C++17 and
+-O3, using the engine's bundled Eigen headers. No installed source changes.
+
+M03 wall medians in ms, one worker, five measurements after one warm-up
+per level. The fit stage includes projection, edge cuts and classification.
+Export includes space construction, local element matrices and boundary
+extraction. The partition stage includes material presence checks in the
+candidate. Optimization passes are zero here. The paired study measures
+a separate optimization pass. These sequential runs shared CPUs with other
+jobs, so differences between revisions cannot isolate code effects.
+
+| Revision | n | Grid | Local refinement | Fit and label | Partition | Export and assembly |
+|---|---:|---:|---:|---:|---:|---:|
+| e863072 | 4 | 0.0159 | 46.92 | 9.42 | 0.0015 | 183.18 |
+| e863072 | 6 | 0.0178 | 14.76 | 2.27 | 0.0011 | 22.86 |
+| e863072 | 8 | 0.0405 | 23.90 | 3.05 | 0.0014 | 57.63 |
+| e863072 | 12 | 0.1036 | 21.35 | 2.29 | 0.0013 | 43.17 |
+| 2e7081f | 4 | 0.0150 | 21.73 | 9.42 | 0.0535 | 39.38 |
+| 2e7081f | 6 | 0.0247 | 21.04 | 3.45 | 0.0466 | 56.97 |
+| 2e7081f | 8 | 0.0432 | 27.23 | 3.65 | 0.0756 | 69.83 |
+| 2e7081f | 12 | 0.1438 | 34.85 | 4.09 | 0.1016 | 66.27 |
+
+Use trusted, clean engine checkouts containing the indicated commits.
+The profiling script checks for the expected timing boundaries.
+
+```sh
+python -m tools.profile_sample /path/to/e863072 /path/to/2e7081f > build/native-stages.csv
+```

@@ -34,7 +34,7 @@ Counts and absolute measure errors show the worst grid. Solution errors compare 
 
 Of 20 gates, 20 passed and 0 failed on the candidate. 0 changed from pass to fail. No inconclusive gates.
 
-⚪ Isolated native fitting time and direct COMSOL comparisons remain unmeasured.
+See the [native stage profile](README.md#native-stage-profile-and-final-rerun) for fitting and labeling costs. ⚪ Direct COMSOL comparison remains untested.
 
 ## Finest grids
 
