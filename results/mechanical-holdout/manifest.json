@@ -1,0 +1,146 @@
+[
+  {
+    "path": "Mechanical Parts/Fasteners/Washers/Metric/DIN463_M33TabWasher.step",
+    "sha256": "e0973c0c2ed0f5bf6273bab2fe1c965d99f255bb18b82128688524b6aa58262d",
+    "blob": "059415452768ed5dd75bc558cefc704630cc1165",
+    "bytes": 41380
+  },
+  {
+    "path": "Mechanical Parts/Fasteners/Washers/Metric/DIN127_CLASS_B_M42GrowerWasher.step",
+    "sha256": "b2d3c4fc4949268c471d6d9e31cd7642bb0e022b6f38cb89dd6d7dde6345ddf4",
+    "blob": "9e9829624b106251691963bac9d5595bc2d95f87",
+    "bytes": 229324
+  },
+  {
+    "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Normal/U_1_1s2/U_1_1s2NormalMin.step",
+    "sha256": "7c91ffe6d84a135eb63a460056f848ca244d8dec6af8d456aa741d394021b19b",
+    "blob": "fcb9580ea2e1f142ffab657378ac509163f60a34",
+    "bytes": 6215
+  },
+  {
+    "path": "Mechanical Parts/Bearings/Ball Bearings/6803-2RS_Ball_Bearing.step",
+    "sha256": "5bb8e8399e72e0c72215216a11ddd07b1c2741d993429456824dc1a10f4d4551",
+    "blob": "a876806fd108769593a748c5ae5b88245b4b88b3",
+    "bytes": 20664
+  },
+  {
+    "path": "Mechanical Parts/Bearings/linear_bearings/LMK10luu.step",
+    "sha256": "73e43b90a56cfae2608a29d2398ba03b6f81d3b2650b3821038639666aa63dc2",
+    "blob": "3d9541c0b4b29bf5c64ad3143f3b455c8e72bfad",
+    "bytes": 111096
+  },
+  {
+    "path": "Mechanical Parts/Bearings/624ZZ_Ball_Bearing.stp",
+    "sha256": "c2d0108b552fed079e467bff0a03a039d347919fc2baf3090c265779503f6d22",
+    "blob": "20b1c6a8e0615657a65d027d7591b784df8f35c4",
+    "bytes": 301499
+  },
+  {
+    "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L80x80x10 EN10056 S235JR.step",
+    "sha256": "b41de1337af4f2781c470d77e5c73e7e355267bc1426869fe7ec46c1c46dd43f",
+    "blob": "a99b295e9d2194510d0d7429603644b51bd819dd",
+    "bytes": 33760
+  },
+  {
+    "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L90x90x9 EN10056 S235JR.step",
+    "sha256": "d6f76e8216aefea149f15312d94532c731fc6710ee4aac8273543c2168fe8fcb",
+    "blob": "bedac675796fb6594290c52d38cf0d4677e26781",
+    "bytes": 33746
+  },
+  {
+    "path": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 140 EN10060 S235JR.step",
+    "sha256": "81cb47e7063acd128ace5cc41eab45a3d183c689e103029882e3c76ee2611acb",
+    "blob": "cdb4707ab46f915cbd97659a8a3199ebc908e631",
+    "bytes": 7374
+  },
+  {
+    "path": "Mechanical Parts/Mountings/2020_V-slot_Al_extrusion/2020x50_V_slot_profile-Part.step",
+    "sha256": "ade2faa9698f0be1c6499bedc8c77caa862c86622fdb7a1d05d304a328c21153",
+    "blob": "aaa49a5089cddb72cb87ebf876f36f64d451eee7",
+    "bytes": 233736
+  },
+  {
+    "path": "Mechanical Parts/Mountings/SC8UU/SC8UU.step",
+    "sha256": "5d436ba0ef1777f9b7b7381fbcc5983304b56408f0aecc22a8b6c0ae139e9123",
+    "blob": "12dfd0fe18af12cc34eded63970a63d8499989b3",
+    "bytes": 175950
+  },
+  {
+    "path": "Mechanical Parts/Mountings/Corner/2020_corner_bracket-Corner.step",
+    "sha256": "25e3fbc171f13e1a96258ab084b2d8134a737ebd34098a312e297344481af348",
+    "blob": "cdbd2f55ca29c85fb5ff03a0762f6b8b7d4e7211",
+    "bytes": 132515
+  },
+  {
+    "path": "Mechanical Parts/Pulleys/GT2Pulley-V3.stp",
+    "sha256": "9a7827cce2e6c1bad3154993864db49871dbd5938b4688bbd087beac5d27b473",
+    "blob": "0c554e4233792e4785df0c9ab3f2dd8a8602dcd4",
+    "bytes": 186546
+  },
+  {
+    "path": "Mechanical Parts/Pulleys/GT2Pulley.stp",
+    "sha256": "7feff0b6dee67f62842c363636fa91af55e93ab379a63d145d1689e7678f3e99",
+    "blob": "df5aef6c47e5087e1c9c5ef5ebe82b017fb10122",
+    "bytes": 267639
+  },
+  {
+    "path": "Mechanical Parts/Pulleys/GT2_20T_Smooth_5mm_Bore.step",
+    "sha256": "f20d8de6ffe013061edd3d13e7f8e34df40ead68a5ac9c8b292decc1ae528d86",
+    "blob": "fd2aaf89843a540a2381cc0c610bd84c40024283",
+    "bytes": 51245
+  },
+  {
+    "path": "Electrical Parts/Motors/DC motor/Motors/Motor-CC-3.3V-WlToy911.step",
+    "sha256": "846aa70a31400be109859b6d9a6fe5967250240709b05cc8997678d22670f283",
+    "blob": "42082d7181b273bbe8c1d5d1f025cfee93a19352",
+    "bytes": 16536
+  },
+  {
+    "path": "Electrical Parts/Motors/Stepper/28BYJ-48/28BYJ-48_4_arms_horn.step",
+    "sha256": "7894b204a2fff120e3235bfd91726af980fcba251364b342e4cbf5c204def7f8",
+    "blob": "4fe3084506d11f91a6cb1e5bd61d51e1a390210e",
+    "bytes": 113189
+  },
+  {
+    "path": "Electrical Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_26mm_with_connector.stp",
+    "sha256": "c604e1543066cf88239a170307eacb7eff2116032e53262de910b1de68053e16",
+    "blob": "281e77278e8397cff8d2fb4782d3c87555bafccc",
+    "bytes": 349034
+  },
+  {
+    "path": "Electro-pneumatic/Cylinders/PM-8-125-CYLINDER.STEP",
+    "sha256": "273b9ecebfbb58606d15ed13cfc512f9c835fe9cc318f32a81b1472f9c0f9898",
+    "blob": "7322d914516a41f07b1c412e9cf0f5168051a65d",
+    "bytes": 261428
+  },
+  {
+    "path": "Electro-pneumatic/Cylinders/PM-8-100-CYLINDER.STEP",
+    "sha256": "dcbb991e7a8194724fdd27c1abf98689bf019e27e8666e39ba6af10cd9320cab",
+    "blob": "b788ec98274d3e511838ff6c9aaddfd41f7bffe8",
+    "bytes": 261284
+  },
+  {
+    "path": "Electro-pneumatic/Cylinders/PM-16-80-CYLINDER.STEP",
+    "sha256": "44f5dac08d8af58d432284bc19760dd4d66301b3b0d2d8b6398c869f90d138be",
+    "blob": "4d40a833b50a9bc8c04accb9a26793af48bc452d",
+    "bytes": 293132
+  },
+  {
+    "path": "Electro-pneumatic/Fixings/PM-25-AB-FM.STEP",
+    "sha256": "fb58ec519b195c44cacbb51a2702d0f4b8418b33d651f81f47d63abb76218d4c",
+    "blob": "712361dbb44ca542f8279ae455ab6407bfe4ed16",
+    "bytes": 44745
+  },
+  {
+    "path": "Electro-pneumatic/Fixings/PM-16-AB.STEP",
+    "sha256": "4d4c93c9d5a044633351b332824812909e918421fcdc646b44be1d293e561457",
+    "blob": "3f8389ca36958491a590ef57ee735d4c64f6ab37",
+    "bytes": 44758
+  },
+  {
+    "path": "Electro-pneumatic/Fixings/PM-8-AB-FM.STEP",
+    "sha256": "469b4e615bc8e82e98c645ab0ee59b738811b39df906de5d2c888223147e2ba9",
+    "blob": "57c1a9779b879a90ab34c38073c6cb68f47e7371",
+    "bytes": 48783
+  }
+]
