@@ -1,0 +1,2 @@
+{"name": "SOD_523.stp", "stage": "solved", "free": 5122, "power_W": 0.00023674213458010107, "exact_W": 0.0002367421345800622, "power_error": 1.6409096303959814e-13, "max_voltage_error_V": 2.6645352591003757e-15, "normalized_imbalance": 3.7725077589975815e-14}
+{"name": "SOT_96.stp", "stage": "solved", "free": 4527, "power_W": 0.0010775821101220674, "exact_W": 0.0010778122573222185, "power_error": 0.0002135318081489812, "max_voltage_error_V": 2.3314683517128287e-15, "normalized_imbalance": 4.589549226555397e-15}
