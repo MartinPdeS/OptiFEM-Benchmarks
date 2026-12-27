@@ -1,0 +1,510 @@
+{
+  "protocol": "HB01",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "b85238e5f89fea8e130dca742b60649993cee602",
+    "benchmarks_commit": "29d4053baff00739386b6ed1493b3fa6d0cd5631",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "available": [
+    "cpu"
+  ],
+  "grids": [
+    {
+      "n": 4,
+      "nodes": 141,
+      "unknowns": 91,
+      "blocks": {
+        "hex": 32,
+        "pyramid": 80,
+        "tet": 32,
+        "prism": 32
+      },
+      "min_measure_m3": 0.0013020833333333335,
+      "volume_error_m3": 4.440892098500626e-16,
+      "setup_ns": 228697224
+    },
+    {
+      "n": 8,
+      "nodes": 793,
+      "unknowns": 631,
+      "blocks": {
+        "hex": 256,
+        "pyramid": 320,
+        "tet": 128,
+        "prism": 384
+      },
+      "min_measure_m3": 0.0001627604166666668,
+      "volume_error_m3": 2.220446049250313e-16,
+      "setup_ns": 27927796
+    },
+    {
+      "n": 16,
+      "nodes": 5169,
+      "unknowns": 4591,
+      "blocks": {
+        "hex": 2048,
+        "pyramid": 1280,
+        "tet": 512,
+        "prism": 3584
+      },
+      "min_measure_m3": 2.0345052083333346e-05,
+      "volume_error_m3": 4.440892098500626e-16,
+      "setup_ns": 118720365
+    }
+  ],
+  "profiles": {
+    "cpu-float64": {
+      "status": "passed",
+      "rows": [
+        {
+          "n": 4,
+          "backend": "cpu",
+          "precision": "float64",
+          "solver_setup_ns": 57561,
+          "draws": [
+            {
+              "solve_ns": 41564,
+              "iterations": 19,
+              "heat_W": [
+                1.0000000000000147,
+                1.0000000000000129
+              ],
+              "relative_residual": 2.62224853257841e-11,
+              "temperature_error_K": 0.008497755704845261,
+              "difference_K": 1.545652494883143e-12,
+              "heat_error_W": 1.4654943925052066e-14
+            },
+            {
+              "solve_ns": 84900,
+              "iterations": 19,
+              "heat_W": [
+                1.0000000000000147,
+                1.0000000000000129
+              ],
+              "relative_residual": 2.62224853257841e-11,
+              "temperature_error_K": 0.008497755704845261,
+              "difference_K": 1.545652494883143e-12,
+              "heat_error_W": 1.4654943925052066e-14
+            },
+            {
+              "solve_ns": 47542,
+              "iterations": 19,
+              "heat_W": [
+                1.0000000000000147,
+                1.0000000000000129
+              ],
+              "relative_residual": 2.62224853257841e-11,
+              "temperature_error_K": 0.008497755704845261,
+              "difference_K": 1.545652494883143e-12,
+              "heat_error_W": 1.4654943925052066e-14
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "backend": "cpu",
+          "precision": "float64",
+          "solver_setup_ns": 199998,
+          "draws": [
+            {
+              "solve_ns": 482415,
+              "iterations": 36,
+              "heat_W": [
+                1.0000000000000164,
+                0.9999999999999092
+              ],
+              "relative_residual": 4.883038342778111e-11,
+              "temperature_error_K": 0.0021764451544553365,
+              "difference_K": 3.106181978296263e-12,
+              "heat_error_W": 9.08162434143378e-14
+            },
+            {
+              "solve_ns": 468348,
+              "iterations": 36,
+              "heat_W": [
+                1.0000000000000164,
+                0.9999999999999092
+              ],
+              "relative_residual": 4.883038342778111e-11,
+              "temperature_error_K": 0.0021764451544553365,
+              "difference_K": 3.106181978296263e-12,
+              "heat_error_W": 9.08162434143378e-14
+            },
+            {
+              "solve_ns": 644633,
+              "iterations": 36,
+              "heat_W": [
+                1.0000000000000164,
+                0.9999999999999092
+              ],
+              "relative_residual": 4.883038342778111e-11,
+              "temperature_error_K": 0.0021764451544553365,
+              "difference_K": 3.106181978296263e-12,
+              "heat_error_W": 9.08162434143378e-14
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "backend": "cpu",
+          "precision": "float64",
+          "solver_setup_ns": 1028190,
+          "draws": [
+            {
+              "solve_ns": 6601872,
+              "iterations": 66,
+              "heat_W": [
+                0.9999999999990892,
+                1.000000000000714
+              ],
+              "relative_residual": 9.911550761527253e-11,
+              "temperature_error_K": 0.0005500110419991155,
+              "difference_K": 6.634415239403779e-12,
+              "heat_error_W": 9.108269694024784e-13
+            },
+            {
+              "solve_ns": 5747567,
+              "iterations": 66,
+              "heat_W": [
+                0.9999999999990892,
+                1.000000000000714
+              ],
+              "relative_residual": 9.911550761527253e-11,
+              "temperature_error_K": 0.0005500110419991155,
+              "difference_K": 6.634415239403779e-12,
+              "heat_error_W": 9.108269694024784e-13
+            },
+            {
+              "solve_ns": 5737160,
+              "iterations": 66,
+              "heat_W": [
+                0.9999999999990892,
+                1.000000000000714
+              ],
+              "relative_residual": 9.911550761527253e-11,
+              "temperature_error_K": 0.0005500110419991155,
+              "difference_K": 6.634415239403779e-12,
+              "heat_error_W": 9.108269694024784e-13
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "residual": true,
+        "field": true,
+        "heat": true,
+        "convergence": true
+      }
+    },
+    "cpu-mixed": {
+      "status": "passed",
+      "rows": [
+        {
+          "n": 4,
+          "backend": "cpu",
+          "precision": "mixed",
+          "solver_setup_ns": 170003,
+          "draws": [
+            {
+              "solve_ns": 2591106,
+              "iterations": 35,
+              "heat_W": [
+                0.9999999999998845,
+                0.9999999999998743
+              ],
+              "relative_residual": 2.7092902573593713e-13,
+              "temperature_error_K": 0.00849775570559888,
+              "difference_K": 9.658940314238862e-14,
+              "heat_error_W": 1.2567724638756772e-13
+            },
+            {
+              "solve_ns": 2650922,
+              "iterations": 35,
+              "heat_W": [
+                0.9999999999998845,
+                0.9999999999998743
+              ],
+              "relative_residual": 2.7092902573593713e-13,
+              "temperature_error_K": 0.00849775570559888,
+              "difference_K": 9.658940314238862e-14,
+              "heat_error_W": 1.2567724638756772e-13
+            },
+            {
+              "solve_ns": 2539343,
+              "iterations": 35,
+              "heat_W": [
+                0.9999999999998845,
+                0.9999999999998743
+              ],
+              "relative_residual": 2.7092902573593713e-13,
+              "temperature_error_K": 0.00849775570559888,
+              "difference_K": 9.658940314238862e-14,
+              "heat_error_W": 1.2567724638756772e-13
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "backend": "cpu",
+          "precision": "mixed",
+          "solver_setup_ns": 608262,
+          "draws": [
+            {
+              "solve_ns": 7853997,
+              "iterations": 61,
+              "heat_W": [
+                0.9999999999999373,
+                0.9999999999999444
+              ],
+              "relative_residual": 3.7564125887850985e-13,
+              "temperature_error_K": 0.002176445154014467,
+              "difference_K": 5.037636974236648e-14,
+              "heat_error_W": 6.272760089132134e-14
+            },
+            {
+              "solve_ns": 4920269,
+              "iterations": 61,
+              "heat_W": [
+                0.9999999999999373,
+                0.9999999999999444
+              ],
+              "relative_residual": 3.7564125887850985e-13,
+              "temperature_error_K": 0.002176445154014467,
+              "difference_K": 5.037636974236648e-14,
+              "heat_error_W": 6.272760089132134e-14
+            },
+            {
+              "solve_ns": 5891068,
+              "iterations": 61,
+              "heat_W": [
+                0.9999999999999373,
+                0.9999999999999444
+              ],
+              "relative_residual": 3.7564125887850985e-13,
+              "temperature_error_K": 0.002176445154014467,
+              "difference_K": 5.037636974236648e-14,
+              "heat_error_W": 6.272760089132134e-14
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "backend": "cpu",
+          "precision": "mixed",
+          "solver_setup_ns": 3216091,
+          "draws": [
+            {
+              "solve_ns": 57762065,
+              "iterations": 115,
+              "heat_W": [
+                1.0000000000000684,
+                1.0000000000000353
+              ],
+              "relative_residual": 3.1062655451948463e-13,
+              "temperature_error_K": 0.0005500110358227783,
+              "difference_K": 4.1744385725905886e-14,
+              "heat_error_W": 6.838973831690964e-14
+            },
+            {
+              "solve_ns": 51178783,
+              "iterations": 115,
+              "heat_W": [
+                1.0000000000000684,
+                1.0000000000000353
+              ],
+              "relative_residual": 3.1062655451948463e-13,
+              "temperature_error_K": 0.0005500110358227783,
+              "difference_K": 4.1744385725905886e-14,
+              "heat_error_W": 6.838973831690964e-14
+            },
+            {
+              "solve_ns": 57436415,
+              "iterations": 115,
+              "heat_W": [
+                1.0000000000000684,
+                1.0000000000000353
+              ],
+              "relative_residual": 3.1062655451948463e-13,
+              "temperature_error_K": 0.0005500110358227783,
+              "difference_K": 4.1744385725905886e-14,
+              "heat_error_W": 6.838973831690964e-14
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "residual": true,
+        "field": true,
+        "heat": true,
+        "convergence": true
+      }
+    },
+    "cpu-float32": {
+      "status": "passed",
+      "rows": [
+        {
+          "n": 4,
+          "backend": "cpu",
+          "precision": "float32",
+          "solver_setup_ns": 160811,
+          "draws": [
+            {
+              "solve_ns": 758438,
+              "iterations": 10,
+              "heat_W": [
+                1.0000000046566127,
+                1.0000000192473337
+              ],
+              "relative_residual": 2.6021140372037192e-05,
+              "temperature_error_K": 0.008499205112457275,
+              "difference_K": 3.934293727442251e-06,
+              "heat_error_W": 1.9247333726823967e-08
+            },
+            {
+              "solve_ns": 806000,
+              "iterations": 10,
+              "heat_W": [
+                1.0000000046566127,
+                1.0000000192473337
+              ],
+              "relative_residual": 2.6021140372037192e-05,
+              "temperature_error_K": 0.008499205112457275,
+              "difference_K": 3.934293727442251e-06,
+              "heat_error_W": 1.9247333726823967e-08
+            },
+            {
+              "solve_ns": 797170,
+              "iterations": 10,
+              "heat_W": [
+                1.0000000046566127,
+                1.0000000192473337
+              ],
+              "relative_residual": 2.6021140372037192e-05,
+              "temperature_error_K": 0.008499205112457275,
+              "difference_K": 3.934293727442251e-06,
+              "heat_error_W": 1.9247333726823967e-08
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "backend": "cpu",
+          "precision": "float32",
+          "solver_setup_ns": 326473,
+          "draws": [
+            {
+              "solve_ns": 2195402,
+              "iterations": 17,
+              "heat_W": [
+                1.0000033960677686,
+                0.9999973822074643
+              ],
+              "relative_residual": 8.064469705189496e-05,
+              "temperature_error_K": 0.002177491784095764,
+              "difference_K": 7.413013355106468e-06,
+              "heat_error_W": 3.396067768557387e-06
+            },
+            {
+              "solve_ns": 1570713,
+              "iterations": 17,
+              "heat_W": [
+                1.0000033960677686,
+                0.9999973822074643
+              ],
+              "relative_residual": 8.064469705189496e-05,
+              "temperature_error_K": 0.002177491784095764,
+              "difference_K": 7.413013355106468e-06,
+              "heat_error_W": 3.396067768557387e-06
+            },
+            {
+              "solve_ns": 1524077,
+              "iterations": 17,
+              "heat_W": [
+                1.0000033960677686,
+                0.9999973822074643
+              ],
+              "relative_residual": 8.064469705189496e-05,
+              "temperature_error_K": 0.002177491784095764,
+              "difference_K": 7.413013355106468e-06,
+              "heat_error_W": 3.396067768557387e-06
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "backend": "cpu",
+          "precision": "float32",
+          "solver_setup_ns": 2809966,
+          "draws": [
+            {
+              "solve_ns": 19226716,
+              "iterations": 32,
+              "heat_W": [
+                0.9999976184335544,
+                1.0000032775957766
+              ],
+              "relative_residual": 6.882426370085408e-05,
+              "temperature_error_K": 0.0005491375923156738,
+              "difference_K": 2.5354276546873944e-06,
+              "heat_error_W": 3.277595776562947e-06
+            },
+            {
+              "solve_ns": 16045601,
+              "iterations": 32,
+              "heat_W": [
+                0.9999976184335544,
+                1.0000032775957766
+              ],
+              "relative_residual": 6.882426370085408e-05,
+              "temperature_error_K": 0.0005491375923156738,
+              "difference_K": 2.5354276546873944e-06,
+              "heat_error_W": 3.277595776562947e-06
+            },
+            {
+              "solve_ns": 18031680,
+              "iterations": 32,
+              "heat_W": [
+                0.9999976184335544,
+                1.0000032775957766
+              ],
+              "relative_residual": 6.882426370085408e-05,
+              "temperature_error_K": 0.0005491375923156738,
+              "difference_K": 2.5354276546873944e-06,
+              "heat_error_W": 3.277595776562947e-06
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "residual": true,
+        "field": true,
+        "heat": true,
+        "convergence": true
+      }
+    },
+    "cuda-float64": {
+      "status": "unavailable"
+    },
+    "cuda-mixed": {
+      "status": "unavailable"
+    },
+    "cuda-float32": {
+      "status": "unavailable"
+    },
+    "metal-float64": {
+      "status": "unsupported"
+    },
+    "metal-mixed": {
+      "status": "unavailable"
+    },
+    "metal-float32": {
+      "status": "unavailable"
+    }
+  }
+}
