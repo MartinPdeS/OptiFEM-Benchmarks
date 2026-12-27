@@ -1,5 +1,6 @@
 """Numerical cross-checks for the M01–M03 study."""
 
+import csv
 import json
 import numpy as np
 import OptiFEM as fem
@@ -99,3 +100,19 @@ def test_layer_translation_and_label_transfer(seed, scale):
         assert np.sum(volumes) == pytest.approx(np.prod(size), rel=1e-11, abs=0)
         film = mesh.cell_labels == mesh.region_names.index("film")
         assert np.sum(volumes[film]) == pytest.approx(np.prod(size[:2]) * depth, rel=1e-11, abs=0)
+
+
+def test_interleaved_archive():
+    directory = Path(__file__).resolve().parents[1] / "results" / "meshing-v1"
+    with (directory / "interleaved.csv").open(newline="", encoding="utf-8") as source:
+        rows = list(csv.DictReader(source))
+    assert len(rows) == 48
+    for name in ("baseline", "candidate"):
+        report = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+        for case, levels in LEVELS.items():
+            ref = next(r for r in report["rows"] if r["case"] == case and r["n"] == levels[-1])
+            data = [r for r in rows if r["case"] == case and r["revision"] == report["environment"]["engine_commit"]]
+            assert [int(r["round"]) for r in data] == list(range(1, 9))
+            for row in data:
+                assert (int(row["nodes"]), int(row["elements"])) == (ref["nodes"], ref["elements"])
+                assert min(int(row["cpu_ns"]), int(row["wall_ns"])) > 0

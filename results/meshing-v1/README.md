@@ -117,3 +117,30 @@ Wall time varied substantially on the shared four-CPU quota. Both the
 unchanged NumPy audit and the M03 solve became slower in the second run.
 A controlled benchmark on an idle machine is needed to quantify the cost
 of the added checks. The archived results make no performance claim.
+
+## Interleaved generation timing
+
+The [additional timing run](interleaved.csv) alternates two isolated Python
+processes on the same host. Each loads a separate checkout and runs one
+mesh generation call at a time, using the finest level and one thread.
+The starting revision alternates each round. Discard two warm-up rounds,
+then measure eight rounds per revision. The timers cover generation only,
+excluding process startup, model setup, audit, solve and mesh destruction.
+Process CPU time excludes time waiting to be scheduled. It remains sensitive
+to contention for shared memory and caches.
+
+| Case | CPU ms before | CPU ms after | Wall ms before | Wall ms after |
+|---|---:|---:|---:|---:|
+| M01 | 12.73 [5.49, 25.09] | 12.06 [8.92, 14.38] | 40.85 [22.39, 104.20] | 37.67 [21.76, 59.93] |
+| M02 | 19.81 [13.38, 26.36] | 17.16 [13.75, 23.79] | 87.50 [48.95, 99.99] | 53.30 [28.49, 94.27] |
+| M03 | 171.28 [142.40, 220.46] | 160.62 [104.36, 195.58] | 492.55 [410.10, 716.59] | 626.21 [298.55, 846.82] |
+
+Entries are medians [minimum, maximum]. All ranges overlap. The sphere
+shows lower median CPU time but higher median wall time in this sample.
+These measurements preserve the original three-draw study separately.
+
+Build the native extension in each matching checkout, then run
+
+```sh
+python -m tools.mesh_timing /path/to/e863072 /path/to/f950ee4 > build/interleaved.csv
+```
