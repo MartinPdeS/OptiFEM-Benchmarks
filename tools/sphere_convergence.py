@@ -1,8 +1,8 @@
 """Fixed background, progressively finer M03 surface controls. Geometry only."""
 
 import csv
-import sys
 import OptiFEM as fem
+import sys
 from optifem_benchmarks.meshing import CENTER, RADIUS, audit
 
 
