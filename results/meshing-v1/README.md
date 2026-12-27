@@ -144,3 +144,51 @@ Build the native extension in each matching checkout, then run
 ```sh
 python -m tools.mesh_timing /path/to/e863072 /path/to/f950ee4 > build/interleaved.csv
 ```
+
+## Cost of checking intersections
+
+This separate experiment measures the new strict validator before and
+after projection filtering. It excludes mesh construction. The original
+public release had no equivalent global check. Both versions perform
+intersection and orientation checks and require unit total measure.
+The cases use a 32 × 32 square grid and a 5 × 5 × 5 cube grid. Each
+measurement includes building the facet and geometric search tables.
+Two warmups precede eight alternating single-thread measurements per version.
+
+| Cells | Median CPU ms before | After | Ratio | Median wall ms before | After |
+|---|---:|---:|---:|---:|---:|
+| 2,048 triangles | 364.78 | 70.15 | 5.20× | 491.39 | 91.98 |
+| 750 tetrahedra | 2,863.29 | 244.85 | 11.69× | 4,772.71 | 337.22 |
+
+[Raw samples](validation.csv) on the same shared Linux host. The optimization
+uses exact coordinate and diagonal projections. Structured grids benefit
+especially because many cell pairs only touch a grid plane. Results may
+differ for rotated, unstructured or highly anisotropic meshes.
+
+## Fixed-background sphere study
+
+On engine 1bfbb8f the background spacing stays at 1/12 m while
+the interface target changes. This isolates geometric sensitivity.
+The target at 0.013 m meets the exploratory 0.1% volume objective on
+this sphere. It costs about 7.8 times as many tetrahedra as 0.06 m.
+
+| Target (m) | Tetrahedra | Volume error | Largest centroid deviation (m) | Minimum quality |
+|---|---:|---:|---:|---:|
+| 0.060 | 32,989 | 1.8481% | 0.0042704 | 0.2025 |
+| 0.040 | 59,173 | 0.4463% | 0.0010227 | 0.1999 |
+| 0.025 | 82,186 | 0.2727% | 0.0006131 | 0.1866 |
+| 0.018 | 165,797 | 0.1096% | 0.0002560 | 0.2011 |
+| 0.013 | 256,572 | 0.0685% | 0.0001536 | 0.1855 |
+
+[All five meshes](sphere-convergence.csv) passed the independent signed
+volume, duplicate, facet incidence and unit-domain checks. No solve or
+all-pairs intersection certification was performed on this series.
+
+Run from the benchmark root after building both engine checkouts. Use
+1bfbb8f in the active Python environment for the sphere series.
+
+```sh
+mkdir -p build
+python -m tools.mesh_timing --validation /path/to/4c8e069 /path/to/1bfbb8f > build/validation.csv
+python -m tools.sphere_convergence > build/sphere-convergence.csv
+```

@@ -21,19 +21,38 @@ def worker():
     sphere = fem.Sample(size=(1, 1, 1))
     sphere.add_sphere(name="insert", center=CENTER, radius=RADIUS)
     models = {"M02": cube, "M03": sphere}
+    checks = {}
     for line in sys.stdin:
         case = line.strip()
-        n = LEVELS[case][-1]
+        if case in ("triangle", "tetrahedron"):
+            from OptiFEM.mesh_checks import validate_mesh
+
+            if case not in checks:
+                checks[case] = (
+                    fem.rectangle_mesh(size=(1, 1), shape=(32, 32))
+                    if case == "triangle"
+                    else fem.box_mesh(size=(1, 1, 1), shape=(6, 6, 6))
+                )
+            mesh = checks[case]
+        else:
+            n = LEVELS[case][-1]
         start = perf_counter_ns()
         cpu = process_time_ns()
-        mesh = fem.rectangle_mesh(size=(1, 1), shape=(n, n)) if case == "M01" else models[case].mesh(resolution=1 / n)
+        if case in checks:
+            report = validate_mesh(points=mesh.points, cells=mesh.cells, expected_measure=1, require_positive=True)
+            if not report["intersections_checked"]:
+                raise RuntimeError("Comparison requires global validation")
+        else:
+            mesh = (
+                fem.rectangle_mesh(size=(1, 1), shape=(n, n)) if case == "M01" else models[case].mesh(resolution=1 / n)
+            )
         cost = process_time_ns() - cpu
         wall = perf_counter_ns() - start
         print(json.dumps([len(mesh.points), len(mesh.cells), cost, wall]), flush=True)
         del mesh
 
 
-def compare(paths, output):
+def compare(paths, output, validation=False):
     with ExitStack() as stack:
         workers = []
         for path in paths:
@@ -60,7 +79,8 @@ def compare(paths, output):
             workers.append((proc, revision))
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(["case", "round", "revision", "nodes", "elements", "cpu_ns", "wall_ns"])
-        for case in ("M01", "M02", "M03"):
+        cases = ("triangle", "tetrahedron") if validation else ("M01", "M02", "M03")
+        for case in cases:
             for draw in range(10):
                 for proc, revision in workers[:: 1 if draw % 2 == 0 else -1]:
                     proc.stdin.write(case + "\n")
@@ -75,12 +95,15 @@ def compare(paths, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--validation", action="store_true", help="Time strict validation on fixed meshes instead of generation"
+    )
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("engines", nargs="*", type=Path)
     args = parser.parse_args()
     if args.worker:
         worker()
     elif len(args.engines) == 2:
-        compare(args.engines, sys.stdout)
+        compare(args.engines, sys.stdout, args.validation)
     else:
         parser.error("Provide the paths to two built engine checkouts")

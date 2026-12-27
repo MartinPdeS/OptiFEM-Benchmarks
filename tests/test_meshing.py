@@ -116,3 +116,22 @@ def test_interleaved_archive():
             for row in data:
                 assert (int(row["nodes"]), int(row["elements"])) == (ref["nodes"], ref["elements"])
                 assert min(int(row["cpu_ns"]), int(row["wall_ns"])) > 0
+
+
+def test_strict_validation_and_sphere_archives():
+    directory = Path(__file__).resolve().parents[1] / "results" / "meshing-v1"
+    with (directory / "validation.csv").open(newline="", encoding="utf-8") as source:
+        rows = list(csv.DictReader(source))
+    assert len(rows) == 32
+    for case, size in (("triangle", 2048), ("tetrahedron", 750)):
+        for rev in ("4c8e069", "1bfbb8f"):
+            samples = [r for r in rows if r["case"] == case and r["revision"].startswith(rev)]
+            assert [int(r["round"]) for r in samples] == list(range(1, 9))
+            assert all(int(r["elements"]) == size and min(int(r["cpu_ns"]), int(r["wall_ns"])) > 0 for r in samples)
+    with (directory / "sphere-convergence.csv").open(newline="", encoding="utf-8") as source:
+        rows = list(csv.DictReader(source))
+    assert [float(r["target_m"]) for r in rows] == [0.06, 0.04, 0.025, 0.018, 0.013]
+    for r in rows:
+        assert all(int(r[k]) == 0 for k in ("invalid", "duplicates", "nonmanifold", "interior_free"))
+        assert float(r["measure_error"]) <= 1e-10
+    assert float(rows[-1]["relative_volume_error"]) < 1e-3
