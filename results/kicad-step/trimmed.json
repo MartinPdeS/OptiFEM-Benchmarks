@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Package_BGA.3dshapes/WLP-4_0.83x0.83mm_P0.4mm.step",
+    "sha256": "018cbf41132d637e035d2bf8d23e21d7a5e3c91b1eda78e3eeae386ed944a13d",
+    "support_m": 2.556507075278769e-06,
+    "limit_m": 2.658160609919108e-05,
+    "trimmed_m": 2.5565070752787564e-06,
+    "points": 5625,
+    "faces": 12,
+    "passed": true
+  },
+  {
+    "path": "Package_BGA.3dshapes/BGA-16_1.92x1.92mm_Layout4x4_P0.5mm.step",
+    "sha256": "1bcb11e9c32534aae2e04c6c6dc8fe7d554135440501530e376bcadd02606b75",
+    "support_m": 4.048379230344651e-06,
+    "limit_m": 5.820338221979002e-05,
+    "trimmed_m": 4.048379230344688e-06,
+    "points": 15206,
+    "faces": 20,
+    "passed": true
+  }
+]
