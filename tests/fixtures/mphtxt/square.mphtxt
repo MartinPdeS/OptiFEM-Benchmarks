@@ -1,0 +1,38 @@
+# Synthetic parser test only, hand-written. No COMSOL result.
+0 1
+1 # number of tags
+5 mesh1
+1 # number of types
+3 obj
+0 0 1
+4 Mesh # class
+4 # version
+2 # sdim
+4 # number of mesh vertices
+1 # lowest mesh vertex index
+# Mesh vertex coordinates
+0 0
+1000 0
+1000 1000
+0 1000
+2 # number of element types
+3 edg
+2
+4
+1 2
+2 3
+3 4
+4 1
+4
+1
+2
+3
+4
+3 tri
+3
+2
+1 2 3
+1 3 4
+2 # number of geometric entity indices
+7
+7
