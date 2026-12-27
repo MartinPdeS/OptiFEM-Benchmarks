@@ -1,0 +1,26 @@
+{
+  "tree": "398e28462638aa1ce4d234d187b169a271d557bf",
+  "engine": "da7086c",
+  "exclude_benchmarks_through": "166a8dec3a4312b843df2598cee679c12260de15",
+  "source": "FreeCAD/FreeCAD-library",
+  "categories": ["Mechanical Parts/Fasteners", "Mechanical Parts/Bearings", "Mechanical Parts/Profiles EN", "Mechanical Parts/Mountings", "Mechanical Parts/Pulleys", "Electrical Parts/Motors", "Electro-pneumatic/Cylinders", "Electro-pneumatic/Fixings"],
+  "max_bytes": 350000,
+  "per_category": 3,
+  "jobs": 2,
+  "reader_seconds": 12,
+  "fit_and_patch_seconds": 25,
+  "spacing_divisor": 12,
+  "deviation_divisor": 4,
+  "fit": {
+    "retry": "profile",
+    "max_passes": 3,
+    "curvature": 24,
+    "trim_intervals": 4,
+    "repair_quality": true,
+    "recover_generation": true,
+    "volume_rtol": 0.01,
+    "face_rtol": 0.02,
+    "minimum_ratio": 0.01,
+    "max_cells": 500000
+  }
+}
