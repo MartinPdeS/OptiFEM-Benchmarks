@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Pump_Nut.brep",
+    "curvature": [
+      24,
+      48,
+      60
+    ],
+    "cells": 84103,
+    "minimum_ratio": 0.001420962467074873,
+    "stage": "passed",
+    "free": 695,
+    "power_W": 0.008550295668338613,
+    "reference_W": 0.008548938886183428,
+    "power_error": 0.0001587076680800159,
+    "imbalance": 1.8231124923832844e-13,
+    "error_V": 6.850076061937216e-14,
+    "seconds": 64.28192569700002
+  },
+  {
+    "name": "Pump_TopCover.brep",
+    "stage": "stopped",
+    "approx_seconds": 275
+  },
+  {
+    "name": "screw.step",
+    "curvature": [
+      24,
+      30
+    ],
+    "cells": 4828,
+    "minimum_ratio": 0.31028334488830633,
+    "stage": "passed",
+    "free": 154,
+    "power_W": 0.009547585407717095,
+    "reference_W": 0.009621004681592316,
+    "power_error": 0.0076311441793280865,
+    "imbalance": 2.253823188673606e-16,
+    "error_V": 5.551115123125783e-16,
+    "seconds": 1.2223803099999486
+  }
+]

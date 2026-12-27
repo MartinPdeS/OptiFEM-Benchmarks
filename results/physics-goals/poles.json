@@ -1,0 +1,67 @@
+{
+  "protocol": "IC01",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "343992fcaebdb738117ef9499f010a74e9fcc40b",
+    "benchmarks_commit": "d1e28981885357d8eca06fdde4f76bdc99e8af8a",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "gmsh": "4.15.2",
+  "jobs": 2,
+  "timeout_s": 90,
+  "rows": [
+    {
+      "source": "local",
+      "name": "Top.brep",
+      "category": "local",
+      "sha256": "947641c949cd8c30aeaed5cdd16bcd1fb4487895ad2d906c947baecbb6381b8f",
+      "stage": "timeout",
+      "solids": 1,
+      "faces": 324,
+      "spacing_m": 0.01475961605565373,
+      "stopped_at": "mesh",
+      "seconds": 90.1396614570001
+    },
+    {
+      "source": "local",
+      "name": "Motor-c.brep",
+      "category": "local",
+      "sha256": "6a381db39565ddf78d1ae7162c2f839bc5886931d510dd0789a72be12a0b2d0b",
+      "stage": "import_rejected",
+      "error": "Rejected BREP geometry: Solids 5 and 14 overlap by 9.096e-06 m\u00b3. Resolve the material assignment before meshing.",
+      "seconds": 6.102736662000098
+    },
+    {
+      "source": "local",
+      "name": "Bottom.brep",
+      "category": "local",
+      "sha256": "fdf4a89e9a0287859d524e6abade702badd1b840b94876aaebf327ecb03e4588",
+      "stage": "import_rejected",
+      "error": "Rejected BREP geometry: Solid 1 has open, non-manifold or degenerate edge 73 (incidence 1).",
+      "seconds": 2.704817936999916
+    },
+    {
+      "source": "local",
+      "name": "CrankArm.brep",
+      "category": "local",
+      "sha256": "7f9aec65e35f951a0eb06fdee44e6dc62245df51eb30e18a62d9f37ac8abd2a3",
+      "stage": "import_rejected",
+      "error": "Rejected BREP geometry: Solid 2 has open, non-manifold or degenerate edge 111 (incidence 1).",
+      "seconds": 0.3965147540000089
+    },
+    {
+      "source": "local",
+      "name": "Axis_of_bearing.brep",
+      "category": "local",
+      "sha256": "98801b604f328c3633abdaf504a0fb7d0d0c3ef98bd403c2b2f267d6aa816ac0",
+      "stage": "import_rejected",
+      "error": "Rejected BREP geometry: OpenCASCADE failed to read or synchronize the shape. Re-export closed solids as STEP and check the source geometry.",
+      "seconds": 0.2983532700000069
+    }
+  ]
+}
