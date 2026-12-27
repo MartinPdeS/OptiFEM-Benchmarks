@@ -3,6 +3,8 @@ OptiFEM Benchmarks
 
 **Validation results** · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
 
+**Meshing** · `Square, cube and fitted sphere study <results/meshing-v1/README.md>`_ · `Paired results <results/meshing-v1/STATUS.md>`_
+
 **Studio** · `Five device studies and a million-cell performance test <results/studio-flagships/README.md>`_
 
 The `paired development wheel <results/wheel-development/README.md>`_ run covered 276 grid levels and 828 evaluations.

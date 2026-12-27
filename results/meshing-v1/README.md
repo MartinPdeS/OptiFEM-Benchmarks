@@ -61,3 +61,59 @@ python -m pytest -q tests/test_meshing.py
 
 The runner writes failed scientific checks alongside passing checks for review.
 For source provenance use an editable engine built from a clean Git checkout.
+
+## Archive
+
+Each JSON includes hardware and software metadata, all three timing samples and
+the scientific checks. Regenerate the [paired report](STATUS.md) with
+
+```sh
+python -m tools.mesh_comparison results/meshing-v1/baseline.json results/meshing-v1/candidate.json > build/STATUS.md
+```
+
+Source data · [Baseline](baseline.json) · [Candidate](candidate.json)
+
+## Why can a finer background grid make the sphere worse?
+
+On the baseline engine, the relative error in sphere volume rose from 1.087%
+to 1.848% when n went from 8 to 12, even as the nodal RMS error fell. The
+automatic local target is one quarter of the sphere radius (0.06 m), independent
+of these background steps. Longest-edge bisection changes the attained spacing
+in discrete steps. With n = 8 the fitted surface had 1,780 triangles and a
+median edge of 0.0304 m. With n = 12 it had only 1,072 triangles and a median
+edge of 0.0397 m.
+
+A separate [sizing sensitivity study](spacing.csv) used the same baseline
+engine and repeated the geometry audit with an explicit 0.04 m interface
+target. At n = 12 the median edge fell to 0.0198 m and the volume error to
+0.446%, at a cost of 59,173 cells instead of 32,989. This study changes one
+input and does not change the acceptance criteria. For a convergence study,
+refine interface spacing alongside the background and measure the actual
+boundary error at each level.
+
+```sh
+python -m tools.sphere_spacing > build/spacing.csv
+```
+
+## Additional regression coverage
+
+The focused tests also rebuild and refine a translated two-material sample at
+length scales of 1 nm, 1 µm and 1 m. Seeds 175 and 521 set the box dimensions,
+offset and thickness of a planar film. The checks require deterministic
+coordinates and connectivity on rebuild, positive unsigned measures and
+agreement with the exact film and domain volumes to 1e-11 relative tolerance
+with zero absolute slack. These tests are separate from the 20 archived gates.
+
+## Reading the comparison
+
+The candidate removes the two winding failures. The baseline had no zero-volume
+cells. Negative signs here reflect the local vertex ordering of affine
+tetrahedra. The measured nodal RMS values agree to the precision shown, as
+expected for a consistent permutation of local degrees of freedom. These
+checks do not rule out arbitrary intersections or establish validity of
+curved elements.
+
+Wall time varied substantially on the shared four-CPU quota. Both the
+unchanged NumPy audit and the M03 solve became slower in the second run.
+A controlled benchmark on an idle machine is needed to quantify the cost
+of the added checks. The archived results make no performance claim.

@@ -1,8 +1,12 @@
 """Numerical cross-checks for the M01–M03 study."""
 
+import json
 import numpy as np
+import OptiFEM as fem
 import pytest
-from optifem_benchmarks.meshing import LEVELS, audit, checks, sample
+from optifem_benchmarks.meshing import LEVELS, audit, checks, measures, sample
+from pathlib import Path
+from tools.mesh_comparison import summary
 
 
 @pytest.mark.parametrize("dim", [2, 3])
@@ -61,3 +65,37 @@ def test_protocol_rejects_bad_sequences():
     rows[-1]["relative_rms"] = 1
     rows[-1]["centroid_error_m"] = None
     assert {key for key, ok in checks(rows).items() if not ok} == {"orientation", "solution", "sampled_radius"}
+
+
+def test_paired_archive():
+    directory = Path(__file__).resolve().parents[1] / "results" / "meshing-v1"
+    before, after = [
+        json.loads((directory / f"{name}.json").read_text(encoding="utf-8")) for name in ("baseline", "candidate")
+    ]
+    assert summary(before, after) == (directory / "STATUS.md").read_text(encoding="utf-8")
+    after["rows"].pop()
+    with pytest.raises(ValueError, match="Missing"):
+        summary(before, after)
+
+
+@pytest.mark.parametrize("scale", [1e-9, 1e-6, 1.0])
+@pytest.mark.parametrize("seed", [175, 521])
+def test_layer_translation_and_label_transfer(seed, scale):
+    """Check thin-film volume against an exact result across size and position."""
+    rng = np.random.default_rng(seed)
+    size = scale * rng.uniform(0.9, 1.1, size=3)
+    origin = scale * rng.uniform(-5, 5, size=3)
+    depth = scale * rng.uniform(0.01, 0.02)
+    model = fem.Sample(size=size, origin=origin)
+    model.add_layer(name="film", thickness=depth)
+    original = model.mesh(resolution=scale / 4)
+    rebuilt = model.mesh(resolution=scale / 4)
+    np.testing.assert_array_equal(original.cells, rebuilt.cells)
+    np.testing.assert_array_equal(original.points, rebuilt.points)
+    refined = original.refine(marked=original.cell_labels == original.region_names.index("film"))
+    for mesh in (original, rebuilt, refined):
+        volumes = abs(measures(mesh.points, mesh.cells))
+        assert np.all(volumes > 0)
+        assert np.sum(volumes) == pytest.approx(np.prod(size), rel=1e-11, abs=0)
+        film = mesh.cell_labels == mesh.region_names.index("film")
+        assert np.sum(volumes[film]) == pytest.approx(np.prod(size[:2]) * depth, rel=1e-11, abs=0)
