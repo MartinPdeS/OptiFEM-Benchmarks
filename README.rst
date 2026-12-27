@@ -3,7 +3,7 @@ OptiFEM Benchmarks
 
 **Validation results** · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
 
-**Industrial CAD** · `1,000 STEP files <results/kicad-step/README.md>`_ · `Recovery and quality audit <results/cad-integration/README.md>`_
+**Industrial CAD** · `Profile sizing and quality <results/profile-trials/README.md>`_ · `External mechanical assemblies <results/assembly-corpus/README.md>`_ · `1,000 STEP files <results/kicad-step/README.md>`_ · `Recovery and quality audit <results/cad-integration/README.md>`_
 
 **Meshing** · `Square, cube and fitted sphere study <results/meshing-v1/README.md>`_ · `Paired results <results/meshing-v1/STATUS.md>`_
 

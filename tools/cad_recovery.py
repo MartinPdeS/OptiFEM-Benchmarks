@@ -24,6 +24,8 @@ def settings(mesh):
 def next_grid(row):
     """Choose one alternate grid, keeping all primary validation tolerances."""
     mesh = row["mesh"]
+    if "trial" in row:
+        return row["trial"]["curvature"], row["trial"]["scale"]
     if not row.get("balanced"):
         return settings(mesh), 1.0
     if mesh["stage"] == "no_interior":
@@ -53,6 +55,11 @@ def replay(root, row):
         if not math.isclose(h, row["mesh"].get("spacing_m", h), rel_tol=1e-10):
             raise ValueError("Geometry changed")
         curvature, scale = next_grid(row)
+        options = {}
+        if row.get("trial", {}).get("package"):
+            from tools.profile_package import package_size
+
+            options["face_size"] = lambda tag: package_size(model.cad, tag)
         regions = {f"part-{i}": [tag] for i, tag in enumerate(model.tags)}
         try:
             checked = checked_cad_mesh(
@@ -63,8 +70,12 @@ def replay(root, row):
                 face_rtol=0.02,
                 max_deviation=h / 4,
                 curvature=curvature,
-                trim_intervals=4,
+                trim_intervals=row.get("trial", {}).get("trim", 4),
+                profile_intervals=row.get("trial", {}).get("profile"),
+                rim_ratio=row.get("trial", {}).get("rim_ratio"),
+                minimum_ratio=row.get("trial", {}).get("minimum_ratio", 0.0),
                 max_cells=500000,
+                **options,
             )
         except FitRejected as exc:
             return {"stage": "fit_rejected", "error": str(exc)[:240]}

@@ -1,0 +1,1 @@
+{"sha256": "bde505c45bbab99a4032eed3f54e148eccc9abfe806c0528ef29cb0040f172f5", "primary": "timeout", "curvature": 21, "scale": 0.24, "balanced": false, "timeout_s": 120, "stage": "timeout", "seconds": 120.12159205899997, "trial": {"curvature": 21, "scale": 0.24, "trim": 5, "profile": 1}}

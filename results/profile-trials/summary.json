@@ -1,0 +1,52 @@
+{
+  "eligible": 989,
+  "primary": 855,
+  "previous": 929,
+  "trials": {
+    "cohort": 60,
+    "first": {
+      "passed": 41,
+      "timeout": 10,
+      "fit_rejected": 3,
+      "rejected": 6
+    },
+    "second": {
+      "passed": 9,
+      "rejected": 6,
+      "timeout": 4
+    },
+    "passes": 50,
+    "below_floor": 2,
+    "remaining": [
+      "Potentiometer_THT.3dshapes/Potentiometer_Bourns_3266W_Vertical.step",
+      "Crystal.3dshapes/Crystal_HC33-U_Horizontal.step",
+      "Potentiometer_THT.3dshapes/Potentiometer_Bourns_3266Y_Vertical.step",
+      "Crystal.3dshapes/Crystal_HC33-U_Horizontal_1EP_style2.step",
+      "Potentiometer_THT.3dshapes/Potentiometer_Bourns_3266Z_Horizontal.step",
+      "Crystal.3dshapes/Crystal_HC33-U_Horizontal_1EP_style1.step",
+      "Potentiometer_THT.3dshapes/Potentiometer_Bourns_3266X_Horizontal.step",
+      "LED_THT.3dshapes/LED_D20.0mm.step",
+      "Inductor_THT.3dshapes/L_Radial_D28.0mm_P29.20mm.step"
+    ],
+    "package_extra": 1
+  },
+  "quality": {
+    "cohort": 47,
+    "first": {
+      "passed": 29,
+      "rejected": 18
+    },
+    "second": {
+      "passed": 15,
+      "rejected": 3
+    },
+    "passes": 44,
+    "below_floor": 0,
+    "remaining": [],
+    "original_cells": 924200,
+    "final_cells": 1269534,
+    "extra": 3
+  },
+  "ever_passed": 980,
+  "ever_passed_with_floor": 980
+}
