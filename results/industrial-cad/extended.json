@@ -1,0 +1,73 @@
+{
+  "protocol": "IC01",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "2ee61cf1da9772104ec1f12763f1fd24ef6e120e",
+    "benchmarks_commit": "a12ce452b213c321f138d2df4363990fc8807b9b",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "gmsh": "4.15.2",
+  "jobs": 3,
+  "timeout_s": 60,
+  "rows": [
+    {
+      "source": "local",
+      "name": "bottle.brep",
+      "category": "local",
+      "sha256": "7b59eb71563f1a1908d0e717733dd4c4d4295fc52bf642cafb3e204ff790811b",
+      "stage": "fit_rejected",
+      "solids": 1,
+      "faces": 71,
+      "spacing_m": 0.008037796365844762,
+      "error": "Face area error for part-0 is 0.0353, above 0.02. Increase curvature resolution or reduce local spacing.",
+      "cells": 84147,
+      "volume_error": 0.004258829645776396,
+      "area_error": 0.03530016189980434,
+      "deviation_m": 0.000185231673083378,
+      "seconds": 45.71711602000005
+    },
+    {
+      "source": "local",
+      "name": "linkrods.step",
+      "category": "local",
+      "sha256": "3674e4b01ee0e983c81ed170f0574cda201ad08e0f7b46e05e4f4613400fd5f7",
+      "stage": "fit_rejected",
+      "solids": 1,
+      "faces": 37,
+      "spacing_m": 0.0004772291236372966,
+      "error": "Face area error for part-0 is 0.023292, above 0.02. Increase curvature resolution or reduce local spacing.",
+      "cells": 30398,
+      "volume_error": 0.0021001515152087036,
+      "area_error": 0.023292281011461524,
+      "deviation_m": 1.610677383487527e-05,
+      "seconds": 30.194150649999983
+    },
+    {
+      "source": "local",
+      "name": "Schenkel.stp",
+      "category": "local",
+      "sha256": "69df4cb83831b2e0b9e9d7a04c72c893c6dcc82f2c18c4dd2f3280144a6c8088",
+      "stage": "passed",
+      "solids": 1,
+      "faces": 409,
+      "spacing_m": 0.01834280081596565,
+      "cells": 105420,
+      "minimum_ratio": 0.001569306674787606,
+      "free": 1180,
+      "power_W": 0.005040376528059307,
+      "reference_W": 0.00504200273382568,
+      "power_error": 0.00032253171055685037,
+      "imbalance": 1.6095297225070037e-14,
+      "error_V": 1.1102230246251565e-15,
+      "volume_error": 0.0003225317105570724,
+      "area_error": 0.013837774884367327,
+      "deviation_m": 0.00022500991517791495,
+      "seconds": 36.84180270600001
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "protocol": "IC01-bonds",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "engine_version": "0.35.0",
+    "engine_commit": "2ee61cf1da9772104ec1f12763f1fd24ef6e120e",
+    "benchmarks_commit": "a12ce452b213c321f138d2df4363990fc8807b9b",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "gmsh": "4.15.2",
+  "jobs": 3,
+  "timeout_s": 20,
+  "rows": [
+    {
+      "source": "occt-misc",
+      "name": "MODERN_Cooker_1_opened.brep",
+      "category": "component",
+      "sha256": "ca827c4e184f827564a31f4576c86c0004b712d2b95cef2f3f77c4f9951a6be3",
+      "stage": "passed",
+      "solids": 2,
+      "faces": 13,
+      "spacing_m": 0.007682731099195038,
+      "cells": 7038,
+      "minimum_ratio": 0.06257725081491244,
+      "contact_areas_m2": {
+        "part-0 / part-1": 6.98811421776816e-06
+      },
+      "free": 96,
+      "power_W": 0.002535423150339906,
+      "reference_W": 0.002535497924817389,
+      "power_error": 2.94910426671402e-05,
+      "imbalance": 7.516567506003525e-15,
+      "error_V": 7.771561172376096e-16,
+      "volume_error": 0.0035674803516784204,
+      "area_error": 0.011384070534618762,
+      "deviation_m": 1.886528972492916e-05,
+      "seconds": 4.656409902000007
+    },
+    {
+      "source": "occt-misc",
+      "name": "MODERN_Exhaust_1.brep",
+      "category": "component",
+      "sha256": "ed2ce087aaef8e5ae6dea19cc0ddee072a8c6036ed9800a118487f49862ee02b",
+      "stage": "passed",
+      "solids": 3,
+      "faces": 55,
+      "spacing_m": 0.01587823793609849,
+      "cells": 11977,
+      "minimum_ratio": 0.00014073069741371688,
+      "contact_areas_m2": {
+        "part-0 / part-1": 0.0002857209963384953,
+        "part-1 / part-2": 0.0010981245401750616
+      },
+      "free": 89,
+      "power_W": 0.014023724162311665,
+      "reference_W": 0.014012676087402,
+      "power_error": 0.0007884343319402021,
+      "imbalance": 8.41817762935911e-15,
+      "error_V": 6.661338147750939e-16,
+      "volume_error": 0.0016393133232128765,
+      "area_error": 0.006059846262319812,
+      "deviation_m": 0.00015589555974781342,
+      "seconds": 3.662096166000026
+    },
+    {
+      "source": "occt-misc",
+      "name": "MODERN_Refrigerator_1.brep",
+      "category": "component",
+      "sha256": "35071db6ad3e445916dd032dc64447d7c7f6bc3ff79bf678423e51c1476f4f72",
+      "stage": "passed",
+      "solids": 2,
+      "faces": 26,
+      "spacing_m": 0.014509575408635808,
+      "cells": 23334,
+      "minimum_ratio": 0.00585863998964949,
+      "contact_areas_m2": {
+        "part-0 / part-1": 0.0032895529142706157
+      },
+      "free": 281,
+      "power_W": 0.03181301137597808,
+      "reference_W": 0.03181365702151288,
+      "power_error": 2.02946028607931e-05,
+      "imbalance": 6.107095112580777e-15,
+      "error_V": 1.5543122344752192e-15,
+      "volume_error": 2.2095209315176056e-05,
+      "area_error": 0.0021092201951126155,
+      "deviation_m": 1.0106010921583407e-05,
+      "seconds": 6.303678254000033
+    }
+  ]
+}
