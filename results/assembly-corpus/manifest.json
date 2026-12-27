@@ -1,0 +1,97 @@
+[
+  {
+    "name": "11752.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/11752.stp",
+    "sha256": "c2748324a36018ff1d88cfb0a80946636f29431417b9f1052a0dfc13576b0d41"
+  },
+  {
+    "name": "KR600_R2830-4.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/KR600_R2830-4.stp",
+    "sha256": "8beb257cb915240f7012474c2dcfb55a820a343abde082faadeacfdbe93823ce"
+  },
+  {
+    "name": "RC_Buggy_2_front_suspension.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/RC_Buggy_2_front_suspension.stp",
+    "sha256": "7640da77c19d10c3373b15cbbf40c39755ab4047166aca6d5293cb3efb79ed8b"
+  },
+  {
+    "name": "Ventilator.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/Ventilator.stp",
+    "sha256": "19a11c6949aff4d003a4750d0d9f7e4ee21ab12401dfb07bd97350777266e4d5"
+  },
+  {
+    "name": "as1-oc-214.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/as1-oc-214.stp",
+    "sha256": "038be659c54b16c9f3da8d7b2da7b63e3fd8879d3abe5b7826108336a7c0bae9"
+  },
+  {
+    "name": "as1_pe_203.stp",
+    "source": "https://raw.githubusercontent.com/tpaviot/pythonocc-demos/0bbdf10e716222370ad300e4bb88994e7d9fb5cb/assets/models/as1_pe_203.stp",
+    "sha256": "e14f7a52b3f0c53e36730c0f56654b01a17822f1b864dc6c42657223c54cafb6"
+  },
+  {
+    "name": "608ZZ_Ball_Bearing.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Mechanical%20Parts/Bearings/608ZZ_Ball_Bearing.step",
+    "sha256": "45246a4cf1bc63c8186ad8de22a74f44a63aecb450294356592c321bf281e3d3"
+  },
+  {
+    "name": "Sprocket ANSI simplex 1\u00bex1\u00bc z08.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z08.step",
+    "sha256": "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55"
+  },
+  {
+    "name": "Hirth-joint-sample_D20x8_T16x60.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Mechanical%20Parts/Coupling/Hirth-joint/Hirth-joint-sample_D20x8_T16x60.step",
+    "sha256": "0ee093e5e3078235835555131b34c78a7a0e7112125cebbd97ed681c0e1ec656"
+  },
+  {
+    "name": "GT2Pulley-V2.stp",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Mechanical%20Parts/Pulleys/GT2Pulley-V2.stp",
+    "sha256": "58e39331601d2f09509d7587974950303871e52e3a0a7969554fee187da84f3a"
+  },
+  {
+    "name": "Motor-CC-12V-MITSUMI.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Electrical%20Parts/Motors/DC%20motor/Motors/Motor-CC-12V-MITSUMI.step",
+    "sha256": "d32939475fa5a9f4fd9b2e1ed1edf2e81b59bd45d03dcde02ac8e7dd45b23324"
+  },
+  {
+    "name": "servo_rod_100mm.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Electrical%20Parts/Servos/Accesories/servo_rod_100mm.step",
+    "sha256": "84e0a49fe515b6ba87c8dd55c11a546273542910306f51101eee34994b54bd0c"
+  },
+  {
+    "name": "PM-16-100-CYLINDER.STEP",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Electro-pneumatic/Cylinders/PM-16-100-CYLINDER.STEP",
+    "sha256": "bce3bed5145d0d41f2db907d3065fbd665d6222f9cacb2c2b569ff3c28803a3a"
+  },
+  {
+    "name": "Block_and_3_pile_assembly.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Generic%20objects/Foundation/Block_and_3_pile_assembly.step",
+    "sha256": "e4870f847aba0aa92c514035187ce0453de6caa7a34b9917ee2da7558c0f1bbd"
+  },
+  {
+    "name": "Slab adjustable scaffolder.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Architectural%20Parts/Building%20Construction/Slab%20adjustable%20scaffolder.step",
+    "sha256": "ed718879d163b02d1519620da0e7647880f1e02251903a3778afb4b140611632"
+  },
+  {
+    "name": "Simple door.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Architectural%20Parts/Doors/Generic/Simple%20door.step",
+    "sha256": "07fc43563fb820cb7246824ef26ee98dbc8438f2f3792c434c4de60b083c8d2e"
+  },
+  {
+    "name": "Dishwasher_600mm.step",
+    "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/398e28462638aa1ce4d234d187b169a271d557bf/Industrial%20Design/Appliances/Dishwasher_600mm.step",
+    "sha256": "e9fb60df58b3dc74dc84c0bd1ec6c6ca44f61e370cdb294010eb14d2f638d3d0"
+  },
+  {
+    "name": "as1-tu-203.stp",
+    "source": "gmsh-4.15.2/share/doc/gmsh/examples/boolean/as1-tu-203.stp",
+    "sha256": "d40db2ed6f741d2955329f9751c7e3e0a14cbfeb4e11d8338cf110765b9042f9"
+  },
+  {
+    "name": "component8.step",
+    "source": "gmsh-4.15.2/share/doc/gmsh/examples/boolean/component8.step",
+    "sha256": "473523083e755b6e2536d4cebdd20f8ada018683e5c1938503f26c588783ad15"
+  }
+]
