@@ -7,6 +7,8 @@ OptiFEM Benchmarks
 
 **Curved geometry** · `Conducting sphere study <results/verified-sphere/README.md>`_
 
+**Adaptive meshing** · `Localized heating <results/thermal-adapt/README.md>`_ · `Million-cell scaling <results/scale-mesh/README.md>`_
+
 **Mesh exchange** · `Compare a COMSOL MPHTXT export with OptiFEM <COMSOL_MESH.md>`_
 
 **Studio** · `Five device studies and a million-cell performance test <results/studio-flagships/README.md>`_

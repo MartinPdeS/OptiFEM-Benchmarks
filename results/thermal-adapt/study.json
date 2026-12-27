@@ -1,0 +1,200 @@
+[
+  {
+    "n": 8,
+    "mode": "uniform",
+    "rounds": 0,
+    "seconds": 0.024526664999939385,
+    "residual": 4.790841428670024e-11,
+    "gradient_error": 0.540576809748144,
+    "nodes": 729,
+    "elements": 3072,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 6.661338147750939e-16,
+    "quality": [
+      0.7559526299369246,
+      0.7559526299369246,
+      0.7559526299369246,
+      0.7559526299369246
+    ]
+  },
+  {
+    "n": 8,
+    "mode": "adaptive",
+    "rounds": 10,
+    "seconds": 0.2566567740013852,
+    "residual": 5.5914956230636155e-11,
+    "gradient_error": 0.3188395047554015,
+    "nodes": 675,
+    "elements": 3070,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.2002523523011714,
+      0.35114646717785797,
+      0.48899576246044313,
+      0.755952629936924
+    ]
+  },
+  {
+    "n": 8,
+    "mode": "optimized",
+    "rounds": 10,
+    "seconds": 0.22528132500156062,
+    "residual": 8.809722780329484e-11,
+    "gradient_error": 0.31146377602062586,
+    "nodes": 670,
+    "elements": 3048,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.2850012811770123,
+      0.4541644646525546,
+      0.5509460333485995,
+      0.755952629936924
+    ]
+  },
+  {
+    "n": 12,
+    "mode": "uniform",
+    "rounds": 0,
+    "seconds": 0.019189537000784185,
+    "residual": 8.141543281731792e-11,
+    "gradient_error": 0.4245641933144159,
+    "nodes": 2197,
+    "elements": 10368,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.7559526299369236,
+      0.7559526299369237,
+      0.7559526299369238,
+      0.7559526299369242
+    ]
+  },
+  {
+    "n": 12,
+    "mode": "adaptive",
+    "rounds": 11,
+    "seconds": 0.6735578389998409,
+    "residual": 7.163697407058592e-11,
+    "gradient_error": 0.21314288559032715,
+    "nodes": 2005,
+    "elements": 10366,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.15286624203821622,
+      0.3640771655662213,
+      0.4884310929132931,
+      0.7559526299369244
+    ]
+  },
+  {
+    "n": 12,
+    "mode": "optimized",
+    "rounds": 11,
+    "seconds": 0.5243101790001674,
+    "residual": 6.749822724278862e-11,
+    "gradient_error": 0.20878269066183766,
+    "nodes": 1986,
+    "elements": 10301,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.2511592956620772,
+      0.47511035863834467,
+      0.5631953304231048,
+      0.7559526299369241
+    ]
+  },
+  {
+    "n": 16,
+    "mode": "uniform",
+    "rounds": 0,
+    "seconds": 0.039298260999203194,
+    "residual": 9.111863526298469e-11,
+    "gradient_error": 0.33792517048874776,
+    "nodes": 4913,
+    "elements": 24576,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 6.661338147750939e-16,
+    "quality": [
+      0.7559526299369244,
+      0.7559526299369244,
+      0.7559526299369244,
+      0.7559526299369244
+    ]
+  },
+  {
+    "n": 16,
+    "mode": "adaptive",
+    "rounds": 13,
+    "seconds": 1.9177556979993824,
+    "residual": 8.603814812913545e-11,
+    "gradient_error": 0.15886389508756796,
+    "nodes": 4574,
+    "elements": 24573,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.16344921728365908,
+      0.37485039573118917,
+      0.5039684199579496,
+      0.7559526299369248
+    ]
+  },
+  {
+    "n": 16,
+    "mode": "optimized",
+    "rounds": 13,
+    "seconds": 2.2341041030013002,
+    "residual": 8.098372749335842e-11,
+    "gradient_error": 0.1561284130121706,
+    "nodes": 4529,
+    "elements": 24414,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonmanifold": 0,
+    "interior_free": 0,
+    "measure_error": 0.0,
+    "quality": [
+      0.2296327837738561,
+      0.4750725535805966,
+      0.5703863539979956,
+      0.7559526299369251
+    ]
+  }
+]
