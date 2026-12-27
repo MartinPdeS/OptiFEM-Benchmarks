@@ -13,6 +13,8 @@ OptiFEM Benchmarks
 
 **Adaptive meshing** · `Localized heating <results/thermal-adapt/README.md>`_ · `Million-cell scaling <results/scale-mesh/README.md>`_
 
+**Qualification** · `Ten million tetrahedra <results/scale-large/README.md>`_ · `Mixed cells <results/hybrid/README.md>`_ · `Six photonics cases <results/photonics-mesh/README.md>`_
+
 **Mesh exchange** · `Compare a COMSOL MPHTXT export with OptiFEM <COMSOL_MESH.md>`_
 
 **Studio** · `Five device studies and a million-cell performance test <results/studio-flagships/README.md>`_

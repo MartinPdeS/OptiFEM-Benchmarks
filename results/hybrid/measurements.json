@@ -1,0 +1,53 @@
+[
+  {
+    "n": 4,
+    "quads": 64,
+    "conductance_S_per_m": 9.20864089272014,
+    "relative_error": 0.015877004977778775,
+    "blocks": {
+      "hex": 32,
+      "pyramid": 80,
+      "tet": 32,
+      "prism": 32
+    },
+    "temperature_max_error_K": 0.008497755705559495,
+    "heat_out_W": [
+      0.9999999999999991,
+      1.0000000000000002
+    ]
+  },
+  {
+    "n": 8,
+    "quads": 256,
+    "conductance_S_per_m": 9.100344718728344,
+    "relative_error": 0.003930009306320814,
+    "blocks": {
+      "hex": 256,
+      "pyramid": 320,
+      "tet": 128,
+      "prism": 384
+    },
+    "temperature_max_error_K": 0.002176445153971057,
+    "heat_out_W": [
+      1.0000000000000038,
+      0.9999999999999997
+    ]
+  },
+  {
+    "n": 16,
+    "quads": 1024,
+    "conductance_S_per_m": 9.07360459685772,
+    "relative_error": 0.000980097887780751,
+    "blocks": {
+      "hex": 2048,
+      "pyramid": 1280,
+      "tet": 512,
+      "prism": 3584
+    },
+    "temperature_max_error_K": 0.0005500110358475918,
+    "heat_out_W": [
+      0.9999999999999909,
+      1.0000000000000018
+    ]
+  }
+]
