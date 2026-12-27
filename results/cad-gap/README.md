@@ -88,3 +88,28 @@ thresholds for this particular model. Three intervals more than doubled
 the cell count and reduced the worst sphere volume error from 0.741% to
 0.330%. The maximum chord remained above the nominal 33.3 nm size target.
 A sizing request is not a guaranteed bound on tetrahedral chord length.
+
+## CG02 · Enforce the measured chord limit
+
+The CG01 maximum chord exceeded the nominal 100/3 nm target. In this
+follow-up, start at CG01 level 3 and bisect cells locally along nine
+parallel probes. Offset y and z by every combination of −50, 0 and
+50 nm from the centre line. Check all nine again on the final mesh
+using the independent CG01 clipping routine. Use a 90,000-cell limit.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Cells | 79,961 | 79,980 |
+| Probes above 100/3 nm | 3 | 0 |
+| Maximum sampled chord (nm) | 44.293 | 33.166 |
+| Minimum mean ratio | 0.35486 | 0.35481 |
+
+The [recorded run](probe.json) added nine tetrahedra for the central
+probe and ten for two other lines. All nine measured clearances were
+unchanged. Bisection preserves the faceted geometry, including the
+original 0.890 nm axial gap error. Minimum shape quality decreased
+slightly. No conclusion follows for unsampled lines or field accuracy.
+
+Use the engine at 6e28eea with OptiFEM.probe_refinement and the CG01 prerequisites.
+Run `python -m tools.gap_probe` and compare the output to probe.json.
+Run `python -m pytest -q tests/test_gap_probe.py` for the archive gates.

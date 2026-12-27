@@ -7,6 +7,8 @@ OptiFEM Benchmarks
 
 **Curved geometry** · `Conducting sphere study <results/verified-sphere/README.md>`_
 
+**Engineering studies** · `Adaptive refinement cost <results/refinement-cost/README.md>`_ · `100 nm CAD gap <results/cad-gap/README.md>`_
+
 **Adaptive meshing** · `Localized heating <results/thermal-adapt/README.md>`_ · `Million-cell scaling <results/scale-mesh/README.md>`_
 
 **Mesh exchange** · `Compare a COMSOL MPHTXT export with OptiFEM <COMSOL_MESH.md>`_

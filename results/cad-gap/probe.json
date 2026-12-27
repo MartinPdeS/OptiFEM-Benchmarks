@@ -1,0 +1,270 @@
+{
+  "before": {
+    "nodes": 13332,
+    "cells": 79961,
+    "nonpositive": 0,
+    "cube_error": 5.10702591327572e-15,
+    "quality": [
+      0.35486392773163256,
+      0.46867141951971375,
+      0.5929464377990729,
+      0.8297403970905952
+    ],
+    "left": {
+      "facets": 3384,
+      "vertex_error_nm": 3.979039320256561e-13,
+      "volume_error": 0.0032918989434602697
+    },
+    "right": {
+      "facets": 3370,
+      "vertex_error_nm": 4.547473508864641e-13,
+      "volume_error": 0.003303448367268258
+    },
+    "gap_nm": 100.89037214735258,
+    "uncovered_nm": 7.176481631177012e-13,
+    "max_chord_nm": 44.29271284471204,
+    "host_intersections": 8
+  },
+  "after": {
+    "nodes": 13336,
+    "cells": 79980,
+    "nonpositive": 0,
+    "cube_error": 5.218048215738236e-15,
+    "quality": [
+      0.35480694208067304,
+      0.4685057842150784,
+      0.5927287628123962,
+      0.8297149278604965
+    ],
+    "left": {
+      "facets": 3384,
+      "vertex_error_nm": 3.979039320256561e-13,
+      "volume_error": 0.0032918989434602697
+    },
+    "right": {
+      "facets": 3370,
+      "vertex_error_nm": 4.547473508864641e-13,
+      "volume_error": 0.003303448367268258
+    },
+    "gap_nm": 100.89037214735258,
+    "uncovered_nm": 7.176481631177012e-13,
+    "max_chord_nm": 33.16564017180332,
+    "host_intersections": 10
+  },
+  "steps": [
+    {
+      "shift_nm": [
+        0,
+        0
+      ],
+      "cells": 79970,
+      "status": "satisfied",
+      "history_m": [
+        4.4292712844711e-08,
+        3.316564017180266e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        -50,
+        -50
+      ],
+      "cells": 79970,
+      "status": "satisfied",
+      "history_m": [
+        2.600205002402163e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        -50,
+        0
+      ],
+      "cells": 79970,
+      "status": "satisfied",
+      "history_m": [
+        2.4019954711416694e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        -50,
+        50
+      ],
+      "cells": 79970,
+      "status": "satisfied",
+      "history_m": [
+        2.3224051955194727e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        0,
+        -50
+      ],
+      "cells": 79970,
+      "status": "satisfied",
+      "history_m": [
+        3.198558202770334e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        0,
+        50
+      ],
+      "cells": 79975,
+      "status": "satisfied",
+      "history_m": [
+        3.9373217777133986e-08,
+        3.135054966186717e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        50,
+        -50
+      ],
+      "cells": 79975,
+      "status": "satisfied",
+      "history_m": [
+        1.8544662328330167e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        50,
+        0
+      ],
+      "cells": 79975,
+      "status": "satisfied",
+      "history_m": [
+        1.7845632744884643e-08
+      ]
+    },
+    {
+      "shift_nm": [
+        50,
+        50
+      ],
+      "cells": 79980,
+      "status": "satisfied",
+      "history_m": [
+        3.342658328043866e-08,
+        1.6958830887200095e-08
+      ]
+    }
+  ],
+  "initial_lines": [
+    {
+      "gap_nm": 100.89037214735258,
+      "uncovered_nm": 7.176481631177012e-13,
+      "max_chord_nm": 44.29271284471204,
+      "host_intersections": 8
+    },
+    {
+      "gap_nm": 115.20766610498154,
+      "uncovered_nm": 7.105427357601002e-15,
+      "max_chord_nm": 26.002050024021614,
+      "host_intersections": 8
+    },
+    {
+      "gap_nm": 107.70326151442195,
+      "uncovered_nm": 3.552713678800501e-14,
+      "max_chord_nm": 24.01995471141348,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 115.27461775080322,
+      "uncovered_nm": 7.105427357601002e-15,
+      "max_chord_nm": 23.224051955194476,
+      "host_intersections": 9
+    },
+    {
+      "gap_nm": 107.7148695315978,
+      "uncovered_nm": 4.050093593832571e-13,
+      "max_chord_nm": 31.985582027703554,
+      "host_intersections": 8
+    },
+    {
+      "gap_nm": 107.29426061853448,
+      "uncovered_nm": 1.0373923942097463e-12,
+      "max_chord_nm": 39.3732177771339,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 115.00790589147394,
+      "uncovered_nm": 1.4210854715202004e-14,
+      "max_chord_nm": 18.54466232833019,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 108.01569142320338,
+      "uncovered_nm": 1.4210854715202004e-14,
+      "max_chord_nm": 17.84563274488451,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 115.32401126958884,
+      "uncovered_nm": 1.0658141036401503e-14,
+      "max_chord_nm": 33.426583280438535,
+      "host_intersections": 11
+    }
+  ],
+  "final_lines": [
+    {
+      "gap_nm": 100.89037214735258,
+      "uncovered_nm": 7.176481631177012e-13,
+      "max_chord_nm": 33.16564017180332,
+      "host_intersections": 10
+    },
+    {
+      "gap_nm": 115.20766610498154,
+      "uncovered_nm": 7.105427357601002e-15,
+      "max_chord_nm": 26.002050024021614,
+      "host_intersections": 8
+    },
+    {
+      "gap_nm": 107.70326151442195,
+      "uncovered_nm": 3.552713678800501e-14,
+      "max_chord_nm": 24.01995471141348,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 115.27461775080322,
+      "uncovered_nm": 7.105427357601002e-15,
+      "max_chord_nm": 23.224051955194476,
+      "host_intersections": 9
+    },
+    {
+      "gap_nm": 107.7148695315978,
+      "uncovered_nm": 4.050093593832571e-13,
+      "max_chord_nm": 31.985582027703554,
+      "host_intersections": 8
+    },
+    {
+      "gap_nm": 107.29426061853448,
+      "uncovered_nm": 1.0373923942097463e-12,
+      "max_chord_nm": 31.35054966186623,
+      "host_intersections": 12
+    },
+    {
+      "gap_nm": 115.00790589147394,
+      "uncovered_nm": 1.4210854715202004e-14,
+      "max_chord_nm": 18.54466232833019,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 108.01569142320338,
+      "uncovered_nm": 1.4210854715202004e-14,
+      "max_chord_nm": 17.84563274488451,
+      "host_intersections": 11
+    },
+    {
+      "gap_nm": 115.32401126958884,
+      "uncovered_nm": 1.0658141036401503e-14,
+      "max_chord_nm": 16.958830887199714,
+      "host_intersections": 12
+    }
+  ]
+}
