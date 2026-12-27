@@ -56,3 +56,33 @@ mkdir -p build
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.verified_sphere > build/study.json
 python -m pytest -q tests/test_verified_sphere.py
 ```
+
+## Comparable cell and node budgets
+
+As a follow-up, bracket the n = 12 fitted result with the two adjacent
+ordinary resolutions selected by mesh counts alone. Each has within 6%
+of the fitted node and element counts. This controls approximate mesh
+size. The distribution of cells, the number of fixed boundary values
+and the total generation work differ.
+
+| Method | Nodes | Cells | Volume error | Gradient error | Quality p5 | Median generation (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary n = 34 | 44,250 | 242,888 | 0.5581% | 0.641% | 0.756 | 0.636 |
+| Fitted n = 12 | 46,728 | 256,572 | 0.0685% | 0.846% | 0.452 | 3.333 |
+| Ordinary n = 35 | 48,117 | 264,758 | 0.5277% | 0.597% | 0.756 | 0.316 |
+
+Only the fitted mesh meets the volume requirement. Both ordinary grids
+give a smaller error in the mean internal gradient and a higher fifth
+percentile element quality. Use fitting when interface fidelity matters.
+For field accuracy, test background refinement independently. The next
+experiment should allocate cells using both geometry and field error.
+
+[Raw results](budget.json) include three wall-clock measurements per
+configuration in rotated order on a shared Cloud host. These cover the
+entire generation call including every fitting pass. They exclude the
+separate audit and solve, run once per configuration. Timing varies
+substantially. Reproduce in the same environment with
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.sphere_budget > build/budget.json
+```

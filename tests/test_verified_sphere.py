@@ -23,3 +23,22 @@ def test_material_contrast_archive():
         assert last["relative_gradient_error"] < first["relative_gradient_error"]
         assert len(row["checks"]) == 5 and all(row["checks"].values())
     assert runs[-1]["after"]["relative_gradient_error"] < 0.01
+
+
+def test_budget_comparison():
+    directory = Path(__file__).resolve().parents[1] / "results" / "verified-sphere"
+    rows = json.loads((directory / "budget.json").read_text(encoding="utf-8"))
+    assert [row["fitted"] for row in rows] == [False, True, False]
+    low, fitted, high = (row["result"] for row in rows)
+    assert fitted == json.loads((directory / "study.json").read_text(encoding="utf-8"))[-1]["after"]
+    for key in ("nodes", "elements"):
+        assert 0.94 * fitted[key] < low[key] < fitted[key] < high[key] < 1.06 * fitted[key]
+    for row in rows:
+        result = row["result"]
+        assert len(row["generation_s"]) == 3 and all(0 < t < math.inf for t in row["generation_s"])
+        assert 0 <= result["residual"] <= 1e-8
+        assert all(result[k] == 0 for k in ("invalid", "duplicates", "nonmanifold", "interior_free"))
+        assert math.isclose(result["relative_gradient_error"], abs(result["gradient_K_per_m"] * 7 / 3 - 1))
+        if not row["fitted"]:
+            assert result["relative_volume_error"] > 0.001
+            assert result["relative_gradient_error"] < fitted["relative_gradient_error"]

@@ -1,0 +1,95 @@
+[
+  {
+    "n": 34,
+    "fitted": false,
+    "generation_s": [
+      0.9007036700004392,
+      0.6362275350002164,
+      0.33897488600086945
+    ],
+    "result": {
+      "nodes": 44250,
+      "elements": 242888,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 2.220446049250313e-16,
+      "quality": [
+        0.12946049028502965,
+        0.48349151296320125,
+        0.7559526299369238,
+        0.7559526299369241
+      ],
+      "volume_m3": 0.05758268686591747,
+      "relative_volume_error": 0.005580593400225098,
+      "centroid_error_m": 0.0012332230778779596,
+      "gradient_K_per_m": 0.43131725931134496,
+      "relative_gradient_error": 0.006406938393138217,
+      "residual": 8.864252107975071e-11
+    }
+  },
+  {
+    "n": 12,
+    "fitted": true,
+    "generation_s": [
+      4.477926405999824,
+      3.3325938769994536,
+      3.184250598998915
+    ],
+    "result": {
+      "nodes": 46728,
+      "elements": 256572,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 0.0,
+      "quality": [
+        0.1855098478372824,
+        0.3440760882498817,
+        0.45206812062240087,
+        0.7559526299369242
+      ],
+      "volume_m3": 0.05786619914828618,
+      "relative_volume_error": 0.0006845016938181736,
+      "centroid_error_m": 0.00015361192068608087,
+      "gradient_K_per_m": 0.4321953707677947,
+      "relative_gradient_error": 0.0084558651248543,
+      "residual": 9.136471395954128e-11
+    }
+  },
+  {
+    "n": 35,
+    "fitted": false,
+    "generation_s": [
+      0.28493927999988955,
+      0.3159167020003224,
+      0.44539574600094056
+    ],
+    "result": {
+      "nodes": 48117,
+      "elements": 264758,
+      "invalid": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "nonmanifold": 0,
+      "interior_free": 0,
+      "measure_error": 6.661338147750939e-16,
+      "quality": [
+        0.1371611100108339,
+        0.4863648094950377,
+        0.7559526299369236,
+        0.7559526299369238
+      ],
+      "volume_m3": 0.05760028753215236,
+      "relative_volume_error": 0.005276640163138224,
+      "centroid_error_m": 0.0011852386851792518,
+      "gradient_K_per_m": 0.43113050016217463,
+      "relative_gradient_error": 0.005971167045074166,
+      "residual": 9.247664918933169e-11
+    }
+  }
+]
