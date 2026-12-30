@@ -32,6 +32,7 @@ def compare(*, code, n):
             wavelength=1e-6,
             permittivity=np.where(mesh.cell_labels == 2, index**2, 1),
             pml_depth=0.48e-6,
+            max_iterations=4800,
             workers=1,
         )
         return [result.scattering, result.absorption], reference

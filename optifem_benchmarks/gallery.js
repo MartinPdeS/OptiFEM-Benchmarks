@@ -29,19 +29,27 @@ function plot(entry,metric,small){
   });
   const clean=values.filter(v=>v!==null);
   if(!clean.length)return "<small>No measurements available</small>";
-  const top=Math.max(...clean,metric==="Error (%)"?1e-8:0)||1, height=small?96:180, bottom=height-(small?12:35);
-  const x=i=>values.length===1?180:45+i*270/(values.length-1);
-  const y=v=>bottom-(bottom-25)*v/top;
+  const levels=entry.rows.map(row=>row.level);
+  const first=levels[0], span=levels.at(-1)-first;
+  const top=Math.max(...clean)||1, height=small?96:180, bottom=height-(small?12:35);
+  const left=small?18:72, right=342;
+  const x=i=>span?left+(levels[i]-first)*(right-left)/span:(left+right)/2;
+  const y=v=>bottom-(bottom-20)*v/top;
   let marks="";
+  for(const fraction of [0,.5,1]){
+    const value=top*fraction, row=y(value);
+    marks+='<path d="M'+left+' '+row+'H'+right+'" stroke="#27374b" stroke-dasharray="4 4"/>';
+    if(!small)marks+='<text x="62" y="'+(row+4)+'" text-anchor="end">'+Number(value.toPrecision(3))+'</text>';
+  }
   for(let i=0;i<values.length;i++){
     const v=values[i];
+    if(!small)marks+='<text x="'+x(i)+'" y="168">'+levels[i]+'</text>';
     if(v===null)continue;
     if(i>0&&values[i-1]!==null)marks+='<line x1="'+x(i-1)+'" y1="'+y(values[i-1])+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="#65e5cb" stroke-width="2.5"/>';
-    const label=v.toPrecision(3);
-    marks+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="#65e5cb"><title>'+metric+' · '+label+'</title></circle>';
-    if(!small)marks+='<text x="'+x(i)+'" y="'+(y(v)-11)+'">'+label+'</text><text x="'+x(i)+'" y="169">'+entry.rows[i].level+'</text>';
+    const label="Level "+levels[i]+" · "+metric+" · "+v.toPrecision(4);
+    marks+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#65e5cb"><title>'+label+'</title></circle>';
   }
-  return '<svg viewBox="0 0 360 '+height+'" role="img" aria-label="'+metric+' by level" text-anchor="middle" fill="#b9c9dc" font-size="12"><path d="M25 25H335 M25 '+bottom+'H335" stroke="#21344c" stroke-dasharray="4 4"/>'+marks+'</svg>';
+  return '<svg viewBox="0 0 360 '+height+'" role="img" aria-label="'+metric+' by level" text-anchor="middle" fill="#b9c9dc" font-size="12">'+marks+'</svg>';
 }
 function profile(data){
   const left=data.x[0],right=data.x.at(-1),top=Math.max(...data.y);

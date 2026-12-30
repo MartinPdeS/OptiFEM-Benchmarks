@@ -113,7 +113,7 @@ def render(*, report):
         "OptiFEM 0.34.0 · SuPyMode, PyMieSim and Maxwell solver performance ↗</a></p>"
     )
     if report.get("engineering_link"):
-        parts.append('<p><a href="engineering/">Five engineering comparisons →</a></p>')
+        parts.append('<p><a href="engineering/">Engineering comparisons →</a></p>')
     if report.get("history"):
         parts.append(
             '<details id="history"><summary>Previous runs · accuracy, runtime and memory</summary><div class="scroll"><table><tr><th>Engine</th><th>Date</th><th>Passed</th><th>Sum of final medians (s)</th><th>Max RSS (MiB)</th></tr>'
@@ -138,8 +138,14 @@ def render(*, report):
         category = item["category"]
         status = item["status"]
         rows = item["rows"]
+        measured = sum(bool(row.get("samples")) for row in rows)
+        coverage = (
+            f"{measured} of {len(rows)} levels"
+            if measured != len(rows)
+            else f"{measured} level" + ("s" if measured != 1 else "")
+        )
         parts.append(
-            f'<details id="{code}"><summary><div class="row"><small>{code}　/　{category}</small><b class="{status}">{STATUS[status]}</b></div><strong>{escape(item["title"])}</strong><div class="mini"></div><div class="row"><span>Final error　{percent(rows[-1].get("error"))}</span><b>Details ＋</b></div></summary><div class="more">'
+            f'<details id="{code}"><summary><div class="row"><small>{code}　/　{category} · {coverage}</small><b class="{status}">{STATUS[status]}</b></div><strong>{escape(item["title"])}</strong><div class="mini"></div><div class="row"><span>Final error　{percent(rows[-1].get("error"))}</span><b>Details ＋</b></div></summary><div class="more">'
         )
         parts.append(
             f'<div class="charts"><figure><select aria-label="Plot metric" class="metric"><option>Error (%)</option><option>Time (ms)</option><option>Memory (MiB)</option></select><div class="chart"></div><figcaption>Horizontal axis · {escape(item["axis"])}</figcaption></figure>'
@@ -162,12 +168,12 @@ def render(*, report):
             )
         parts.append("</div>")
         parts.append(f"<p>{escape(item['method'])} Limit {percent(item['limit'])} on the final level.</p>")
-        if code.startswith(("F", "P")) and all(row.get("samples") for row in rows):
+        if code.startswith(("F", "P")) and len(rows) > 1 and all(row.get("samples") for row in rows):
             change = max(
                 abs(new / old - 1) for new, old in zip(rows[-1]["samples"][0]["value"], rows[-2]["samples"][0]["value"])
             )
             parts.append(
-                f"<p>Largest change from level 2 to 3 across outputs · {percent(change)}. This measures sensitivity to refinement and does not bound physical error.</p>"
+                f"<p>Largest change from level {rows[-2]['level']} to {rows[-1]['level']} across outputs · {percent(change)}. This measures sensitivity to refinement and does not bound physical error.</p>"
             )
         if item["setup_minutes"] is not None:
             parts.append(f"<p>Hands-on setup {item['setup_minutes']} min</p>")

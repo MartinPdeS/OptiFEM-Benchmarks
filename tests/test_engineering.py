@@ -84,9 +84,10 @@ def test_engineering_export(tmp_path):
         },
         directory=tmp_path,
     )
+    assert "from level 4 to 5" in (tmp_path / "index.html").read_text(encoding="utf-8")
     with (tmp_path / "engineering.csv").open(encoding="utf-8") as stream:
         samples = list(csv.DictReader(stream))
-    assert len(samples) == 18
+    assert len(samples) == 2 * (len(CASES["F01"].levels) + 2 * len(CASES["F02"].levels))
     assert {(item["case"], item["observable"], item["unit"]) for item in samples} == {
         ("F01", "wavelength", "m"),
         ("F02", "rise", "K"),

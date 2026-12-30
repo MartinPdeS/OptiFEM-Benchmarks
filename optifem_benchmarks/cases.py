@@ -19,7 +19,7 @@ class Case:
     reference: float | tuple | None
     limit: float
     method: str
-    levels: tuple = (8, 16, 32)
+    levels: tuple = (8, 12, 16, 20, 24, 28, 32)
     axis: str = "grid resolution"
     trend: bool = False
     source: str = ""
@@ -118,7 +118,7 @@ CASES = {
         0.5,
         1e-6,
         "Boundary velocity (y,0) on the unit square gives a linear shear profile.",
-        (4, 8, 12),
+        (4, 5, 6, 8, 9, 10, 12),
     ),
     "A12": Case(
         "Square duct flow",
@@ -143,7 +143,7 @@ CASES = {
         0.125 + sqrt(1 + 0.125**2) - 1,
         1e-6,
         "Unit bar at zero Poisson ratio under traction E/8. Solve λ−1/λ = 1/4.",
-        (3, 4, 5),
+        (3, 4, 5, 6, 7),
     ),
     "A15": Case(
         "PEC guide · second mode",
@@ -169,7 +169,7 @@ CASES = {
         1,
         0.005,
         "One vacuum wavelength. Measure complex S21 error from unity including phase.",
-        (3, 5, 9),
+        (3, 4, 5, 6, 7, 8, 9),
         "transverse resolution",
         True,
     ),
@@ -179,7 +179,7 @@ CASES = {
         (299792458 * hypot(1, 1 / 0.8) / (2 * (1.5 + 0.01j) ** 0.5)).real,
         0.012,
         "Real part of the rectangular cavity (1,1,0) resonance at εr = 1.5 + 0.01i.",
-        (3, 4, 5),
+        (3, 4, 5, 6, 7),
     ),
     "A19": Case(
         "Vacuum Bloch dispersion",
@@ -187,7 +187,7 @@ CASES = {
         299792458 * hypot(0.5, 1, -0.4) / (2 * pi),
         0.006,
         "Larger absolute frequency deviation of two transverse polarizations at k = (0.5,1,−0.4) rad/m.",
-        (3, 4, 5),
+        (3, 4, 5, 6, 7),
     ),
     "A20": Case(
         "Optical diffusion · exit fluence",
@@ -195,7 +195,7 @@ CASES = {
         1 / sinh(1),
         0.002,
         "Unit length, D = 1 m and absorption 1/m. Unit inward flux at entrance, reflecting elsewhere. Solution cosh(1−z)/sinh(1).",
-        (4, 8, 16),
+        (4, 6, 8, 10, 12, 14, 16),
         "axial intervals",
         True,
     ),
@@ -205,7 +205,7 @@ CASES = {
         (1 - pi * 0.2**2) * 1e-3 / 1.5,
         0.008,
         "Two 1 mm cubes in series with a 0.2 mm radius offset through bore. Conductivities 1 and 2 S/m. Compare power at 1 V to V²/R using net area. Known failure in OptiFEM 0.29.0: assembly_mesh rejects bore terminal area at spacing 0.25 mm. This study selects x extrema instead.",
-        (4, 8, 16),
+        (4, 6, 8, 10, 12, 14, 16),
         "target intervals per mm",
         True,
     ),
@@ -234,7 +234,7 @@ CASES = {
         2e-8,
         1e-7,
         "Prescribed axial field 10 kV/m, d = 200 pm/V, length 1 cm. One-way electric strain.",
-        (4, 6, 8),
+        (4, 5, 6, 7, 8),
     ),
     "X01": Case(
         "Fiber LP01 · PyFiberModes",
@@ -242,7 +242,7 @@ CASES = {
         None,
         5e-8,
         "SMF28 at 1550 nm. Match core radius and indices, compare effective index. OptiFEM truncates the cladding at 8 core radii.",
-        (4, 6, 8),
+        (4, 5, 6, 7, 8),
         "core resolution",
     ),
     "E02": Case(
@@ -251,7 +251,7 @@ CASES = {
         1698,
         0.015,
         "Rigid 0.61 m tube. Target the sixth axial mode from geometry, compare to 1698 Hz (2 Hz resolution). Numerical limit 1681.97 Hz at c = 342 m/s.",
-        (48, 96, 192),
+        (48, 64, 80, 96, 128, 160, 192),
         "axial intervals",
         False,
         TUBE_SOURCE,
@@ -268,7 +268,7 @@ for code, (title, area) in SECTIONS.items():
         0.008,
         "Prismatic sections in series, each 1 mm long at 1, 2 and (if present) 4 S/m. Bias 1 V. Net area "
         + f"{area:.8g} mm². Insulated sides. Synthetic STEP import.",
-        (4, 6, 8),
+        (4, 5, 6, 7, 8),
         "intervals/mm",
     )
 SPECTRA = json.loads(Path(__file__).with_name("spectra.json").read_text())
@@ -278,9 +278,9 @@ for index, record in enumerate(SPECTRA, 3):
         "complex index",
         None,
         0.1,
-        "Visible-band tabulated optical constants. Hold out the centre row of nine consecutive samples near 600 nm. Interpolate n + ik between symmetric neighbours. A 10% screening threshold on the complex index does not establish accuracy of weak absorption.",
-        (1, 2, 4),
-        "inverse sample stride",
+        "Visible-band tabulated optical constants. Hold out the centre row of nine consecutive samples near 600 nm. Interpolate n + ik between the two endpoints. Start four rows away on each side and move one endpoint inward per level, starting on the short-wavelength side. A 10% screening threshold on the complex index does not establish accuracy of weak absorption.",
+        (1, 2, 3, 4, 5, 6, 7),
+        "bracket refinement step",
         False,
         record["source"],
     )
@@ -292,7 +292,7 @@ CASES.update(
             1e-6,
             1e-6,
             "10 mm bar at 300–320 K. Integrate axial strain αΔT with α = 10⁻⁵/K and ν = 0.",
-            (4, 6, 8),
+            (4, 5, 6, 7, 8),
         ),
         "M04": Case(
             "Heated ring shift",
@@ -300,7 +300,7 @@ CASES.update(
             None,
             0.004,
             "Compare computed wavelength shift to annular thermal resistance and local group dispersion at 100 µW. Both estimates use the same cold resonance.",
-            (24, 48, 96),
+            (24, 32, 40, 48, 64, 80, 96),
             "sectors",
             True,
         ),
@@ -318,7 +318,7 @@ CASES.update(
             0.5,
             1e-6,
             "Solve Couette flow and integrate dx/dt = y from (0.1, 0.4) for one second.",
-            (4, 8, 12),
+            (4, 5, 6, 8, 9, 10, 12),
         ),
         "M07": Case(
             "Gravitational settling",
@@ -360,7 +360,7 @@ CASES.update(
             None,
             0.07,
             "Scattering and absorption cross sections of an isolated radius 200 nm sphere at 1 µm, n = 1.2 + 0.01i. Volume discretization versus Mie series.",
-            (6, 8, 9),
+            (5, 6, 7, 8, 9),
             "global intervals",
         ),
         "X03": Case(
@@ -369,7 +369,7 @@ CASES.update(
             None,
             1e-8,
             "Mean nodal fluence under 1 mW on a 2 × 2 × 4 mm slab. Matched P1 diffusion assumptions and grid. Shared methods limit independence.",
-            (2, 4, 8),
+            (2, 3, 4, 5, 6, 7, 8),
         ),
         "X04": Case(
             "Tetrahedron volume · Gmsh",
@@ -377,7 +377,7 @@ CASES.update(
             1.0,
             1e-9,
             "Compare integrated mesh volume of independent structured and unstructured unit cubes. A geometric invariant only.",
-            (3, 5, 8),
+            (3, 4, 5, 6, 7, 8),
         ),
         "X05": Case(
             "Convective heater · SciPy BVP",
@@ -402,7 +402,7 @@ CASES.update(
             None,
             0.002,
             "Compare position at 2 s to DOP853 for solid-body rotation around (0.5, 0.5).",
-            (16, 32, 64),
+            (16, 24, 32, 40, 48, 56, 64),
             "time steps",
             True,
         ),
@@ -421,7 +421,7 @@ CASES.update(
             None,
             0.002,
             "Third axial mode of a 1 m tube at 340 m/s. Compare tetrahedra to 2048-cell finite differences.",
-            (24, 48, 96),
+            (24, 32, 40, 48, 64, 80, 96),
             "intervals",
             True,
         ),
@@ -445,7 +445,7 @@ CASES.update(
             None,
             0.003,
             "Defect wavelength in a lossless, closed 1D Bragg stack. Each quarter-wave pair maps an electric node to a node. The central half-wave layer sets the 1550 nm reference. No radiation Q.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "level · 4L slices per mirror layer",
             True,
         ),
@@ -455,7 +455,7 @@ CASES.update(
             None,
             0.01,
             "Core rise and resonance shift. Iterate optical absorption against a 3D conduction solve. Compare with exact axial resistance and a bracketed power balance on the blue-detuned branch. Single optical mode and insulated sides.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "level · 16L angular sectors",
             True,
         ),
@@ -474,7 +474,7 @@ CASES.update(
             None,
             0.01,
             "Chip rise above inlet, flow per passage and stack resistance. Compare two CAD solids in thermal contact and fully developed channel momentum with series conduction and a rectangular duct Fourier solution. Mean coolant balance with prescribed film coefficient. No local conjugate CFD.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "level · 16L × 8L duct intervals",
             True,
         ),
@@ -484,8 +484,8 @@ CASES.update(
             None,
             0.05,
             "First two effective indices minus 1.44 at 1550 nm. Compare fitted vector FEM with staggered transverse magnetic finite differences on an independently sampled Cartesian grid. Five elliptical inclusions and a closed PEC box. The limit applies to index excess, not polarization splitting.",
-            (1, 2, 3),
-            "level · 36L reference intervals",
+            (36, 54, 72, 90, 108),
+            "reference intervals per side",
         ),
     }
 )
@@ -499,7 +499,7 @@ CASES.update(
             None,
             1e-6,
             "1 mV bias, 200 µm square contact. Compare measured reaction current to the sum of two bulk resistances and 1e-10 Ω m² interface resistivity. Uniform normal loading gives a patch test.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "refinement",
         ),
         "F07": Case(
@@ -508,7 +508,7 @@ CASES.update(
             None,
             2e-4,
             "100 nm imposed closure of a 100 and 200 µm bilayer with zero Poisson ratios. Compare reaction to two axial springs in series under full contact.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "refinement",
         ),
         "F08": Case(
@@ -517,7 +517,7 @@ CASES.update(
             None,
             0.002,
             "Insulated 1 mm strip with a 10 K half-cosine perturbation. Compare its amplitude at 100 ms against the diffusion eigenfunction. Refine space and time together.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "refinement",
             True,
         ),
@@ -527,7 +527,7 @@ CASES.update(
             None,
             0.001,
             "Normalized end amplitude of a lossless 1 m rigid duct at 50 Hz against the standing-wave solution at 340 m/s.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "refinement",
             True,
         ),
@@ -537,7 +537,7 @@ CASES.update(
             None,
             0.001,
             "Mean rise over a 20 × 2 µm film at 1 V. Compare Joule heat transfer against a parabolic temperature profile and a 100 kW/(m² K) surface conductance.",
-            (1, 2, 3),
+            (1, 2, 3, 4, 5),
             "refinement",
             True,
         ),
@@ -547,7 +547,7 @@ CASES.update(
             None,
             1e-5,
             "Cubic vector modes in a 2 µm square conducting guide with principal indices 1.50 and 1.51. Compare the accumulated phase difference over 100 µm with TE cutoff theory.",
-            (4, 6, 8),
+            (4, 5, 6, 7, 8),
             "intervals",
         ),
         "P06": Case(
@@ -556,7 +556,7 @@ CASES.update(
             None,
             1e-7,
             "Conducting bend with inner and outer radii of 2 and 4 µm. Solve the independent cylindrical Bessel determinant for the angular propagation constant.",
-            (8, 16, 32),
+            (8, 12, 16, 20, 24, 28, 32),
             "resolution",
             True,
         ),
@@ -566,7 +566,7 @@ CASES.update(
             None,
             1e-5,
             "Homogeneous index 1 + 0.001i. Compare attenuation to the complex TE10 dispersion relation with no absorbing boundary.",
-            (3, 6, 12),
+            (3, 4, 5, 6, 8, 10, 12),
             "short-axis intervals",
         ),
         "P08": Case(
@@ -575,7 +575,7 @@ CASES.update(
             None,
             1e-4,
             "Integrate the normalized intensity moments of TE10 and compare with two thirds of the conducting guide area.",
-            (3, 6, 12),
+            (3, 4, 5, 6, 8, 10, 12),
             "short-axis intervals",
         ),
         "P09": Case(
@@ -583,8 +583,8 @@ CASES.update(
             "power fraction",
             None,
             0.02,
-            "TEM incidence on a 250 nm dielectric slab at 1 µm. Compare 3D port reflectance to two-interface interference. Use twelve axial intervals per transverse interval. The slab is centered and has index 1.5.",
-            (4, 6, 8),
+            "TEM incidence on a 250 nm dielectric slab at 1 µm. Compare 3D port reflectance to two-interface interference. Use twelve axial intervals per transverse interval, rounding up to a multiple of eight to fit both interfaces. The slab is centered and has index 1.5.",
+            (4, 5, 6, 7, 8),
             "transverse intervals",
             True,
         ),
@@ -594,7 +594,7 @@ CASES.update(
             None,
             0.001,
             "The vacuum TE10 operating wavelength is 99% of cutoff. Check the small propagating index against the analytic dispersion relation.",
-            (3, 6, 12),
+            (3, 4, 5, 6, 8, 10, 12),
             "short-axis intervals",
             True,
         ),
@@ -604,8 +604,8 @@ CASES.update(
             None,
             0.03,
             "F05 geometry. Second- and third-order edge fields (in that order) on the same curved interfaces versus a staggered magnetic grid with 12 × 12 subcell permittivity samples. Both discretizations vary. Compare the real index gap, not the two absolute indices.",
-            (1, 2, 3),
-            "level · 72L Cartesian intervals",
+            (72, 108, 144, 180, 216),
+            "reference intervals per side",
         ),
         "P02": Case(
             "Confinement loss · leaky slab",
@@ -613,7 +613,7 @@ CASES.update(
             None,
             0.003,
             "Even TE outgoing pole in a 400 nm high-index core between two 200 nm barriers. Compare second-order vector FEM with finite absorbing layers against the analytic transfer condition. Power loss convention.",
-            (20, 32, 48),
+            (20, 24, 28, 32, 36, 40, 48),
             "physical subdivisions",
         ),
         "P03": Case(
@@ -622,7 +622,7 @@ CASES.update(
             None,
             1e-5,
             "Group velocity and chromatic dispersion at 1550 nm from five samples of a closed, empty 2 µm guide. Exact cutoff dispersion isolates differentiation from mesh error.",
-            (1, 2, 4),
+            (1, 2, 3, 4, 5, 6, 7),
             "level · step 40/L nm",
             True,
         ),
@@ -632,7 +632,7 @@ CASES.update(
             None,
             0.002,
             "Half-depth linewidth from sampled through power with interpolated crossings versus the analytic ring formula. Linear phase dispersion, zero heating and no background fit.",
-            (16, 32, 64),
+            (16, 24, 32, 40, 48, 56, 64),
             "intervals across 500 pm",
         ),
     }
@@ -681,7 +681,7 @@ def evaluate(*, code, level, capture=None):
         from .flagships import STUDIES
 
         if level not in CASES[code].levels:
-            raise ValueError("Choose engineering level 1, 2 or 3.")
+            raise ValueError("Choose a declared engineering level for this case.")
         return STUDIES[code](level=level, capture=capture)
     if code.startswith("X") and code != "X01":
         return compare(code=code, n=level)
@@ -690,7 +690,7 @@ def evaluate(*, code, level, capture=None):
     if code.startswith("E") and code >= "E03":
         rows = np.array(SPECTRA[int(code[1:]) - 3]["rows"])
         center = np.clip(np.argmin(abs(rows[:, 0] - 0.6)), 4, len(rows) - 5)
-        bounds = rows[[center - 4 // level, center + 4 // level]]
+        bounds = rows[[center - 4 + level // 2, center + 4 - (level - 1) // 2]]
         material = fem.Material.tabulated(wavelengths=bounds[:, 0] * 1e-6, indices=bounds[:, 1] + 1j * bounds[:, 2])
         return material(wavelength=rows[center, 0] * 1e-6), complex(*rows[center, 1:])
     case = CASES[code]

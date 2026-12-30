@@ -67,7 +67,9 @@ def evaluate_precision(*, code, level, capture=None):
         modes = guide.solve(wavelength=wave, target_index=0.96, order=2, bend_radius=3e-6)
         return modes.effective_indices[0].real, reference
     if code == "P09":
-        mesh = fem.box_mesh(size=(3e-7, 2.5e-7, 1e-6), shape=(level + 1, level + 1, 12 * level + 1))
+        # Slab faces lie at 3/8 and 5/8 of the domain length.
+        axial = 8 * ((12 * level + 7) // 8)
+        mesh = fem.box_mesh(size=(3e-7, 2.5e-7, 1e-6), shape=(level + 1, level + 1, axial + 1))
         z = mesh.points[mesh.cells, 2].mean(axis=1)
         result = fem.solve_maxwell_3d(
             mesh=mesh, wavelength=1e-6, solver="direct", permittivity=np.where(abs(z - 0.5e-6) < 0.125e-6, 2.25, 1.0)

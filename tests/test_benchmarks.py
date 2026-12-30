@@ -19,6 +19,17 @@ def test_convergence(code):
     assert rows[-1]["error"] < rows[0]["error"] / 10
 
 
+def test_refinement_schedules():
+    """Each point must be a distinct setting, including the original default grids."""
+    for code, case in CASES.items():
+        assert case.levels == tuple(sorted(set(case.levels))), code
+        if code not in {"E01", "X08", "A16", "F03"}:
+            assert len(case.levels) >= 5, code
+    assert CASES["A12"].levels == (8, 12, 16, 20, 24, 28, 32)
+    assert CASES["A16"].levels == CASES["F03"].levels == (1, 2, 3)
+    assert CASES["E01"].levels == CASES["X08"].levels == (1,)
+
+
 def test_holdouts():
     """Both held-out devices count toward one worst-case score."""
     row = worker.measure(code="E01", level=1, repeats=1)
@@ -62,6 +73,7 @@ def test_cli(tmp_path):
     subprocess.run(command, check=True)
     subprocess.run([*command, "--baseline", str(path)], check=True)
     record = json.loads(path.read_text())["results"]["A03"]
+    assert "7 levels" in (tmp_path / "index.html").read_text(encoding="utf-8")
     assert record["previous_status"] == record["status"] == "PASS"
     assert record["runtime_change"] > -1
     assert "Hands-on setup 4.5 min" in (tmp_path / "index.html").read_text(encoding="utf-8")
@@ -85,7 +97,14 @@ def test_spectral_holdouts():
         assert (np.diff(table[:, 0]) > 0).all()
         center = np.clip(np.argmin(abs(table[:, 0] - 0.6)), 4, len(table) - 5)
         code = f"E{index:02}"
-        sample = worker.measure(code=code, level=4, repeats=1)["samples"][0]
+        for level, (left, right) in zip(
+            CASES[code].levels, [(4, 4), (3, 4), (3, 3), (2, 3), (2, 2), (1, 2), (1, 1)], strict=True
+        ):
+            sample = worker.measure(code=code, level=level, repeats=1)["samples"][0]
+            a, b = table[center - left], table[center + right]
+            fraction = (table[center, 0] - a[0]) / (b[0] - a[0])
+            prediction = complex(*a[1:]) + fraction * (complex(*b[1:]) - complex(*a[1:]))
+            assert complex(sample["value"][0], sample["imaginary"][0]) == pytest.approx(prediction)
         exact = complex(*table[center, 1:])
         assert complex(sample["reference"][0], sample["reference_imaginary"][0]) == exact
         assert sample["error"] < CASES[code].limit

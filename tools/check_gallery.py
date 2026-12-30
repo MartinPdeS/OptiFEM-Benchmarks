@@ -14,6 +14,28 @@ with sync_playwright() as runtime:
     chart = page.locator("#A12 figure canvas")
     chart.wait_for()
     page.wait_for_function("document.querySelector('#A12 figure canvas').width===600")
+    # The seven measured grid levels should survive metric changes.
+    for metric in ("Error (%)", "Time (ms)", "Memory (MiB)"):
+        page.locator("#A12 .metric").select_option(metric)
+        points = page.locator("#A12 .chart circle")
+        if metric == "Memory (MiB)" and not points.count():
+            assert "No measurements available" in page.locator("#A12 .chart").inner_text()
+            continue
+        assert points.count() == 7
+        assert "Level 32" in points.last.locator("title").text_content()
+    page.locator("#A12 .metric").select_option("Error (%)")
+    # Remove one observation from a copy. The plot must leave the missing interval open.
+    positions, segments = page.evaluate("""() => {
+        const rows = structuredClone(studies.A12.rows);
+        rows.splice(1, 1);
+        rows[2] = {level: rows[2].level, failure: "missing"};
+        const container = document.createElement("div");
+        container.innerHTML = plot({rows}, "Error (%)", false);
+        return [Array.from(container.querySelectorAll("circle"), c => +c.getAttribute("cx")),
+                container.querySelectorAll("line").length];
+    }""")
+    assert len(positions) == 5 and segments == 3
+    assert positions[1] - positions[0] == 2 * (positions[-1] - positions[-2])
     images = set()
     for mode in ("Field", "Error", "Mesh"):
         page.locator("#A12 .view").select_option(mode)

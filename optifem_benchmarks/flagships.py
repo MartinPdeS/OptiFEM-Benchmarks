@@ -269,6 +269,7 @@ def vector_reference(*, n, side, wavelength, centers, radii, indices, samples=1)
 
 def fiber(*, level, capture=None, splitting=False):
     """Compare the two largest vector modal index excesses above the host."""
+    refinement = level / (72 if splitting else 36)
     side, wavelength = 12e-6, 1.55e-6
     centers = np.array([[0, 0], [3.3, 0], [-3.3, 0], [0, 2.7], [0, -2.7]]) * 1e-6
     radii = np.array([[2, 1.55], [0.62, 1.1], [0.62, 1.1], [1, 0.55], [1, 0.55]]) * 1e-6
@@ -277,8 +278,8 @@ def fiber(*, level, capture=None, splitting=False):
         size=[side, side],
         centers=centers,
         radii=radii,
-        spacing=1.1e-6 / level,
-        targets=np.full(5, 0.42e-6 / level),
+        spacing=1.1e-6 / refinement,
+        targets=np.full(5, 0.42e-6 / refinement),
         **({"curved": True} if splitting else {}),
     )
     modes = fem.solve_vector_modes(
@@ -294,7 +295,7 @@ def fiber(*, level, capture=None, splitting=False):
         raise ValueError("Unconverged vector modes.")
     values = np.sort(modes.effective_indices.real)[::-1]
     reference = vector_reference(
-        n=(72 if splitting else 36) * level,
+        n=level,
         samples=12 if splitting else 1,
         side=side,
         wavelength=wavelength,

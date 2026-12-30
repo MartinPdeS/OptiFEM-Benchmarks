@@ -88,6 +88,24 @@ To select studies, repeat --case. Optional dependencies stay outside the engine.
    python -m optifem_benchmarks --photonics --output build/photonics
    python -m optifem_benchmarks --all --output build/full
 
+Refinement curves
+-----------------
+
+The 70-study library now requests 441 levels. Across the 92-study
+catalog, 88 studies use five to seven levels. Every point comes from a
+separate evaluation at the displayed setting. Repeats at one setting
+contribute to the same point. Open a card and choose error, time or memory.
+Hover over a marker for its value or read the table below the plot.
+The horizontal positions follow the numeric levels. Missing measurements
+leave gaps.
+
+A16 uses the three Fourier cutoffs supported by the solver. F03 uses the
+three flow meshes available in the pinned engineering engine. E01 and X08
+are fixed comparisons with no refinement parameter.
+
+The schedules change the benchmark protocol. Start a new baseline for
+direct comparisons. Archived reports retain their original grids.
+
 Study inventory
 ---------------
 
@@ -167,7 +185,7 @@ and ``--all``. P01 retains F05's inclusion geometry and compares the absolute
 gap in the real modal indices. It changes both discretizations. The vector
 calculation uses quadratic and cubic edge fields on identical curved meshes. The staggered
 grid samples permittivity at 12 by 12 points per control area. Check all
-three levels because the sampled dielectric boundary moves relative to the
+five levels because the sampled dielectric boundary moves relative to the
 grid. Differences measure agreement between methods and can be nonmonotone.
 
 P02 compares attenuation through two barriers with a complex outgoing slab
@@ -176,7 +194,7 @@ relation. P04 measures the linewidth from interpolated half-depth crossings
 of a sampled ring spectrum. The last two isolate spectral postprocessing.
 P05–P10 cover anisotropic phase retardation, bend propagation, absorption,
 effective area, etalon reflectance and propagation near cutoff. The report
-records all three grids, tolerances, repeated timings and memory.
+records all grids, tolerances, repeated timings and memory.
 
 Interpretation
 --------------
@@ -245,7 +263,9 @@ Each case links to its pinned source file with original paper citation and
 measurement or modelling conditions. The data include derived optical constants.
 Rebuild with python tools/spectra.py. In 400–750 nm select the row nearest
 600 nm with four neighbours on each side. Exclude it and interpolate the
-complex index between neighbours at offsets 4, 2 and 1. Errors are normalized
+complex index from a shrinking bracket. The left and right distances in
+rows are (4, 4), (3, 4), (3, 3), (2, 3), (2, 2), (1, 2) and (1, 1).
+Each step moves one endpoint while the held-out row stays fixed. Errors are normalized
 by the complex modulus. Weak extinction can be poorly constrained even at low
 relative error. These are within-table checks, not new optical measurements.
 

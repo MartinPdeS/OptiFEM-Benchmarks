@@ -47,6 +47,11 @@ to isolate a problem. The `implementation <optifem_benchmarks/flagships.py>`_
 and `gates <optifem_benchmarks/cases.py>`_ define the protocol. Pass --effort
 with measured setup minutes if available. The archive has no timed user study.
 
+The current protocol uses five levels for nine devices and three for F03,
+which uses every mesh in the pinned engine. The archived table above
+retains the original three levels. Compare the final two levels in the
+current report when checking sensitivity.
+
 Each level runs in a fresh process with BLAS and OpenMP thread counts requested
 at one. Wall time includes reference evaluation, mesh generation, solves and
 extraction. Do not sum time or memory across observable rows of the same
@@ -67,7 +72,7 @@ each column to one unknown. Use SciPy shift-invert near the design wavelength.
 
 A quarter-wave layer interchanges an electric node and antinode. Each pair
 returns a node, and the defect has a central antinode at exactly 1550 nm.
-Use 4L intervals per quarter wave for L = 1, 2, 3. Require a central peak,
+Use 4L intervals per quarter wave for L = 1 through 5. Require a central peak,
 decreasing errors and final error below 0.3%. This verifies wavelength for a
 closed defect. It does not measure leakage, Q or 3D slab confinement.
 
@@ -137,7 +142,9 @@ F05 · Optical fiber with complex inclusions
 Use a square 12 µm PEC truncation, background index 1.44 and wavelength
 1550 nm. Center a 1.49 core with semiaxes (2, 1.55) µm. Place index-1.40
 ellipses at (±3.3, 0) and (0, ±2.7) µm with semiaxes (0.62, 1.1) and
-(1, 0.55) µm respectively. Use fitted triangles with background and boundary
+(1, 0.55) µm respectively. Use L = 1, 1.5, 2, 2.5 and 3.
+The report labels the horizontal axis with the reference interval count
+36L. Use fitted triangles with background and boundary
 spacings 1.1/L and 0.42/L µm. Target index 1.49 in the full-vector solver.
 
 Independently sample the analytic ellipses on a 36L × 36L staggered grid.
@@ -155,7 +162,7 @@ Additional development fixtures
 -------------------------------
 
 Run ``python -m optifem_benchmarks --flagships`` to include the following
-five cases alongside the historical five. Each uses levels 1, 2 and 3.
+five cases alongside the historical five. Each uses levels 1 through 5.
 
 * F06 applies 1 mV across 100 and 200 µm conductors joined over a
   200 µm square. Check current against series resistance, including the
