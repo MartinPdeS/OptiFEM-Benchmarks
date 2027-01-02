@@ -1,6 +1,6 @@
 # Validation results
 
-**OptiFEM 0.34.0** · 2026-12-26 UTC · macOS-27.2.1-arm64-arm-64bit-Mach-O
+**OptiFEM 0.39.7** · 2026-12-31 UTC · macOS-27.2.1-arm64-arm-64bit-Mach-O
 
 **92 studies** · ✅ 92 passed
 
@@ -25,12 +25,12 @@ Each row covers one study across all its requested levels. The final error is th
 | ✅ Pass | A11 | Couette mean velocity | 1.332e-13% | 0.0001% |
 | ✅ Pass | A12 | Square duct flow | 0.3165% | 0.5% |
 | ✅ Pass | A13 | Logistic reaction | 0.001103% | 0.02% |
-| ✅ Pass | A14 | Neo-Hookean bar extension | 2.343e-12% | 0.0001% |
+| ✅ Pass | A14 | Neo-Hookean bar extension | 3.753e-11% | 0.0001% |
 | ✅ Pass | A15 | PEC guide · second mode | 0.3662% | 0.5% |
 | ✅ Pass | A16 | Bragg X band edge | 1.915% | 2% |
 | ✅ Pass | A17 | TEM transmission | 0.1197% | 0.5% |
-| ✅ Pass | A18 | PEC cavity resonance | 0.6823% | 1.2% |
-| ✅ Pass | A19 | Vacuum Bloch dispersion | 0.07051% | 0.6% |
+| ✅ Pass | A18 | PEC cavity resonance | 0.3263% | 1.2% |
+| ✅ Pass | A19 | Vacuum Bloch dispersion | 0.03135% | 0.6% |
 | ✅ Pass | A20 | Optical diffusion · exit fluence | 0.03737% | 0.2% |
 
 ## Experimental · 3/3 passed
@@ -83,16 +83,16 @@ Each row covers one study across all its requested levels. The final error is th
 
 | Result | ID | Study | Final error | Limit |
 |---|---|---|---:|---:|
-| ✅ Pass | F01 | Photonic crystal cavity | 0.07136% | 0.3% |
-| ✅ Pass | F02 | Thermally tuned microring | 0.2186% | 1% |
-| ✅ Pass | F03 | Hydrodynamically focused flow cytometer | 0.001441% | 2% |
-| ✅ Pass | F04 | Liquid-cooled electronic assembly | 0.319% | 1% |
+| ✅ Pass | F01 | Photonic crystal cavity | 0.0257% | 0.3% |
+| ✅ Pass | F02 | Thermally tuned microring | 0.0774% | 1% |
+| ✅ Pass | F03 | Hydrodynamically focused flow cytometer | 0.002188% | 2% |
+| ✅ Pass | F04 | Liquid-cooled electronic assembly | 0.1151% | 1% |
 | ✅ Pass | F05 | Optical fiber with complex inclusions | 0.4099% | 5% |
-| ✅ Pass | F06 | Dissimilar busbar joint | 2.998e-12% | 0.0001% |
-| ✅ Pass | F07 | Frictionless compression pad | 0.00106% | 0.02% |
-| ✅ Pass | F08 | Transient thermal grating | 0.07142% | 0.2% |
-| ✅ Pass | F09 | Closed acoustic calibration cell | 0.003045% | 0.1% |
-| ✅ Pass | F10 | Film heater on a convective sink | 0.00559% | 0.1% |
+| ✅ Pass | F06 | Dissimilar busbar joint | 5.551e-13% | 0.0001% |
+| ✅ Pass | F07 | Frictionless compression pad | 0.0006454% | 0.02% |
+| ✅ Pass | F08 | Transient thermal grating | 0.02574% | 0.2% |
+| ✅ Pass | F09 | Closed acoustic calibration cell | 0.001077% | 0.1% |
+| ✅ Pass | F10 | Film heater on a convective sink | 0.002015% | 0.1% |
 
 ## Multiphysics · 10/10 passed
 
@@ -100,7 +100,7 @@ Each row covers one study across all its requested levels. The final error is th
 |---|---|---|---:|---:|
 | ✅ Pass | M01 | Joule heating · mean rise | 0.09766% | 0.2% |
 | ✅ Pass | M02 | Piezoelectric extension | 2.442e-13% | 1e-05% |
-| ✅ Pass | M03 | Thermal expansion | 1.31e-12% | 0.0001% |
+| ✅ Pass | M03 | Thermal expansion | 2.875e-12% | 0.0001% |
 | ✅ Pass | M04 | Heated ring shift | 0.06918% | 0.4% |
 | ✅ Pass | M05 | Thermo-optic switch | 0.1859% | 0.5% |
 | ✅ Pass | M06 | Shear-flow tracer | 3.109e-13% | 0.0001% |
@@ -115,7 +115,7 @@ Each row covers one study across all its requested levels. The final error is th
 |---|---|---|---:|---:|
 | ✅ Pass | P01 | Polarization splitting · inclusion fiber | 1.882% | 3% |
 | ✅ Pass | P02 | Confinement loss · leaky slab | 0.0006165% | 0.3% |
-| ✅ Pass | P03 | Waveguide dispersion · TE10 | 1.11e-07% | 0.001% |
+| ✅ Pass | P03 | Waveguide dispersion · TE10 | 1.183e-08% | 0.001% |
 | ✅ Pass | P04 | Resonance linewidth · all-pass ring | 0.1377% | 0.2% |
 | ✅ Pass | P05 | Biaxial guide phase retardation | 2.154e-06% | 0.001% |
 | ✅ Pass | P06 | Annular bend propagation | 4.244e-06% | 1e-05% |
@@ -130,7 +130,7 @@ Each row covers one study across all its requested levels. The final error is th
 |---|---|---|---:|---:|
 | ✅ Pass | X01 | Fiber LP01 · PyFiberModes | 2.381e-06% | 5e-06% |
 | ✅ Pass | X02 | Sphere · PyMieSim | 2.452% | 7% |
-| ✅ Pass | X03 | Robin slab · MomentRT | 6.983e-12% | 1e-06% |
+| ✅ Pass | X03 | Robin slab · MomentRT | 5.529e-12% | 1e-06% |
 | ✅ Pass | X04 | Tetrahedron volume · Gmsh | 0% | 1e-07% |
 | ✅ Pass | X05 | Convective heater · SciPy BVP | 0.04862% | 0.2% |
 | ✅ Pass | X06 | Bimolecular decay · SciPy | 0.01221% | 0.1% |

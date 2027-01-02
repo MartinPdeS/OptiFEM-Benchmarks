@@ -29,8 +29,13 @@ The tracking agreement in F03 is much closer than the change in span under
 refinement. The optical splitting in F05 differs by about 28% despite close
 agreement in the individual indices.
 
-Reproduce the comparison
-------------------------
+Reproduce the archived comparison
+--------------------------------
+
+The commands below pin the historical reference engine. The live dashboard
+runs engineering and library studies on the same selected release.
+Use the engine version and source archive recorded with that dashboard
+when reproducing a current run.
 
 Use Python 3.13, Git and a C++17 compiler. Install Gmsh's shared libraries on
 Linux (the Pages workflow lists the packages). In a clean environment at

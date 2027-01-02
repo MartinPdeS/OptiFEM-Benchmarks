@@ -52,7 +52,7 @@ function plot(entry,metric,small){
   return '<svg viewBox="0 0 360 '+height+'" role="img" aria-label="'+metric+' by level" text-anchor="middle" fill="#b9c9dc" font-size="12">'+marks+'</svg>';
 }
 function profile(data){
-  const left=data.x[0],right=data.x.at(-1),top=Math.max(...data.y);
+  const left=data.x[0],right=data.x.at(-1),top=data.y.reduce((a,b)=>Math.max(a,b),0)||1;
   const points=data.x.map((x,i)=>[48+290*(x-left)/(right-left),148-124*data.y[i]/top].join(",")).join(" ");
   return `<svg viewBox="0 0 360 180" role="img" aria-label="Finest level profile" font-size="11" fill="#b9c9dc">
   <path d="M48 24H338 M48 86H338 M48 148H338" stroke="#30455b" stroke-dasharray="4 4"/>
@@ -64,21 +64,44 @@ function profile(data){
 function draw(canvas,data,mode){
   const ctx=canvas.getContext("2d");
   canvas.width=canvas.height=600;
-  const max=Math.max(...data.points.flat());
-  const values=mode==="Error"?data.field.map((v,i)=>Math.abs(v-data.exact[i])):mode==="Reference"?data.exact:data.field;
-  const lo=values?Math.min(...values):0,hi=values?Math.max(...values):0;
+  // Bounds must not depend on the JavaScript argument limit.
+  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
+  for(const [x,y] of data.points){
+    xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);
+    ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);
+  }
+  const scale=576/(Math.max(xmax-xmin,ymax-ymin)||1);
+  const cx=(xmin+xmax)/2,cy=(ymin+ymax)/2;
+  const nodes=mode==="Error"?data.field.map((v,i)=>Math.abs(v-data.exact[i])):mode==="Reference"?data.exact:data.field;
+  const nodal=nodes && nodes.length===data.points.length && nodes.length!==data.cells.length;
+  // A linear triangle's centroid value is the average at its own three nodes.
+  // Keep the independent pressure nodes on opposite sides of the baffle.
+  const values=mode==="Mesh"?null:nodal?data.cells.map(([a,b,c])=>(nodes[a]+nodes[b]+nodes[c])/3):nodes;
+  let lo=Infinity,hi=-Infinity;
+  if(values){
+    for(const value of values){lo=Math.min(lo,value);hi=Math.max(hi,value)}
+    if(nodal && lo<0 && hi>0){hi=Math.max(-lo,hi);lo=-hi}
+  }
   data.cells.forEach((ids,i)=>{
     ctx.beginPath();
     for(const id of ids){
-      const [x,y]=data.points[id];ctx.lineTo(12+576*x/max,588-576*y/max);
+      const [x,y]=data.points[id];ctx.lineTo(300+(x-cx)*scale,300-(y-cy)*scale);
     }
     ctx.closePath();
     const t=values?(values[i]-lo)/(hi-lo||1):0;
-    ctx.fillStyle=mode==="Mesh"?"#152d45":("hsl("+(248-211*t)+" 80% "+(32+t*32)+"%)");
+    ctx.fillStyle=mode==="Mesh"?"#152d45":nodal && lo<0 && hi>0?
+      "hsl("+(t<.5?215:8)+" 83% "+(96-104*Math.abs(t-.5))+"%)":("hsl("+(248-211*t)+" 80% "+(32+t*32)+"%)");
     ctx.strokeStyle=mode==="Mesh"?"#77cbdf":ctx.fillStyle;
     ctx.fill();ctx.stroke();
   });
-  if(canvas.closest("figure"))canvas.nextElementSibling.textContent=mode==="Mesh"?data.cells.length+" triangles · coordinates in "+(data.field?"m":"mm"):"Violet "+lo.toPrecision(5)+" → amber "+hi.toPrecision(5)+" "+data.unit+" · cell centroids";
+  if(canvas.closest("figure")){
+    const coordinates=data.coordinateUnit || (data.field?"m":"mm");
+    const palette=nodal && lo<0 && hi>0?["Blue","red"]:["Violet","amber"];
+    canvas.nextElementSibling.textContent=mode==="Mesh"?
+      data.cells.length+" triangles · coordinates in "+coordinates:
+      palette[0]+" "+lo.toPrecision(5)+" → "+palette[1]+" "+hi.toPrecision(5)+" "+data.unit+
+      (nodal?" · nodal interpolation at cell centroids":" · cell centroids");
+  }
 }
 for(const card of cards){
   const entry=studies[card.id];
@@ -95,10 +118,16 @@ for(const card of cards){
     draw(preview,surface,surface.field?"Field":"Mesh");
 
   }
-  document.querySelector("#check-"+card.id+" a").onclick=()=>{
-    card.open=true;
-    card.querySelector("summary").focus({preventScroll:true});
-  };
+  for(const link of document.querySelectorAll('details a[href="#'+card.id+'"]')){
+    link.onclick=()=>{
+      if(card.hidden){
+        search.value="";
+        document.querySelector("nav button").click();
+      }
+      card.open=true;
+      card.querySelector("summary").focus({preventScroll:true});
+    };
+  }
   card.ontoggle=()=>{
     card.querySelector("summary .row:last-child b").textContent=card.open?"Close −":"Details ＋";
     if(!card.open)return;

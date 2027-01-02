@@ -1,5 +1,7 @@
 # OptiFEM v1 acceptance record
 
+For the newer 92-study run see the [0.39.7 baseline](results/engine-0.39.7/README.md). The historical record below retains its original protocol.
+
 Development audit, 26 December 2026. **Decision — continue qualification.**
 The [validation report](VALIDATION.md) summarizes 90 passing cases across
 266 grid levels and 798 evaluations. The [release rehearsal](LAUNCH.md)

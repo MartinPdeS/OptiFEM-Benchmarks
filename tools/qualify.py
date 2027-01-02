@@ -15,6 +15,7 @@ import subprocess
 import tomllib
 from optifem_benchmarks.__main__ import assess, engine_fingerprint
 from optifem_benchmarks.cases import CASES
+from optifem_benchmarks.report import dependency_drift
 from packaging.requirements import Requirement
 from pathlib import Path
 
@@ -94,6 +95,11 @@ if report["engine"] != projects["OptiFEM"]["version"]:
     problems.append("Report engine version mismatch")
 if report.get("engine_sha256") != engine_fingerprint():
     problems.append("Installed engine files differ from the benchmark run")
+if report.get("distribution_versions", {}).get("OptiFEM") != report["engine"]:
+    problems.append("Report distribution metadata does not match the imported engine")
+drift = dependency_drift(report)
+if args.candidate and drift:
+    problems.append("Resolve worker dependency version mismatches before candidate qualification")
 if report["repeats"] < 3:
     problems.append("Use at least three repeats")
 protocol = hashlib.sha256()
@@ -109,6 +115,8 @@ for code, case in CASES.items():
         problems.append(f"{code} missing or unsuccessful")
         continue
     for row in rows:
+        if row.get("runtime_versions", {}).get("OptiFEM") != report["engine"]:
+            problems.append(f"{code} worker engine mismatch at {row['level']}")
         samples = row.get("samples", [])
         if (
             len(samples) != report["repeats"]
@@ -141,6 +149,7 @@ args.output.write_text(
             "protocol": report["protocol"],
             "required": len(CASES),
             "candidate": args.candidate,
+            "dependency_drift": drift,
             "problems": problems,
         },
         indent=2,
@@ -148,5 +157,7 @@ args.output.write_text(
     + "\n"
 )
 print(args.output)
+for item in drift:
+    print(f"Warning · {item['package']} imported {item['runtime']} but installed metadata reports {item['installed']}")
 if problems:
     raise SystemExit("\n".join(problems))

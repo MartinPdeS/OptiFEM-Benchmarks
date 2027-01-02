@@ -1,5 +1,7 @@
 # What the development run establishes
 
+For the newer 92-study run see the [0.39.7 baseline](results/engine-0.39.7/README.md). The historical record below retains its original protocol.
+
 On 26 December 2026 the local engine passed 90 study criteria over 266
 case and grid combinations with three repetitions each. The 798 evaluations
 include reference computation. Repeated deterministic solutions measure

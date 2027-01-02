@@ -53,5 +53,35 @@ with sync_playwright() as runtime:
     page.get_by_label("Find a study").fill("")
     page.locator("#A12 .view").select_option("Error")
     page.locator("#A12").screenshot(path="build/duct-preview.png")
+    # Exercise arrays large enough to exceed browser argument limits even in the small CI suite.
+    caption = page.evaluate("""() => {
+        const fig = document.createElement('figure');
+        const canvas = document.createElement('canvas');
+        fig.append(canvas,document.createElement('figcaption'));
+        const points = Array(80000).fill([0,0]);
+        points[1]=[1,0]; points[2]=[0,1];
+        const field=Array(points.length).fill(0);
+        field[2]=9;
+        draw(canvas,{points,field,cells:[[0,1,2]],unit:"K"},"Field");
+        return fig.lastChild.textContent;
+    }""")
+    assert "3.0000 K" in caption and "nodal interpolation" in caption
+    for code in ("B01", "X11"):
+        if page.locator(f"#{code} .view").count():
+            page.locator(f"#{code} summary").click()
+            page.locator(f"#{code} figure figcaption").filter(has_text="nodal interpolation").wait_for()
+            view = page.locator(f"#{code} .view")
+            view.select_option("Mesh")
+            assert "coordinates in mm" in page.locator(f"#{code} figure figcaption").last.inner_text()
+            view.select_option("Field")
+            assert "mode shape (arbitrary units)" in page.locator(f"#{code} figure figcaption").last.inner_text()
+    page.locator("#performance summary").click()
+    top = page.locator("#performance tbody a").first
+    target = top.get_attribute("href")
+    page.get_by_label("Find a study").fill("no matching entry")
+    top.click()
+    page.locator(target + "[open]").wait_for()
+    assert page.get_by_label("Find a study").input_value() == ""
+    assert not errors, errors
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.body.scrollWidth <= innerWidth")

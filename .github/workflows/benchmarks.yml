@@ -81,13 +81,22 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
           python -m pip install ".[cad,comparison,testing]" "OptiFEM==${{ steps.release.outputs.version }}"
-      - name: Reproduce engineering comparisons on the pinned engine
+      - name: Check the installed release
+        if: steps.release.outputs.run == 'true'
+        env:
+          EXPECTED_ENGINE: ${{ steps.release.outputs.version }}
+        run: |
+          python - <<'PY'
+          import os, OptiFEM
+          if OptiFEM.__version__ != os.environ["EXPECTED_ENGINE"]:
+              raise SystemExit("Engine import does not match the selected release")
+          PY
+          python -m pip freeze --exclude-editable > environment.txt
+      - name: Evaluate engineering comparisons on the selected release
         if: steps.release.outputs.run == 'true'
         id: engineering
         continue-on-error: true
-        run: |
-          python -m pip install --no-deps --target build/engine "git+https://github.com/MartinPdeS/OptiFEM.git@2408f63f4a2c2fb528ec9af5453621a28a2d733c"
-          PYTHONPATH="$PWD/build/engine" python -m optifem_benchmarks --flagships --output build/report/engineering
+        run: python -m optifem_benchmarks --flagships --output build/report/engineering
       - name: Evaluate historical library
         if: steps.release.outputs.run == 'true'
         id: studies
@@ -96,15 +105,17 @@ jobs:
           options=()
           if test -f previous.json; then options+=(--history previous.json); fi
           python -m optifem_benchmarks --library "${options[@]}"
-          python -m pip freeze --exclude-editable > build/report/environment.txt
       - name: Require a complete site
         if: steps.release.outputs.run == 'true'
         run: |
           for target in build/report build/report/engineering; do
             test -s "$target/index.html"
             test -s "$target/source.zip"
+            test -s "$target/performance.csv"
+            cp environment.txt "$target/"
           done
           test -s build/report/engineering/engineering.csv
+          python -m tools.check_publication build/report "${{ steps.release.outputs.version }}"
       - uses: actions/upload-pages-artifact@v3
         if: steps.release.outputs.run == 'true'
         with:

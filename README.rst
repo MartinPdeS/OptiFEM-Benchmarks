@@ -1,7 +1,7 @@
 OptiFEM Benchmarks
 ==================
 
-**Validation results** · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
+**Validation results** · `0.39.7 baseline and performance <results/engine-0.39.7/README.md>`_ · `All 92 checks <STATUS.md>`_ · `Interactive library <https://martinpdes.github.io/OptiFEM-Benchmarks/>`_
 
 **Industrial CAD** · `Profile sizing and quality <results/profile-trials/README.md>`_ · `External mechanical assemblies <results/assembly-corpus/README.md>`_ · `1,000 STEP files <results/kicad-step/README.md>`_ · `Recovery and quality audit <results/cad-integration/README.md>`_
 
@@ -88,6 +88,26 @@ To select studies, repeat --case. Optional dependencies stay outside the engine.
    python -m optifem_benchmarks --photonics --output build/photonics
    python -m optifem_benchmarks --all --output build/full
 
+Interpreting a new run
+----------------------
+
+The engineering comparisons and the historical library run against the same
+selected release. Before publication the workflow checks both reports for
+matching engine content, protocol, environment, case IDs and level schedules.
+Numerical failures remain visible in complete reports and fail the workflow.
+
+Run ``make full`` to reuse a local Matplotlib font cache across isolated
+workers. An explicit MPLCONFIGDIR takes precedence. The dashboard lists
+passing studies that consume at least 90% of the final error allowance
+for cross-platform review. Their thresholds and status stay unchanged.
+
+Open **Most expensive refinement levels** or download ``performance.csv``.
+Each row records first, median, minimum, maximum and total measured seconds
+alongside peak process bytes, study status and worst relative error.
+The final repetition can include field capture. Timing includes reference
+solvers and excludes process startup. A missing measurement has an empty
+time cell. Compare like hardware, versions, protocols and thread settings.
+
 Refinement curves
 -----------------
 
@@ -100,7 +120,7 @@ The horizontal positions follow the numeric levels. Missing measurements
 leave gaps.
 
 A16 uses the three Fourier cutoffs supported by the solver. F03 uses the
-three flow meshes available in the pinned engineering engine. E01 and X08
+three flow meshes in the engineering protocol. E01 and X08
 are fixed comparisons with no refinement parameter.
 
 The schedules change the benchmark protocol. Start a new baseline for

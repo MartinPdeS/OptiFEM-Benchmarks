@@ -61,6 +61,46 @@ def validation_list(*, report):
     return "\n".join(lines)
 
 
+def dependency_drift(report):
+    """Compare imported worker versions with installed distribution records."""
+    versions = report.get("distribution_versions", {})
+    seen = {}
+    for code, item in report["results"].items():
+        for row in item["rows"]:
+            for name, runtime in row.get("runtime_versions", {}).items():
+                if runtime and runtime != versions.get(name):
+                    seen.setdefault((name, runtime), set()).add(code)
+    return [
+        {"package": name, "installed": versions.get(name), "runtime": runtime, "studies": sorted(codes)}
+        for (name, runtime), codes in sorted(seen.items())
+    ]
+
+
+def performance(report):
+    """Rank measured evaluation time. Keep incomplete levels visible, without assigning zero cost."""
+    levels = []
+    for code, item in report["results"].items():
+        for row in item["rows"]:
+            times = [s["seconds"] for s in row.get("samples", [])]
+            levels.append(
+                {
+                    "code": code,
+                    "title": item["title"],
+                    "status": item["status"],
+                    "level": row["level"],
+                    "samples": len(times),
+                    "first_s": times[0] if times else None,
+                    "median_s": median(times) if times else None,
+                    "min_s": min(times, default=None),
+                    "max_s": max(times, default=None),
+                    "total_s": sum(times) if times else None,
+                    "peak_bytes": row.get("peak_bytes"),
+                    "error": row.get("error"),
+                }
+            )
+    return sorted(levels, key=lambda row: row["total_s"] or 0, reverse=True)
+
+
 def render(*, report):
     """Show every refinement, including failures and solver warnings."""
     results = report["results"]
@@ -98,6 +138,59 @@ def render(*, report):
             f"<td>{percent(item['rows'][-1].get('error'))}</td><td>{percent(item['limit'])}</td></tr>"
         )
     parts.append("</tbody></table></div></details>")
+    levels = performance(report)
+    total = sum(row["total_s"] or 0 for row in levels)
+    parts.append(
+        '<details id="performance"><summary>Most expensive refinement levels</summary>'
+        "<p>Ranked by total evaluation time including reference calculations. Interpreter startup is excluded. "
+        "Memory includes the interpreter. Missing times are excluded from shares. "
+        '<a href="performance.csv">Download all levels ↓</a></p>'
+        '<div class="scroll"><table><thead><tr><th>Study</th><th>Level</th><th>Median (s)</th>'
+        "<th>Min – max (s)</th><th>Share</th><th>Peak (MiB)</th><th>Study result</th></tr></thead><tbody>"
+    )
+    for row in levels[:10]:
+        if not row["total_s"]:
+            continue
+        memory = f"{row['peak_bytes'] / 2**20:.1f}" if row["peak_bytes"] else "—"
+        parts.append(
+            f'<tr><td><a href="#{row["code"]}">{row["code"]} · {escape(row["title"])}</a></td>'
+            f"<td>{row['level']}</td><td>{row['median_s']:.4g}</td>"
+            f"<td>{row['min_s']:.4g} – {row['max_s']:.4g}</td><td>{row['total_s'] / total:.1%}</td>"
+            f"<td>{memory}</td><td>{STATUS[row['status']]}</td></tr>"
+        )
+    parts.append("</tbody></table></div></details>")
+    close = sorted(
+        (
+            (item["rows"][-1]["error"] / item["limit"], code)
+            for code, item in results.items()
+            if item["status"] == "PASS" and item["limit"] > 0 and item["rows"][-1]["error"] >= 0.9 * item["limit"]
+        ),
+        reverse=True,
+    )
+    if close:
+        parts.append(
+            '<details id="margins"><summary>Passed within 10% of the error limit</summary>'
+            "<p>Final relative error divided by the declared limit. Recheck these cases across platforms. "
+            "This diagnostic does not change any acceptance criterion.</p><ul>"
+        )
+        for ratio, code in close:
+            parts.append(
+                f'<li><a href="#{code}">{code} · {escape(results[code]["title"])}</a> · {ratio:.2%} of limit</li>'
+            )
+        parts.append("</ul></details>")
+    drift = dependency_drift(report)
+    if drift:
+        parts.append(
+            "<details open><summary>Environment differences</summary>"
+            "<p>Workers imported different versions from the installed distribution records. "
+            "Check editable checkouts before reproducing this run.</p><ul>"
+        )
+        for item in drift:
+            parts.append(
+                f"<li>{escape(item['package'])} · imported {escape(item['runtime'])} · "
+                f"installed {escape(item['installed'] or 'unrecorded')} · {len(item['studies'])} studies</li>"
+            )
+        parts.append("</ul></details>")
     if engineering:
         parts.append(
             '<p><a href="engineering.csv">Engineering results CSV ↓</a> · <a href="https://github.com/MartinPdeS/OptiFEM-Benchmarks/blob/main/ENGINEERING.rst">Models, assumptions and reproduction ↗</a></p>'
@@ -215,7 +308,17 @@ def render(*, report):
         parts.append(
             f"</table></div><pre>python -m optifem_benchmarks --case {code} --repeats {report['repeats']}</pre><div class=tools><button class=save>Case JSON ↓</button><a href=source.zip>Reproduction files ↓</a><a href=#{code}>Permalink</a></div></div></details>"
         )
-    payload = json.dumps(results, allow_nan=False).replace("<", r"\u003c")
+    # Partition captures store coordinates in mm and a mass-normalized eigenvector.
+    # Label them separately in the viewer, preserving raw report data.
+    display = dict(results)
+    for code in ("B01", "X11"):
+        if code in results:
+            rows = results[code]["rows"]
+            spatial = rows[-1].get("spatial")
+            if spatial and "field" in spatial:
+                field = {**spatial, "coordinateUnit": spatial["unit"], "unit": "mode shape (arbitrary units)"}
+                display[code] = {**results[code], "rows": [*rows[:-1], {**rows[-1], "spatial": field}]}
+    payload = json.dumps(display, allow_nan=False).replace("<", r"\u003c")
     parts.extend(
         [
             "</main>",
@@ -242,7 +345,7 @@ def publish(*, report, directory):
     setup = (
         "Use the OptiFEM development checkout with cubic MaxwellSolver.supported_orders."
         if any(code.startswith("P") for code in report["results"])
-        else "See ENGINEERING.rst for pinned engine setup."
+        else "Use the engine version recorded here. ENGINEERING.rst also describes the historical baseline."
     )
     with ZipFile(directory / "source.zip", "w", compression=ZIP_DEFLATED) as bundle:
         for path in sorted(root.iterdir()):
@@ -255,6 +358,12 @@ def publish(*, report, directory):
             "REPRODUCE.txt",
             f"Engine OptiFEM=={report['engine']}\nPython {report['python']}\n{setup} From this directory run python -m optifem_benchmarks {command} --repeats {report['repeats']}. See report.json for optional package versions.",
         )
+    levels = performance(report)
+    if levels:
+        with (directory / "performance.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(levels[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(levels)
     for prefix, filename in (("F", "engineering.csv"), ("P", "photonics.csv")):
         if not any(code.startswith(prefix) for code in report["results"]):
             continue

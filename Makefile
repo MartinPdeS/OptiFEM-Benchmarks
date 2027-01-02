@@ -1,4 +1,6 @@
 PYTHON ?= python
+# Each refinement runs in a fresh process. Reuse font discovery across them.
+export MPLCONFIGDIR ?= $(CURDIR)/build/matplotlib
 .PHONY: check benchmark full qualify
 check:
 	$(PYTHON) -m ruff check optifem_benchmarks tests tools external
